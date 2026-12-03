@@ -25,6 +25,15 @@ import { processImageFile, blobToDataURL, dataURLToBlob } from '../utils/image.j
 import { searchPersons } from '../utils/search.js';
 
 const PREFS_KEY = 'raices.prefs';
+/** localStorage puede no existir o lanzar (iframes aislados, modo privado). */
+const ls = {
+  get(k) {
+    try { return localStorage.getItem(k); } catch { return null; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ }
+  },
+};
 
 export class App {
   constructor(root, adapter) {
@@ -36,7 +45,7 @@ export class App {
     this.photoUrls = new Map();
     this.photoUrl = (id) => this.photoUrls.get(id) || null;
     this.saving = Promise.resolve();
-    this.prefs = { clickOpens: true, ...JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') };
+    this.prefs = { clickOpens: true, ...JSON.parse(ls.get(PREFS_KEY) || '{}') };
     this.ui = this._freshUI();
     this._saveMeta = debounce(() => this._persistMeta(), 400);
     this._onKey = this._onKey.bind(this);
@@ -49,7 +58,7 @@ export class App {
   /* ─────────────────────────── Ciclo de vida ─────────────────────────── */
 
   async start() {
-    const last = localStorage.getItem('raices.lastTree');
+    const last = ls.get('raices.lastTree');
     const trees = await this.adapter.listTrees();
     const params = new URLSearchParams(location.search);
     if (params.has('demo')) return this.createDemo();
@@ -89,7 +98,7 @@ export class App {
     this.store = new FamilyStore(stateFromArrays(data));
     this.store.addEventListener('change', (e) => this._onStoreChange(e.detail));
     this.ui = this._freshUI();
-    localStorage.setItem('raices.lastTree', treeId);
+    ls.set('raices.lastTree', treeId);
     this._buildWorkspace();
     this.refresh({ fit: !this.meta.view });
     if (this.meta.view) this.view.setView(this.meta.view);
@@ -699,7 +708,7 @@ export class App {
   }
 
   _savePrefs() {
-    localStorage.setItem(PREFS_KEY, JSON.stringify(this.prefs));
+    ls.set(PREFS_KEY, JSON.stringify(this.prefs));
   }
 
   _showArchived() {
