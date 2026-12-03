@@ -1,0 +1,853 @@
+/**
+ * app.js — Controlador principal de la aplicación.
+ *
+ * Orquesta: almacenamiento (adaptador), estado (FamilyStore), motor de
+ * layout, lienzo interactivo y paneles. Flujo de datos unidireccional:
+ *
+ *   acción del usuario → store.transact() → evento 'change'
+ *        → persistencia (diff) + recálculo de layout + render
+ */
+import { html, el, $, debounce, downloadBlob, pickFile, slugify } from '../utils/dom.js';
+import { icon } from './icons.js';
+import { toast, showMenu, confirmDialog, openModal, hasModal, avatarHTML } from './components.js';
+import { FamilyStore, stateFromArrays } from '../core/store.js';
+import { computeLayout } from '../core/layout.js';
+import { fullName, lifespan, uid, SCHEMA_VERSION } from '../core/model.js';
+import * as R from '../core/relations.js';
+import { TreeView } from './treeView.js';
+import { renderSidePanel, renderGenerationRail } from './panels.js';
+import { openPersonModal } from './personModal.js';
+import { openAddRelative } from './addRelative.js';
+import { renderWelcome } from './welcome.js';
+import { buildDemo } from '../data/demo.js';
+import { serializeTree, parseBackup } from '../storage/backup.js';
+import { processImageFile, blobToDataURL, dataURLToBlob } from '../utils/image.js';
+import { searchPersons } from '../utils/search.js';
+
+const PREFS_KEY = 'raices.prefs';
+
+export class App {
+  constructor(root, adapter) {
+    this.root = root;
+    this.adapter = adapter;
+    this.store = null;
+    this.meta = null;
+    this.layout = null;
+    this.photoUrls = new Map();
+    this.photoUrl = (id) => this.photoUrls.get(id) || null;
+    this.saving = Promise.resolve();
+    this.prefs = { clickOpens: true, ...JSON.parse(localStorage.getItem(PREFS_KEY) || '{}') };
+    this.ui = this._freshUI();
+    this._saveMeta = debounce(() => this._persistMeta(), 400);
+    this._onKey = this._onKey.bind(this);
+  }
+
+  _freshUI() {
+    return { selected: null, hlMode: 'lineage', hiddenLevels: new Set(), query: '', matches: new Set() };
+  }
+
+  /* ─────────────────────────── Ciclo de vida ─────────────────────────── */
+
+  async start() {
+    const last = localStorage.getItem('raices.lastTree');
+    const trees = await this.adapter.listTrees();
+    const params = new URLSearchParams(location.search);
+    if (params.has('demo')) return this.createDemo();
+    if (params.has('tree') && trees.some((t) => t.id === params.get('tree'))) return this.openTree(params.get('tree'));
+    if (last && trees.some((t) => t.id === last) && params.has('continue')) return this.openTree(last);
+    return this.showWelcome();
+  }
+
+  async showWelcome() {
+    this._teardownTree();
+    const root = document.createElement('div');
+    root.className = 'welcome-root';
+    this.root.replaceChildren(root);
+    document.title = 'Raíces · Árbol genealógico';
+    await renderWelcome(this, root);
+  }
+
+  _teardownTree() {
+    document.removeEventListener('keydown', this._onKey);
+    for (const url of this.photoUrls.values()) URL.revokeObjectURL(url);
+    this.photoUrls.clear();
+    this.store = null;
+    this.meta = null;
+    this.view = null;
+  }
+
+  async openTree(treeId) {
+    const data = await this.adapter.loadTree(treeId);
+    if (!data.meta) {
+      toast('No se encontró el árbol.', { type: 'error' });
+      return this.showWelcome();
+    }
+    this._teardownTree();
+    this.meta = { collapsed: [], ...data.meta };
+    const photos = await this.adapter.getAllPhotos(treeId);
+    for (const [id, blob] of photos) this.photoUrls.set(id, URL.createObjectURL(blob));
+    this.store = new FamilyStore(stateFromArrays(data));
+    this.store.addEventListener('change', (e) => this._onStoreChange(e.detail));
+    this.ui = this._freshUI();
+    localStorage.setItem('raices.lastTree', treeId);
+    this._buildWorkspace();
+    this.refresh({ fit: !this.meta.view });
+    if (this.meta.view) this.view.setView(this.meta.view);
+    this._gcPhotos(photos);
+  }
+
+  async createTree(name, firstPerson = null, photoFile = null) {
+    const now = new Date().toISOString();
+    const meta = { id: uid('t_'), name, homePersonId: null, collapsed: [], createdAt: now, updatedAt: now, schemaVersion: SCHEMA_VERSION };
+    await this.adapter.createTree(meta);
+    if (firstPerson) {
+      const store = new FamilyStore();
+      if (photoFile) {
+        const blob = await processImageFile(photoFile);
+        firstPerson.photoId = uid('ph_');
+        await this.adapter.putPhoto(meta.id, firstPerson.photoId, blob);
+      }
+      const id = store.transact('Primera persona', (d) => R.addPerson(d, firstPerson));
+      await this.adapter.replaceTree(meta.id, { persons: [...store.state.persons.values()], unions: [], links: [] });
+      meta.homePersonId = id;
+      await this.adapter.saveTree(meta);
+    }
+    await this.openTree(meta.id);
+    if (firstPerson) {
+      this.select(this.meta.homePersonId, { center: true });
+      toast('¡Árbol creado! Agrega ahora a sus padres, pareja, hijos o hermanos.', { type: 'success', duration: 6000 });
+    }
+  }
+
+  async createDemo() {
+    const { state, homeId, name } = buildDemo();
+    const now = new Date().toISOString();
+    const meta = { id: uid('t_'), name, homePersonId: homeId, collapsed: [], createdAt: now, updatedAt: now, schemaVersion: SCHEMA_VERSION };
+    await this.adapter.createTree(meta);
+    await this.adapter.replaceTree(meta.id, { persons: [...state.persons.values()], unions: [...state.unions.values()], links: [...state.links.values()] });
+    await this.openTree(meta.id);
+    toast('Árbol de demostración creado. Puedes editarlo libremente.', { type: 'success' });
+  }
+
+  /* ─────────────────────────── Persistencia ─────────────────────────── */
+
+  _onStoreChange({ diff, label }) {
+    if (diff) {
+      const treeId = this.meta.id;
+      this._setSaveState('saving');
+      this.saving = this.saving
+        .then(() => this.adapter.applyChanges(treeId, diff))
+        .then(() => this._setSaveState('saved'))
+        .catch((err) => {
+          console.error(err);
+          this._setSaveState('error');
+          toast('Error al guardar en el navegador: ' + err.message, { type: 'error', duration: 8000 });
+        });
+    }
+    // La persona principal debe existir y estar visible.
+    if (!this.store.graph.has(this.meta.homePersonId)) this.meta.homePersonId = this.store.graph.persons[0]?.id || null;
+    this.meta.updatedAt = new Date().toISOString();
+    this._saveMeta();
+    if (this.ui.selected && !this.store.graph.has(this.ui.selected)) this.ui.selected = null;
+    this.refresh();
+    if (label === 'undo' || label === 'redo') this._updateUndoButtons();
+  }
+
+  async _persistMeta() {
+    if (!this.meta) return;
+    try {
+      await this.adapter.saveTree({ ...this.meta, collapsed: [...(this.meta.collapsed || [])] });
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  _setSaveState(s) {
+    const elx = this.dom?.saveState;
+    if (!elx) return;
+    elx.dataset.state = s;
+    elx.textContent = s === 'saving' ? 'Guardando…' : s === 'error' ? 'Error al guardar' : this.adapter.persistent ? 'Guardado' : 'Sin guardar (modo privado)';
+  }
+
+  /** Guarda una foto (reducida) y devuelve su id. */
+  async savePhoto(file) {
+    const blob = await processImageFile(file);
+    const id = uid('ph_');
+    await this.adapter.putPhoto(this.meta.id, id, blob);
+    this.photoUrls.set(id, URL.createObjectURL(blob));
+    return id;
+  }
+
+  /** Borra fotos que ya no usa nadie (p. ej. tras reemplazarlas). */
+  async _gcPhotos(photos) {
+    const used = new Set([...this.store.state.persons.values()].map((p) => p.photoId).filter(Boolean));
+    for (const id of photos.keys()) if (!used.has(id)) await this.adapter.deletePhoto(this.meta.id, id).catch(() => {});
+  }
+
+  /* ─────────────────────────── Espacio de trabajo ─────────────────────────── */
+
+  _buildWorkspace() {
+    const ws = el(html`<div class="workspace">
+      <header class="topbar">
+        <div class="tb-left">
+          <button type="button" class="brand-btn" data-act="home-screen" title="Volver al inicio">${icon('tree', 22)}</button>
+          <div class="tree-title">
+            <input class="tree-name" value="${this.meta.name}" aria-label="Nombre del árbol" spellcheck="false">
+            <span class="save-state" data-state="saved"></span>
+          </div>
+        </div>
+        <div class="tb-center">
+          <div class="search">
+            ${icon('search', 16)}
+            <input type="search" class="search-input" placeholder="Buscar familiar…" aria-label="Buscar familiar" autocomplete="off">
+            <kbd class="search-kbd">/</kbd>
+            <div class="search-results" hidden></div>
+          </div>
+        </div>
+        <div class="tb-right">
+          <span class="counter" title="Integrantes registrados"></span>
+          <div class="btn-group">
+            <button type="button" class="icon-btn" data-act="undo" title="Deshacer (Ctrl+Z)">${icon('undo')}</button>
+            <button type="button" class="icon-btn" data-act="redo" title="Rehacer (Ctrl+Y)">${icon('redo')}</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm hide-sm" data-act="export">${icon('download', 16)}<span>Exportar</span></button>
+          <button type="button" class="icon-btn" data-act="more" title="Más opciones">${icon('more')}</button>
+          <button type="button" class="btn btn-primary" data-act="add">${icon('plus', 17)}<span class="hide-xs">Agregar familiar</span></button>
+        </div>
+      </header>
+      <div class="main">
+        <aside class="rail"></aside>
+        <button type="button" class="rail-open" data-act="rail-toggle" title="Generaciones">${icon('layers', 17)}</button>
+        <div class="canvas" tabindex="-1"></div>
+        <aside class="side-panel" aria-label="Persona seleccionada"></aside>
+        <div class="canvas-controls">
+          <button type="button" class="icon-btn" data-act="zoom-out" title="Alejar (−)">${icon('zoomOut')}</button>
+          <span class="zoom-level">100%</span>
+          <button type="button" class="icon-btn" data-act="zoom-in" title="Acercar (+)">${icon('zoomIn')}</button>
+          <span class="divider"></span>
+          <button type="button" class="icon-btn" data-act="fit" title="Ver todo el árbol (0)">${icon('fit')}</button>
+          <button type="button" class="icon-btn" data-act="center-home" title="Centrar en la persona principal">${icon('target')}</button>
+          <button type="button" class="icon-btn" data-act="legend" title="Leyenda">${icon('info')}</button>
+        </div>
+        <button type="button" class="overview-btn" data-act="overview" hidden>${icon('fit', 15)} Volver a la vista general</button>
+        <div class="empty-state" hidden></div>
+      </div>
+    </div>`);
+    this.root.replaceChildren(ws);
+    this.dom = {
+      ws,
+      canvas: $('.canvas', ws),
+      panel: $('.side-panel', ws),
+      rail: $('.rail', ws),
+      counter: $('.counter', ws),
+      search: $('.search-input', ws),
+      results: $('.search-results', ws),
+      zoom: $('.zoom-level', ws),
+      overview: $('.overview-btn', ws),
+      empty: $('.empty-state', ws),
+      saveState: $('.save-state', ws),
+      name: $('.tree-name', ws),
+    };
+    document.title = `${this.meta.name} · Raíces`;
+    this._setSaveState('saved');
+    if (this.prefs.railHidden || window.innerWidth < 900) ws.classList.add('rail-hidden');
+
+    this.view = new TreeView(this.dom.canvas, { photoUrl: this.photoUrl });
+    this.view.getInsets = () => {
+      if (window.innerWidth < 720) return { left: 0, right: 0 };
+      const railOpen = !this.dom.ws.classList.contains('rail-hidden') && this.dom.rail.childElementCount;
+      return { left: railOpen ? this.dom.rail.offsetWidth + 16 : 0, right: this.ui.selected ? this.dom.panel.offsetWidth + 16 : 0 };
+    };
+    this.view.addEventListener('select', (e) => this._onNodeClick(e.detail.id));
+    this.view.addEventListener('open', (e) => {
+      this.select(e.detail.id);
+      openPersonModal(this, e.detail.id);
+    });
+    this.view.addEventListener('toggle', (e) => this.toggleCollapse(e.detail.id));
+    this.view.addEventListener('background', () => this.select(null));
+    this.view.addEventListener('move', (e) => this.store.transact('Mover tarjeta', (d) => R.setPositions(d, e.detail.positions)));
+    this.view.addEventListener('viewchange', (e) => {
+      this.dom.zoom.textContent = `${Math.round(e.detail.k * 100)}%`;
+      this.meta.view = e.detail;
+      this._saveMeta();
+    });
+
+    ws.addEventListener('click', (e) => this._onWorkspaceClick(e));
+    this.dom.name.addEventListener('change', () => this.renameTree(this.dom.name.value));
+    this.dom.name.addEventListener('keydown', (e) => e.key === 'Enter' && this.dom.name.blur());
+    this._wireSearch();
+    document.addEventListener('keydown', this._onKey);
+    this._updateUndoButtons();
+  }
+
+  /** Recalcula layout y vuelve a pintar todo. */
+  refresh({ fit = false } = {}) {
+    if (!this.store || !this.view) return;
+    const g = this.store.graph;
+    const collapsed = new Set(this.meta.collapsed || []);
+    this.layout = computeLayout(g, { homeId: this.meta.homePersonId, collapsed });
+    if (!this.meta.homePersonId && this.layout.homeId) this.meta.homePersonId = this.layout.homeId;
+    this.view.selected = this.ui.selected;
+    this.view.setData({ graph: g, layout: this.layout, homeId: this.meta.homePersonId, collapsed });
+    this._applyHighlight();
+    this.view.setMatches(this.ui.matches);
+    this._applyFilter();
+    renderSidePanel(this);
+    renderGenerationRail(this);
+    this._updateCounter();
+    this._updateUndoButtons();
+    this._updateEmptyState();
+    this._updateOverviewBtn();
+    if (fit) requestAnimationFrame(() => this.view.fit(null, false));
+  }
+
+  _updateCounter() {
+    const total = this.store.graph.persons.length;
+    const archived = this.store.state.persons.size - total;
+    this.dom.counter.innerHTML = String(html`${icon('users', 15)}<b>${total}</b><span class="hide-sm">${total === 1 ? 'integrante' : 'integrantes'}</span>${archived ? html`<span class="muted hide-sm">· ${archived} archivado${archived > 1 ? 's' : ''}</span>` : ''}`);
+  }
+
+  _updateUndoButtons() {
+    if (!this.dom) return;
+    $('[data-act=undo]', this.dom.ws).disabled = !this.store?.canUndo;
+    $('[data-act=redo]', this.dom.ws).disabled = !this.store?.canRedo;
+  }
+
+  _updateEmptyState() {
+    const empty = this.store.graph.persons.length === 0;
+    this.dom.empty.hidden = !empty;
+    if (empty) {
+      this.dom.empty.innerHTML = String(html`<div class="empty-card">${icon('tree', 34)}<h3>Tu árbol está vacío</h3><p class="muted">Agrega a la primera persona para empezar a construir la familia.</p><button type="button" class="btn btn-primary" data-act="add">${icon('plus', 16)} Agregar la primera persona</button></div>`);
+    }
+  }
+
+  _updateOverviewBtn() {
+    const active = this.ui.selected || this.ui.hiddenLevels.size || this.ui.query;
+    this.dom.overview.hidden = !active;
+  }
+
+  /* ─────────────────────────── Selección y resaltado ─────────────────────────── */
+
+  _onNodeClick(id) {
+    this.select(id);
+    if (this.prefs.clickOpens) openPersonModal(this, id);
+  }
+
+  select(id, { center = false } = {}) {
+    if (!this.store) return;
+    if (id && !this.store.graph.has(id)) id = null;
+    // Si está oculta por una rama contraída, se expande para mostrarla.
+    if (id && this.layout && !this.layout.nodes.has(id)) {
+      const collapsed = new Set(this.meta.collapsed);
+      for (const c of [...collapsed]) if (this.store.graph.descendants(c).has(id)) collapsed.delete(c);
+      this.meta.collapsed = [...collapsed];
+      this._saveMeta();
+      this.ui.selected = id;
+      this.refresh();
+    }
+    // Si su generación está filtrada, se vuelve a mostrar.
+    const n = id && this.layout.nodes.get(id);
+    if (n && this.ui.hiddenLevels.has(n.level)) {
+      this.ui.hiddenLevels.delete(n.level);
+      this._applyFilter();
+      renderGenerationRail(this);
+    }
+    this.ui.selected = id;
+    this.view.setSelection(id);
+    this._applyHighlight();
+    renderSidePanel(this);
+    this._updateOverviewBtn();
+    if (id && center) this.view.centerOn(id);
+  }
+
+  _applyHighlight() {
+    const id = this.ui.selected;
+    const g = this.store.graph;
+    let set = null;
+    if (id && g.has(id)) {
+      if (this.ui.hlMode === 'lineage') set = g.lineage(id);
+      else if (this.ui.hlMode === 'ancestors') set = new Set([id, ...g.ancestors(id).keys()]);
+      else if (this.ui.hlMode === 'descendants') set = new Set([id, ...g.descendants(id).keys()]);
+      if (set && set.size <= 1 && this.ui.hlMode !== 'none') set = new Set([id, ...g.partners(id).map((x) => x.id)]);
+    }
+    this.view.setHighlight(set);
+  }
+
+  setHighlightMode(mode) {
+    this.ui.hlMode = mode;
+    this._applyHighlight();
+    renderSidePanel(this);
+    const g = this.store.graph;
+    const id = this.ui.selected;
+    if (id && mode !== 'none') {
+      const ids = mode === 'ancestors' ? new Set([id, ...g.ancestors(id).keys()]) : mode === 'descendants' ? new Set([id, ...g.descendants(id).keys()]) : g.lineage(id);
+      this.view.fit(new Set([...ids].filter((x) => this.layout.nodes.has(x))), true, { maxK: 1 });
+    }
+  }
+
+  _applyFilter() {
+    const hidden = new Set();
+    if (this.ui.hiddenLevels.size) for (const n of this.layout.nodes.values()) if (this.ui.hiddenLevels.has(n.level)) hidden.add(n.id);
+    this.view.setHidden(hidden);
+  }
+
+  toggleLevel(level) {
+    if (this.ui.hiddenLevels.has(level)) this.ui.hiddenLevels.delete(level);
+    else this.ui.hiddenLevels.add(level);
+    this._applyFilter();
+    renderGenerationRail(this);
+    this._updateOverviewBtn();
+  }
+
+  toggleCollapse(id) {
+    const set = new Set(this.meta.collapsed || []);
+    if (set.has(id)) set.delete(id);
+    else set.add(id);
+    this.meta.collapsed = [...set];
+    this._saveMeta();
+    this.refresh();
+  }
+
+  /** Vuelve a la vista general: sin selección, filtros ni búsqueda, y ajusta el zoom. */
+  overview() {
+    this.ui.hiddenLevels.clear();
+    this.ui.query = '';
+    this.ui.matches = new Set();
+    this.dom.search.value = '';
+    this.dom.results.hidden = true;
+    this.view.setMatches(this.ui.matches);
+    this._applyFilter();
+    this.select(null);
+    renderGenerationRail(this);
+    this.view.fit();
+  }
+
+  setHome(id) {
+    this.meta.homePersonId = id;
+    this._saveMeta();
+    this.refresh();
+    toast(`${fullName(this.store.graph.person(id))} es ahora la persona principal. Los parentescos y generaciones se calculan desde ella.`, { type: 'success' });
+  }
+
+  renameTree(name) {
+    const n = name.trim() || this.meta.name;
+    this.meta.name = n;
+    this.dom.name.value = n;
+    document.title = `${n} · Raíces`;
+    this._persistMeta();
+  }
+
+  undo() {
+    const label = this.store.undo();
+    if (label) toast(`Deshecho: ${label}`);
+    this._updateUndoButtons();
+  }
+
+  redo() {
+    const label = this.store.redo();
+    if (label) toast(`Rehecho: ${label}`);
+    this._updateUndoButtons();
+  }
+
+  deletePerson(id) {
+    const p = this.store.fullGraph.person(id);
+    this.store.transact('Eliminar persona', (d) => R.deletePerson(d, id));
+    toast(`${fullName(p)} eliminado/a`, { action: { label: 'Deshacer', fn: () => this.undo() }, duration: 7000 });
+  }
+
+  /* ─────────────────────────── Búsqueda ─────────────────────────── */
+
+  _wireSearch() {
+    const input = this.dom.search;
+    const box = this.dom.results;
+    let active = 0;
+    let results = [];
+    const render = () => {
+      const q = input.value.trim();
+      this.ui.query = q;
+      results = q ? searchPersons(this.store.graph.persons, q, 12) : [];
+      this.ui.matches = new Set(q ? searchPersons(this.store.graph.persons, q, 1000).map((p) => p.id) : []);
+      this.view.setMatches(this.ui.matches);
+      this._updateOverviewBtn();
+      active = 0;
+      if (!q) {
+        box.hidden = true;
+        return;
+      }
+      box.innerHTML = results.length
+        ? String(html`<div class="sr-head muted small">${this.ui.matches.size} coincidencia${this.ui.matches.size === 1 ? '' : 's'}</div>${results.map((p, i) => html`<button type="button" class="sr-item ${i === 0 ? 'active' : ''}" data-id="${p.id}">${avatarHTML(p, this.photoUrl, 28)}<span class="sr-text"><b>${fullName(p)}</b><span class="muted small">${[p.nickname && `“${p.nickname}”`, lifespan(p), p.birthPlace].filter(Boolean).join(' · ')}</span></span></button>`)}`)
+        : String(html`<div class="sr-empty muted">No se encontró a nadie con “${q}”.</div>`);
+      box.hidden = false;
+    };
+    const choose = (id) => {
+      box.hidden = true;
+      input.blur();
+      this.select(id, { center: true });
+    };
+    input.addEventListener('input', render);
+    input.addEventListener('focus', () => input.value && render());
+    input.addEventListener('blur', () => setTimeout(() => (box.hidden = true), 150));
+    input.addEventListener('keydown', (e) => {
+      const items = box.querySelectorAll('.sr-item');
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!items.length) return;
+        active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items.forEach((it, i) => it.classList.toggle('active', i === active));
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation(); // evita que el atajo global "Enter" abra la ficha
+        if (results[active]) choose(results[active].id);
+      } else if (e.key === 'Escape') {
+        e.stopPropagation();
+        input.value = '';
+        render();
+        input.blur();
+      }
+    });
+    box.addEventListener('mousedown', (e) => {
+      const it = e.target.closest('.sr-item');
+      if (!it) return;
+      e.preventDefault();
+      choose(it.dataset.id);
+    });
+  }
+
+  /* ─────────────────────────── Teclado ─────────────────────────── */
+
+  _onKey(e) {
+    if (!this.store) return;
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && e.key.toLowerCase() === 'z' && !typing) {
+      e.preventDefault();
+      if (e.shiftKey) this.redo();
+      else this.undo();
+      return;
+    }
+    if (mod && e.key.toLowerCase() === 'y' && !typing) {
+      e.preventDefault();
+      this.redo();
+      return;
+    }
+    if (mod && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      this.dom.search.focus();
+      return;
+    }
+    if (typing || hasModal() || mod || e.altKey) return;
+    const g = this.store.graph;
+    const sel = this.ui.selected;
+    const nodes = this.layout.nodes;
+    const pick = (ids) => ids.filter((id) => nodes.has(id));
+    switch (e.key) {
+      case '/':
+        e.preventDefault();
+        this.dom.search.focus();
+        break;
+      case '+':
+      case '=':
+        this.view.zoomBy(1.2);
+        break;
+      case '-':
+        this.view.zoomBy(1 / 1.2);
+        break;
+      case '0':
+        this.view.fit();
+        break;
+      case 'Escape':
+        this.select(null);
+        break;
+      case 'Enter':
+        if (sel) openPersonModal(this, sel);
+        break;
+      case 'n':
+      case 'N':
+        openAddRelative(this);
+        break;
+      case 'ArrowUp':
+      case 'ArrowDown':
+      case 'ArrowLeft':
+      case 'ArrowRight': {
+        e.preventDefault();
+        if (!sel) {
+          if (this.meta.homePersonId) this.select(this.meta.homePersonId, { center: true });
+          return;
+        }
+        let target = null;
+        if (e.key === 'ArrowUp') target = pick(g.parents(sel).map((x) => x.id))[0];
+        else if (e.key === 'ArrowDown') target = pick(g.children(sel).map((x) => x.id))[0];
+        else {
+          // Izquierda/derecha: vecino más cercano en la misma fila.
+          const me = nodes.get(sel);
+          const row = [...nodes.values()].filter((n) => n.y === me.y && n.id !== sel && !this.ui.hiddenLevels.has(n.level));
+          const side = row.filter((n) => (e.key === 'ArrowLeft' ? n.x < me.x : n.x > me.x));
+          side.sort((a, b) => Math.abs(a.x - me.x) - Math.abs(b.x - me.x));
+          target = side[0]?.id;
+        }
+        if (target) this.select(target, { center: true });
+        break;
+      }
+      default:
+    }
+  }
+
+  /* ─────────────────────────── Acciones de la barra ─────────────────────────── */
+
+  _onWorkspaceClick(e) {
+    const t = e.target;
+    const go = t.closest('[data-goto]');
+    if (go) return this.select(go.dataset.goto, { center: true });
+    const lv = t.closest('[data-level]');
+    if (lv) return this.view.centerOnLevel(+lv.dataset.level);
+    const flt = t.closest('[data-filter]');
+    if (flt) return this.toggleLevel(+flt.dataset.filter);
+    const hl = t.closest('[data-hl]');
+    if (hl) return this.setHighlightMode(hl.dataset.hl);
+    const btn = t.closest('[data-act]');
+    if (!btn) return;
+    const act = btn.dataset.act;
+    const sel = this.ui.selected;
+    switch (act) {
+      case 'add':
+        if (btn.closest('.side-panel')) return this._addMenu(btn, sel);
+        return openAddRelative(this);
+      case 'open':
+        return sel && openPersonModal(this, sel);
+      case 'close':
+        return this.select(null);
+      case 'center':
+        return sel && this.view.centerOn(sel);
+      case 'home':
+        return sel && this.setHome(sel);
+      case 'undo':
+        return this.undo();
+      case 'redo':
+        return this.redo();
+      case 'zoom-in':
+        return this.view.zoomBy(1.25);
+      case 'zoom-out':
+        return this.view.zoomBy(0.8);
+      case 'fit':
+        return this.view.fit();
+      case 'center-home':
+        return this.meta.homePersonId && this.select(this.meta.homePersonId, { center: true });
+      case 'overview':
+        return this.overview();
+      case 'export':
+        return this._exportMenu(btn);
+      case 'more':
+        return this._moreMenu(btn);
+      case 'legend':
+        return this._showLegend();
+      case 'rail-toggle':
+        this.dom.ws.classList.toggle('rail-hidden');
+        this.prefs.railHidden = this.dom.ws.classList.contains('rail-hidden');
+        return this._savePrefs();
+      case 'show-all':
+        this.ui.hiddenLevels.clear();
+        this._applyFilter();
+        renderGenerationRail(this);
+        return this._updateOverviewBtn();
+      case 'home-screen':
+        return this.showWelcome();
+      default:
+    }
+  }
+
+  _addMenu(anchor, id) {
+    const add = (relation, gender = '') => () => openAddRelative(this, { relation, targetId: id, gender });
+    showMenu(anchor, [
+      { label: 'Agregar padre', icon: 'plus', onClick: add('parent', 'M') },
+      { label: 'Agregar madre', icon: 'plus', onClick: add('parent', 'F') },
+      { label: 'Agregar pareja', icon: 'heart', onClick: add('partner') },
+      { label: 'Agregar hijo/a', icon: 'plus', onClick: add('child') },
+      { label: 'Agregar hermano/a', icon: 'plus', onClick: add('sibling') },
+    ], { align: 'left' });
+  }
+
+  _exportMenu(anchor) {
+    showMenu(anchor, [
+      { header: 'Imagen y documento' },
+      { label: 'Imagen PNG', icon: 'image', onClick: () => this.exportAs('png') },
+      { label: 'Documento PDF', icon: 'file', onClick: () => this.exportAs('pdf') },
+      { label: 'Imagen vectorial SVG', icon: 'image', onClick: () => this.exportAs('svg') },
+      { label: 'Imprimir', icon: 'printer', onClick: () => this.exportAs('print') },
+      'sep',
+      { header: 'Datos' },
+      { label: 'Copia de seguridad completa (JSON + fotos)', icon: 'fileJson', onClick: () => this.exportBackup(true) },
+      { label: 'Solo datos (JSON, sin fotos)', icon: 'fileJson', onClick: () => this.exportBackup(false) },
+    ]);
+  }
+
+  _moreMenu(anchor) {
+    const archived = this.store.state.persons.size - this.store.graph.persons.length;
+    const manual = [...this.store.state.persons.values()].some((p) => p.pos);
+    showMenu(anchor, [
+      { label: 'Exportar…', icon: 'download', onClick: () => this._exportMenu(anchor) },
+      { label: 'Importar / restaurar copia', icon: 'upload', onClick: () => this.importBackup() },
+      'sep',
+      { label: 'Expandir todas las ramas', icon: 'chevronDown', disabled: !this.meta.collapsed?.length, onClick: () => { this.meta.collapsed = []; this._saveMeta(); this.refresh(); } },
+      { label: 'Reorganizar automáticamente', icon: 'wand', disabled: !manual, onClick: () => this.store.transact('Reorganizar', (d) => R.clearAllPositions(d)) },
+      { label: `Personas archivadas (${archived})`, icon: 'archive', disabled: !archived, onClick: () => this._showArchived() },
+      'sep',
+      { label: this.prefs.clickOpens ? '✓ Clic abre la ficha' : 'Clic abre la ficha', icon: 'settings', onClick: () => { this.prefs.clickOpens = !this.prefs.clickOpens; this._savePrefs(); toast(this.prefs.clickOpens ? 'Un clic abrirá la ficha completa.' : 'Un clic solo selecciona; doble clic abre la ficha.'); } },
+      { label: 'Leyenda y atajos', icon: 'info', onClick: () => this._showLegend() },
+      'sep',
+      { label: 'Volver al inicio', icon: 'home', onClick: () => this.showWelcome() },
+    ]);
+  }
+
+  _savePrefs() {
+    localStorage.setItem(PREFS_KEY, JSON.stringify(this.prefs));
+  }
+
+  _showArchived() {
+    const list = [...this.store.state.persons.values()].filter((p) => p.archived);
+    const m = openModal({
+      title: 'Personas archivadas',
+      content: html`<p class="muted small">Las personas archivadas no aparecen en el árbol, pero conservan sus datos y relaciones.</p>
+        <ul class="archived-list">${list.map((p) => html`<li>${avatarHTML(p, this.photoUrl, 30)}<span class="grow"><b>${fullName(p)}</b> <span class="muted small">${lifespan(p)}</span></span>
+          <button type="button" class="btn btn-sm btn-ghost" data-restore="${p.id}">${icon('restore', 14)} Restaurar</button>
+          <button type="button" class="icon-btn sm danger" data-delete="${p.id}" title="Eliminar definitivamente">${icon('trash', 15)}</button></li>`)}</ul>`,
+    });
+    m.body.addEventListener('click', async (e) => {
+      const r = e.target.closest('[data-restore]');
+      if (r) {
+        this.store.transact('Restaurar', (d) => R.setArchived(d, r.dataset.restore, false));
+        r.closest('li').remove();
+        toast('Persona restaurada en el árbol', { type: 'success' });
+      }
+      const d = e.target.closest('[data-delete]');
+      if (d) {
+        const p = this.store.fullGraph.person(d.dataset.delete);
+        if (await confirmDialog({ title: 'Eliminar definitivamente', message: `¿Eliminar a ${fullName(p)} y sus relaciones?`, confirmText: 'Eliminar', danger: true })) {
+          this.deletePerson(p.id);
+          d.closest('li').remove();
+        }
+      }
+      if (!m.body.querySelector('li')) m.close();
+    });
+  }
+
+  _showLegend() {
+    const line = (style) => `<svg width="46" height="14"><path d="M2 7 H44" stroke="#a8a59c" stroke-width="1.8" fill="none" ${style}/></svg>`;
+    openModal({
+      title: 'Leyenda y atajos',
+      size: 'md',
+      content: html`<div class="legend-grid">
+        <div>${raw(line(''))}<span>Pareja / matrimonio · hijo biológico</span></div>
+        <div>${raw(line('stroke-dasharray="5 4"'))}<span>Pareja separada o divorciada</span></div>
+        <div>${raw(line('stroke-dasharray="2 4"'))}<span>Hijo adoptivo o de acogida</span></div>
+        <div><span class="lg-q">?</span><span>Hermanos con padres aún desconocidos</span></div>
+        <div><span class="lg-card dashed"></span><span>Persona sin nombre conocido</span></div>
+        <div><span class="lg-dot"></span><span>Datos incompletos</span></div>
+        <div><span class="lg-star">★</span><span>Persona principal (referencia de parentescos)</span></div>
+        <div><span class="lg-card gray">†</span><span>Persona fallecida</span></div>
+      </div>
+      <h4 class="form-section">Atajos</h4>
+      <div class="shortcuts">
+        <div><kbd>/</kbd> Buscar</div><div><kbd>N</kbd> Agregar familiar</div>
+        <div><kbd>↑</kbd><kbd>↓</kbd> Padres / hijos</div><div><kbd>←</kbd><kbd>→</kbd> Misma generación</div>
+        <div><kbd>Enter</kbd> Abrir ficha</div><div><kbd>Esc</kbd> Quitar selección</div>
+        <div><kbd>+</kbd><kbd>−</kbd> Zoom</div><div><kbd>0</kbd> Ver todo</div>
+        <div><kbd>Ctrl</kbd>+<kbd>Z</kbd> Deshacer</div><div><kbd>Mayús</kbd>+arrastrar: mover con descendientes</div>
+      </div>
+      <p class="muted small">Rueda del ratón o pellizco: zoom · Arrastrar el fondo: desplazarse · Arrastrar una tarjeta: reubicarla.</p>`,
+    });
+  }
+
+  /* ─────────────────────────── Exportar / importar ─────────────────────────── */
+
+  async _photoDataUrls() {
+    const map = new Map();
+    const photos = await this.adapter.getAllPhotos(this.meta.id);
+    for (const p of this.store.graph.persons) {
+      if (p.photoId && photos.has(p.photoId)) map.set(p.photoId, await blobToDataURL(photos.get(p.photoId)));
+    }
+    return map;
+  }
+
+  async exportAs(kind) {
+    const { exportPNG, exportPDF, exportSVG, printTree } = await import('../export/image.js');
+    const dataUrls = await this._photoDataUrls();
+    const hidden = this.view.hiddenSet;
+    const opts = {
+      graph: this.store.graph,
+      layout: { ...this.layout, nodes: new Map(this.view.nodes) },
+      photoUrl: (id) => dataUrls.get(id) || null,
+      homeId: this.meta.homePersonId,
+      title: this.meta.name,
+      hiddenSet: hidden,
+    };
+    const base = slugify(this.meta.name);
+    try {
+      toast('Generando…', { duration: 1500 });
+      if (kind === 'png') downloadBlob(await exportPNG(opts), `${base}.png`);
+      else if (kind === 'svg') downloadBlob(await exportSVG(opts), `${base}.svg`);
+      else if (kind === 'pdf') downloadBlob(await exportPDF(opts, { page: 'A3' }), `${base}.pdf`);
+      else if (kind === 'print') return printTree(opts);
+      toast('Exportación lista', { type: 'success' });
+    } catch (err) {
+      console.error(err);
+      toast('No se pudo exportar: ' + err.message, { type: 'error' });
+    }
+  }
+
+  async exportBackup(withPhotos = true) {
+    let photos = null;
+    if (withPhotos) {
+      photos = {};
+      const all = await this.adapter.getAllPhotos(this.meta.id);
+      const used = new Set([...this.store.state.persons.values()].map((p) => p.photoId));
+      for (const [id, blob] of all) if (used.has(id)) photos[id] = await blobToDataURL(blob);
+    }
+    const data = serializeTree({ meta: this.meta, state: this.store.state, photos });
+    const date = new Date().toISOString().slice(0, 10);
+    downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `${slugify(this.meta.name)}-${date}.json`);
+    toast(withPhotos ? 'Copia de seguridad descargada' : 'Datos exportados', { type: 'success' });
+  }
+
+  /** Importa una copia: crea un árbol nuevo o reemplaza el mismo árbol si ya existe. */
+  async importBackup(file = null) {
+    file = file || (await pickFile('application/json,.json'));
+    if (!file) return;
+    let data;
+    try {
+      data = parseBackup(await file.text());
+    } catch (err) {
+      toast(err.message, { type: 'error', duration: 7000 });
+      return;
+    }
+    const trees = await this.adapter.listTrees();
+    const existing = data.tree.id && trees.find((t) => t.id === data.tree.id);
+    let treeId = uid('t_');
+    if (existing) {
+      const replace = await confirmDialog({
+        title: 'Restaurar copia de seguridad',
+        message: `Ya existe el árbol "${existing.name}" (${existing.personCount} integrantes). ¿Quieres reemplazarlo con la copia (${data.persons.length} integrantes) o importarla como un árbol nuevo?`,
+        confirmText: 'Reemplazar árbol existente',
+        cancelText: 'Importar como nuevo',
+      });
+      if (replace) {
+        treeId = existing.id;
+        await this.adapter.deleteTree(existing.id);
+      }
+    }
+    const now = new Date().toISOString();
+    const meta = { id: treeId, name: data.tree.name, homePersonId: data.tree.homePersonId, collapsed: data.tree.collapsed, createdAt: data.tree.createdAt || now, updatedAt: now, schemaVersion: SCHEMA_VERSION };
+    await this.adapter.createTree(meta);
+    await this.adapter.replaceTree(treeId, data);
+    let photoCount = 0;
+    for (const [id, url] of Object.entries(data.photos || {})) {
+      try {
+        await this.adapter.putPhoto(treeId, id, await dataURLToBlob(url));
+        photoCount++;
+      } catch {
+        /* foto corrupta: se ignora */
+      }
+    }
+    await this.openTree(treeId);
+    toast(`Importado: ${data.persons.length} integrantes${photoCount ? `, ${photoCount} fotos` : ''}${data.warnings.length ? ` (${data.warnings.length} avisos corregidos)` : ''}`, { type: 'success', duration: 6000 });
+  }
+}

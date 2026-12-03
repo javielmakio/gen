@@ -1,0 +1,49 @@
+# Raíces · Árbol genealógico interactivo
+
+Aplicación web para construir y visualizar el árbol genealógico de una familia:
+hasta 5 generaciones (y más), relaciones complejas sin duplicar personas,
+fotos, búsqueda, exportación a PNG/SVG/PDF, impresión y copias de seguridad en JSON.
+
+HTML + CSS + JavaScript (módulos ES) **sin dependencias ni compilación**.
+
+## Cómo usarla
+
+```bash
+npm start            # http://localhost:8080
+```
+
+Sirve también desde cualquier hosting estático (GitHub Pages, Netlify…).
+Los módulos ES necesitan un servidor: abrir `index.html` con doble clic (`file://`) no funciona.
+
+Atajo: `http://localhost:8080/?demo` crea directamente el árbol de demostración.
+
+## Funciones
+
+- **Bienvenida**: crear árbol (con la primera persona), importar copia, continuar un árbol guardado, demostración (46 personas, 6 generaciones).
+- **Agregar familiar**: padre/madre, pareja, hijo/a, hermano/a o sin conexión. Se puede elegir una **persona existente** para conectarla sin duplicarla. El formulario avisa de posibles duplicados y explica dónde quedará la persona antes de guardar.
+- **Relaciones representadas**: parejas y matrimonios (y separaciones/divorcios), segundas parejas, hijos de cada pareja, hermanos, medios hermanos, hermanastros, primos, familias ensambladas, adopción y acogida, fallecidos, personas con datos incompletos o desconocidas, hermanos con padres aún desconocidos.
+- **Ficha (modal)**: información completa, edición, foto, agregar padre/madre/pareja/hijo/hermano, relaciones agrupadas (padres, parejas, hijos, hermanos, abuelos, tíos, primos, sobrinos, nietos), cambiar el tipo de filiación o el estado de la pareja, quitar relaciones, archivar/restaurar, eliminar y persona principal.
+- **Lienzo**: zoom (rueda/pellizco/botones), desplazamiento, ajustar a pantalla, centrar, arrastrar tarjetas (Mayús+arrastrar mueve también a los descendientes), contraer/expandir ramas, resaltar línea familiar / antepasados / descendientes, filtros y navegación por generación, teclado (↑↓←→, Enter, /, N, +, −, 0, Ctrl+Z).
+- **Paneles**: buscador (sin tener en cuenta tildes), contador de integrantes, indicador de generaciones registradas y completas (p. ej. 3/4 abuelos), panel lateral de la persona seleccionada, botón "Volver a la vista general".
+- **Parentescos calculados** en español respecto a la persona principal: tío abuelo, primo segundo, media hermana, hermanastro, padrastro, suegra, cuñado, tío político…
+- **Almacenamiento**: IndexedDB (varios árboles, fotos reducidas a 400 px), deshacer/rehacer, copia de seguridad completa en JSON (con fotos) y restauración. Exportación PNG, SVG y PDF, e impresión.
+
+## Pruebas
+
+```bash
+npm test             # pruebas unitarias del núcleo (node:test)
+npm run test:e2e     # 27 escenarios de extremo a extremo en Chromium (Playwright)
+```
+
+## Estructura
+
+```
+index.html · css/styles.css
+js/core/      modelo, grafo de consultas, operaciones de parentesco, nombres de parentesco, layout, store
+js/storage/   contrato del adaptador, IndexedDB, copias de seguridad
+js/ui/        app (controlador), lienzo SVG, renderizador, ficha, formularios, paneles, componentes
+js/export/    PNG/SVG/PDF (generador de PDF propio) e impresión
+js/data/      familia de demostración
+tests/        unitarias y e2e
+docs/ARCHITECTURE.md   arquitectura de datos y lógica de parentescos
+```

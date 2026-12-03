@@ -1,0 +1,13 @@
+{
+  "name": "arbol-genealogico",
+  "version": "1.0.0",
+  "description": "Aplicación web interactiva para construir y visualizar árboles genealógicos familiares.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e/run.mjs"
+  },
+  "license": "MIT"
+}
