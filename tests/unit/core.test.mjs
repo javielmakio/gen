@@ -330,3 +330,17 @@ test('residencia actual: etiqueta "Vive en" solo para vivos y demo con gente en 
   assert.ok(persons.filter((p) => p.deceased).every((p) => !p.livePlace));
   assert.ok(persons.some((p) => p.books.length));
 });
+
+import { toPhone, whatsappHref } from '../../js/core/model.js';
+
+test('equipo de fútbol y teléfono: saneado, etiqueta y enlace de WhatsApp', () => {
+  assert.equal(toPhone(' +57 (300) 123-4567 abc '), '+57 (300) 123-4567');
+  assert.equal(toPhone('123'), '');
+  assert.equal(toPhone('javascript:alert(1)'), '');
+  assert.equal(whatsappHref('+57 300 123 4567'), 'https://wa.me/573001234567');
+  const a = normalizePerson({ firstName: 'A', team: ' Atlético Nacional ' });
+  const b = normalizePerson({ firstName: 'B', team: 'atletico nacional' });
+  const idx = buildTagIndex([a, b]);
+  assert.equal(idx.team.length, 1);
+  assert.equal(idx.team[0].count, 2);
+});

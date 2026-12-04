@@ -10,7 +10,7 @@ import { html, raw, el, $ } from '../utils/dom.js';
 import { icon } from './icons.js';
 import { openModal, confirmDialog, toast, avatarHTML, showMenu } from './components.js';
 import { personFieldsHTML, wirePersonFields, readPersonFields } from './personForm.js';
-import { fullName, lifespan, age,  isIncomplete, birthPlaceLabel, livePlaceLabel, formatDate, UNION_STATUS, CHILD_KINDS } from '../core/model.js';
+import { fullName, lifespan, age,  isIncomplete, birthPlaceLabel, livePlaceLabel, formatDate, telHref, whatsappHref, UNION_STATUS, CHILD_KINDS } from '../core/model.js';
 import { relationship } from '../core/kinship.js';
 import * as R from '../core/relations.js';
 import { openAddRelative } from './addRelative.js';
@@ -112,6 +112,8 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
         ${p.deceased ? '' : row('Vive en', livePlaceLabel(p))}
         ${p.deceased ? row('Fallecimiento', [formatDate(p.deathDay, p.deathMonth, p.deathYear) || 'Fecha desconocida', p.deathPlace].filter(Boolean).join(' · ')) : ''}
         ${row('Ocupación', p.occupation)}
+        ${row('Equipo de fútbol', p.team ? html`<span class="team-val">⚽ ${p.team}</span>` : '')}
+        ${!p.deceased && p.phone ? row('Contacto', html`<span class="contact-val"><a href="${telHref(p.phone)}" class="contact-tel">${p.phone}</a><a href="${whatsappHref(p.phone)}" target="_blank" rel="noopener noreferrer" class="wa-btn" title="Escribir por WhatsApp">WhatsApp</a></span>`) : ''}
         ${row('Familia', summary)}
       </dl>
       ${isIncomplete(p) ? html`<p class="muted small">${icon('info', 13)} Faltan datos: ${[!p.firstName && 'nombre', !p.lastName && 'primer apellido', !p.birthYear && 'año de nacimiento', !(p.birthPlace || p.birthCountry) && 'lugar de nacimiento'].filter(Boolean).join(', ')}.</p>` : ''}

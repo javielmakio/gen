@@ -63,6 +63,15 @@ export function personFieldsHTML(p = {}, { compact = false } = {}) {
         <span class="field-label">País donde vive</span>
         <input class="input" name="liveCountry" value="${p.liveCountry || ''}" placeholder="Ej. Estados Unidos" autocomplete="off" list="dl-countries">
       </label>
+      <label class="field">
+        <span class="field-label">⚽ Equipo de fútbol <em>opcional</em></span>
+        <input class="input" name="team" value="${p.team || ''}" placeholder="Escribe o elige de la lista" autocomplete="off" list="dl-teams" maxlength="60">
+      </label>
+      <label class="field live-field" ${p.deceased ? raw('hidden') : ''}>
+        <span class="field-label">Número de contacto <em>opcional</em></span>
+        <input class="input" name="phone" type="tel" inputmode="tel" value="${p.phone || ''}" placeholder="Ej. +57 300 123 4567" autocomplete="off" maxlength="25">
+        <span class="field-hint">Con el indicativo del país (+57…) para que funcione WhatsApp. Lo verá cualquiera que abra la página.</span>
+      </label>
       <label class="field field-check span-2">
         <input type="checkbox" name="deceased" ${p.deceased ? raw('checked') : ''}>
         <span>Persona fallecida</span>
@@ -139,6 +148,8 @@ export function readPersonFields(root) {
     birthPlace: v('birthPlace'),
     birthCountry: v('birthCountry'),
     livePlace: deceased ? '' : v('livePlace'),
+    team: v('team'),
+    phone: deceased ? '' : v('phone'),
     liveCountry: deceased ? '' : v('liveCountry'),
     deceased,
     deathYear: deceased ? v('deathYear') : '',

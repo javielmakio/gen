@@ -94,8 +94,9 @@ await step('filtro por etiquetas: apellido (cualquiera de los dos) + país', asy
   await page.click('[data-act=filters]');
   await page.waitForSelector('.filter-pop');
   const sections = await page.locator('.fp-sec h4').allTextContents();
-  assert.equal(sections.length, 4);
-  assert.match(sections[3], /Vive en/);
+  assert.equal(sections.length, 5);
+  assert.match(sections[1], /Equipo de fútbol/);
+  assert.match(sections[4], /Vive en/);
   await page.click('.filter-pop .tag-chip[data-kind=surname][data-key="ruiz"]');
   const nRuiz = await page.evaluate(() => __app.ui.tagMatches.size);
   const expected = await page.evaluate(() => __app.store.graph.persons.filter((p) => [p.lastName, p.lastName2].includes('Ruiz')).length);
@@ -367,6 +368,35 @@ await step('libros: quitar un libro borra también su PDF', async () => {
   await page.waitForFunction(async (f) => !(await __app.adapter.getPhoto(__app.meta.id, f)), fileId);
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => !document.querySelector('.modal-overlay:not(.closing)'));
+});
+
+await step('equipo de fútbol (lista para elegir) y número de contacto con WhatsApp', async () => {
+  const id = await page.evaluate(() => __app.store.graph.persons.find((x) => x.firstName === 'Lucía').id);
+  await page.evaluate((id) => __app.openPerson(id), id);
+  await page.click('.person-modal [data-tab=edit]');
+  assert.equal(await page.inputValue('.person-modal [name=team]'), 'Real Madrid');
+  const options = await page.$$eval('#dl-teams option', (o) => o.map((x) => x.value));
+  assert.ok(options.includes('Atlético Nacional') && options.includes('Millonarios'));
+  assert.equal(options.filter((o) => o === 'Real Madrid').length, 1); // sin repetir los ya usados
+  await page.fill('.person-modal [name=team]', 'Atlético Nacional');
+  await page.fill('.person-modal [name=phone]', '+57 300 123 4567<script>');
+  await page.click('.person-modal .edit-form [type=submit]');
+  await page.waitForSelector('.person-modal .pm-content dl');
+  const txt = await page.textContent('.person-modal .pm-content');
+  assert.match(txt, /Equipo de fútbol\s*⚽ Atlético Nacional/);
+  assert.equal(await page.getAttribute('.person-modal .contact-tel', 'href'), 'tel:+573001234567');
+  assert.equal(await page.getAttribute('.person-modal .wa-btn', 'href'), 'https://wa.me/573001234567');
+  assert.equal(await page.textContent('.person-modal .contact-tel'), '+57 300 123 4567');
+  await page.screenshot({ path: '/tmp/claude-0/s/849975352064/scratchpad/team.png' });
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('.modal-overlay:not(.closing)'));
+  // Filtro por equipo
+  await page.click('[data-act=filters]');
+  await page.click('.filter-pop .tag-chip[data-kind=team][data-key="atletico de madrid"]');
+  const fans = await page.evaluate(() => __app.store.graph.persons.filter((p) => __app.ui.tagMatches.has(p.id)).map((p) => p.team));
+  assert.ok(fans.length === 3 && fans.every((t) => t === 'Atlético de Madrid'));
+  await page.click('.filter-pop [data-clear]');
+  await page.click('.filter-pop [data-done]');
 });
 
 await step('aviso de cumpleaños de hoy al abrir', async () => {

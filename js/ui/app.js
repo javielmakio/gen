@@ -12,7 +12,7 @@ import { icon } from './icons.js';
 import { toast, showMenu, confirmDialog, openModal, hasModal, avatarHTML } from './components.js';
 import { FamilyStore, stateFromArrays } from '../core/store.js';
 import { computeLayout } from '../core/layout.js';
-import { fullName, lifespan, uid, SCHEMA_VERSION } from '../core/model.js';
+import { fullName, lifespan, uid, SCHEMA_VERSION, TEAMS } from '../core/model.js';
 import * as R from '../core/relations.js';
 import { TreeView } from './treeView.js';
 import { renderSidePanel, renderGenerationRail } from './panels.js';
@@ -23,7 +23,7 @@ import { buildDemo } from '../data/demo.js';
 import { serializeTree, parseBackup } from '../storage/backup.js';
 import { processImageFile, blobToDataURL, dataURLToBlob } from '../utils/image.js';
 import { searchPersons } from '../utils/search.js';
-import { emptyTagSelection, tagSelectionSize, matchesTags, buildTagIndex } from '../core/tags.js';
+import { emptyTagSelection, tagSelectionSize, matchesTags, buildTagIndex, tagKey } from '../core/tags.js';
 import { toggleFilterPanel, closeFilterPanel, renderTagBar } from './filters.js';
 import { MapView } from './mapView.js';
 import { CalendarView, personEvents } from './calendarView.js';
@@ -614,7 +614,7 @@ export class App {
     }
     const idx = buildTagIndex(this.store.graph.persons);
     const opts = (list) => list.map((t) => html`<option value="${t.label}"></option>`);
-    box.innerHTML = String(html`<datalist id="dl-surnames">${opts(idx.surname)}</datalist><datalist id="dl-places">${opts(idx.place)}</datalist><datalist id="dl-countries">${opts(idx.country)}</datalist>`);
+    box.innerHTML = String(html`<datalist id="dl-surnames">${opts(idx.surname)}</datalist><datalist id="dl-places">${opts(idx.place)}</datalist><datalist id="dl-countries">${opts(idx.country)}</datalist><datalist id="dl-teams">${opts(idx.team)}${TEAMS.filter((t) => !idx.team.some((x) => tagKey(x.label) === tagKey(t))).map((t) => html`<option value="${t}"></option>`)}</datalist>`);
   }
 
   /* ─────────────────────────── Árbol / mapa ─────────────────────────── */

@@ -732,3 +732,11 @@ span.brand-btn:hover { background: none; }
   .book-item { flex-wrap: wrap; }
   .book-actions { width: 100%; justify-content: flex-start; }
 }
+
+/* ── Equipo de fútbol y contacto ── */
+.field-hint { display: block; margin-top: 4px; font-size: 12px; color: var(--text-3); line-height: 1.35; }
+.team-val { font-weight: 550; }
+.contact-val { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.contact-tel { font-weight: 550; text-decoration: none; }
+.wa-btn { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; background: #25d366; color: #fff !important; font-size: 12px; font-weight: 600; text-decoration: none; }
+.wa-btn:hover { background: #1ebe5b; }

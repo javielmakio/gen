@@ -13,7 +13,7 @@ export function searchPersons(persons, query, limit = 20) {
   for (const p of persons) {
     const name = normalize(fullName(p));
     const nick = normalize(p.nickname);
-    const hay = `${name} ${nick} ${normalize(p.birthPlace)} ${normalize(p.birthCountry)} ${normalize(p.livePlace)} ${normalize(p.liveCountry)} ${normalize(p.lastName2)} ${p.birthYear || ''} ${normalize(p.occupation)}`;
+    const hay = `${name} ${nick} ${normalize(p.birthPlace)} ${normalize(p.birthCountry)} ${normalize(p.livePlace)} ${normalize(p.liveCountry)} ${normalize(p.lastName2)} ${p.birthYear || ''} ${normalize(p.occupation)} ${normalize(p.team)}`;
     if (!terms.every((t) => hay.includes(t))) continue;
     let score = 0;
     if (name === q) score += 100;

@@ -53,11 +53,11 @@ export function buildDemo() {
   couple(francisco, anaT, 'married', 1927);
 
   // ── Generación 3: abuelos ──
-  const jose = P('José', 'Fernández García', 'M', 1928, { deathYear: 2010, birthPlace: 'Toledo', occupation: 'Ferroviario', description: 'Trabajó 40 años en RENFE. Gran contador de historias.' });
+  const jose = P('José', 'Fernández García', 'M', 1928, { deathYear: 2010, birthPlace: 'Toledo', occupation: 'Ferroviario', team: 'Atlético de Madrid', description: 'Trabajó 40 años en RENFE. Gran contador de historias.' });
   const isabel = P('Isabel', 'Fernández García', 'F', 1931, { deathYear: 2015, birthPlace: 'Toledo' });
   const tomas = P('Tomás', 'Herrera Gil', 'M', 1929, { deathYear: 2001, birthPlace: 'Madrid' });
   const mercedes = P('Mercedes', 'Navarro Díaz', 'F', 1932, { deathYear: 2019, birthPlace: 'Zaragoza', nickname: 'Merche', description: 'Costurera. Bordó el ajuar de toda la familia.' });
-  const pedro = P('Pedro', 'Ruiz Torres', 'M', 1929, { deathYear: 1975, birthPlace: 'Sevilla', occupation: 'Pescador' });
+  const pedro = P('Pedro', 'Ruiz Torres', 'M', 1929, { deathYear: 1975, birthPlace: 'Sevilla', occupation: 'Pescador', team: 'Real Betis' });
   const elena = P('Elena', 'Castillo Vega', 'F', 1936, { birthPlace: 'Cádiz', livePlace: 'Sevilla', description: 'La abuela de la familia. Enviudó joven y volvió a casarse.' });
   const ricardo = P('Ricardo', 'Molina Sanz', 'M', 1934, { deathYear: 2012, birthPlace: 'Málaga' });
   kids(manuel, rosa, [jose, isabel]);
@@ -70,11 +70,11 @@ export function buildDemo() {
 
   // ── Generación 4: padres y tíos ──
   const javierH = P('Javier', 'Herrera Fernández', 'M', 1958, { birthPlace: 'Madrid', livePlace: 'Miami, Estados Unidos', occupation: 'Arquitecto' });
-  const carlos = P('Carlos', 'Fernández Navarro', 'M', 1958, { birthPlace: 'Madrid', occupation: 'Ingeniero', description: 'Apasionado de la fotografía; digitalizó el archivo familiar.', books: [{ title: 'Álbum de la familia Fernández', year: 2015, description: 'Fotografías y recuerdos de cinco generaciones.' }] });
-  const anaF = P('Ana', 'Fernández Navarro', 'F', 1961, { birthPlace: 'Madrid', occupation: 'Médica' });
+  const carlos = P('Carlos', 'Fernández Navarro', 'M', 1958, { birthPlace: 'Madrid', occupation: 'Ingeniero', team: 'Atlético de Madrid', description: 'Apasionado de la fotografía; digitalizó el archivo familiar.', books: [{ title: 'Álbum de la familia Fernández', year: 2015, description: 'Fotografías y recuerdos de cinco generaciones.' }] });
+  const anaF = P('Ana', 'Fernández Navarro', 'F', 1961, { birthPlace: 'Madrid', occupation: 'Médica', team: 'Real Madrid' });
   const miguel = P('Miguel', 'Ortiz Sanz', 'M', 1959, { birthPlace: 'Valladolid' });
   const jorge = P('Jorge', 'Fernández Navarro', 'M', 1965, { birthPlace: 'Madrid', livePlace: 'Buenos Aires, Argentina', nickname: 'Coque', occupation: 'Músico' });
-  const laura = P('Laura', 'Ruiz Castillo', 'F', 1962, { birthPlace: 'Cádiz', livePlace: 'Madrid', occupation: 'Profesora', books: [{ title: 'Cuentos de la Bahía', year: 2009, description: 'Relatos para niños inspirados en su infancia en Cádiz.' }] });
+  const laura = P('Laura', 'Ruiz Castillo', 'F', 1962, { birthPlace: 'Cádiz', livePlace: 'Madrid', occupation: 'Profesora', team: 'Real Betis', books: [{ title: 'Cuentos de la Bahía', year: 2009, description: 'Relatos para niños inspirados en su infancia en Cádiz.' }] });
   const raul = P('Raúl', 'Ruiz Castillo', 'M', 1960, { deathYear: 2001, birthPlace: 'Cádiz' });
   const sergio = P('Sergio', 'Molina Castillo', 'M', 1979, { birthPlace: 'Málaga', description: 'Medio hermano de Laura (hijo del segundo matrimonio de Elena).' });
   const nuria = P('Nuria', 'Prats Coll', 'F', 1981, { birthPlace: 'Barcelona' });
@@ -91,8 +91,8 @@ export function buildDemo() {
   couple(carlos, beatriz, 'partner', 2005);
 
   // ── Generación 5: hijos, hermanos y primos ──
-  const diego = P('Diego', 'Fernández Ruiz', 'M', 1989, { birthPlace: 'Madrid', livePlace: 'Londres, Reino Unido', occupation: 'Chef' });
-  const lucia = P('Lucía', 'Fernández Ruiz', 'F', 1992, { birthPlace: 'Madrid', occupation: 'Diseñadora', description: 'Creadora de este árbol genealógico.' });
+  const diego = P('Diego', 'Fernández Ruiz', 'M', 1989, { birthPlace: 'Madrid', livePlace: 'Londres, Reino Unido', occupation: 'Chef', team: 'Atlético de Madrid' });
+  const lucia = P('Lucía', 'Fernández Ruiz', 'F', 1992, { birthPlace: 'Madrid', occupation: 'Diseñadora', team: 'Real Madrid', description: 'Creadora de este árbol genealógico.' });
   const clara = P('Clara', 'Méndez Ríos', 'F', 1990, { birthPlace: 'Oviedo', livePlace: 'Londres, Reino Unido' });
   const alvaro = P('Álvaro', 'Gómez Prieto', 'M', 1990, { birthPlace: 'Salamanca' });
   const hugo = P('Hugo', 'Vidal', 'M', 1990, { birthPlace: 'Valencia', description: 'Hijo de Andrés de una relación anterior; hermanastro de Lucía.' });

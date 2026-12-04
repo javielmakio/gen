@@ -118,6 +118,26 @@ function normalizeBooks(list) {
     .filter((b) => b.title);
 }
 
+/* ─────────────────────── Fútbol y contacto ─────────────────────── */
+
+/** Equipos sugeridos (se puede escribir cualquier otro). */
+export const TEAMS = [
+  'Atlético Nacional', 'Millonarios', 'América de Cali', 'Independiente Medellín', 'Deportivo Cali', 'Junior',
+  'Independiente Santa Fe', 'Once Caldas', 'Deportes Tolima', 'Deportivo Pereira', 'Atlético Bucaramanga',
+  'Deportivo Pasto', 'Envigado', 'Águilas Doradas', 'Alianza', 'La Equidad', 'Cúcuta Deportivo', 'Boyacá Chicó',
+  'Real Madrid', 'FC Barcelona', 'Atlético de Madrid', 'Sevilla FC', 'Real Betis', 'Valencia CF', 'Athletic Club',
+  'Manchester United', 'Manchester City', 'Liverpool', 'Chelsea', 'Arsenal', 'Bayern Múnich', 'Juventus',
+  'AC Milan', 'Inter de Milán', 'PSG', 'Boca Juniors', 'River Plate', 'Flamengo', 'Selección Colombia',
+];
+
+/** Teléfono: solo dígitos, espacios, +, guiones, puntos y paréntesis; al menos 6 dígitos. */
+export function toPhone(v) {
+  const s = str(v).replace(/[^\d+\s().-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 25);
+  return (s.match(/\d/g) || []).length >= 6 ? s : '';
+}
+export const telHref = (phone) => `tel:${phone.replace(/[^\d+]/g, '')}`;
+export const whatsappHref = (phone) => `https://wa.me/${phone.replace(/\D/g, '')}`;
+
 /* ───────────────────────────── Person ───────────────────────────── */
 
 export function normalizePerson(d) {
@@ -138,6 +158,8 @@ export function normalizePerson(d) {
     liveCountry: str(d.liveCountry),
     liveGeo: validGeo(d.liveGeo),
     books: normalizeBooks(d.books), // libros escritos por la persona
+    team: str(d.team).slice(0, 60), // equipo de fútbol
+    phone: toPhone(d.phone), // número de contacto (visible para quien vea el árbol)
     deceased: Boolean(d.deceased || toYear(d.deathYear)),
     deathYear: toYear(d.deathYear),
     deathMonth: toMonth(d.deathMonth),
