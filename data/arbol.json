@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:19:47.639Z",
+ "exportedAt": "2026-12-04T18:21:06.206Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -266,6 +266,37 @@
    "createdAt": "2026-12-04T18:17:48.000Z",
    "updatedAt": "2026-12-04T18:18:43.086Z",
    "rev": 3
+  },
+  {
+   "id": "p_81decf51-7a54-4cf5-b7f7-4dd4a0b31038",
+   "firstName": "BIBIANA ANDREA",
+   "lastName": "CARDONA",
+   "lastName2": "DIAZ",
+   "nickname": "",
+   "gender": "F",
+   "birthYear": 1998,
+   "birthMonth": 3,
+   "birthDay": 29,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": null,
+   "livePlace": "BOGOTÁ, D.C.",
+   "liveCountry": "Colombia",
+   "liveGeo": null,
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:21:03.705Z",
+   "updatedAt": "2026-12-04T18:21:03.705Z",
+   "rev": 1
   }
  ],
  "unions": [
@@ -339,6 +370,15 @@
    "kind": "biological",
    "createdAt": "2026-12-04T18:15:52.531Z",
    "updatedAt": "2026-12-04T18:15:52.531Z",
+   "rev": 1
+  },
+  {
+   "id": "l_80500fbc-8b1f-45d6-b57b-dd08edc93c64",
+   "unionId": "u_28c9bc3d-84f4-4060-af1c-5e7386e0fc7b",
+   "childId": "p_81decf51-7a54-4cf5-b7f7-4dd4a0b31038",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:21:03.705Z",
+   "updatedAt": "2026-12-04T18:21:03.705Z",
    "rev": 1
   }
  ]
