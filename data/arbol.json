@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:44:46.759Z",
+ "exportedAt": "2026-12-04T17:44:50.507Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -1010,33 +1010,6 @@
    "rev": 1
   },
   {
-   "id": "p_17fcace4-8761-48ba-8c78-9801e5c0247a",
-   "firstName": "Marta",
-   "lastName": "Ortiz",
-   "lastName2": "Fernández",
-   "nickname": "",
-   "gender": "F",
-   "birthYear": 1994,
-   "birthMonth": 8,
-   "birthDay": 27,
-   "birthPlace": "Madrid",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:43:44.134Z",
-   "updatedAt": "2026-12-04T17:43:44.134Z",
-   "rev": 1
-  },
-  {
    "id": "p_15c29206-1876-4d9d-ba9d-bf2c8f7c3b19",
    "firstName": "Leo",
    "lastName": "Molina",
@@ -1481,15 +1454,6 @@
    "id": "l_bc6ad39d-f1fd-4400-94c5-ef9217eabb5b",
    "unionId": "u_d833bd13-5dda-4189-9443-d4da5845f2c5",
    "childId": "p_abdb83d3-5b47-4d68-a542-a54f67f717df",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:43:44.134Z",
-   "updatedAt": "2026-12-04T17:43:44.134Z",
-   "rev": 1
-  },
-  {
-   "id": "l_f715a15d-8dfd-46ad-b15b-fb972d9cfc8d",
-   "unionId": "u_d833bd13-5dda-4189-9443-d4da5845f2c5",
-   "childId": "p_17fcace4-8761-48ba-8c78-9801e5c0247a",
    "kind": "biological",
    "createdAt": "2026-12-04T17:43:44.134Z",
    "updatedAt": "2026-12-04T17:43:44.134Z",
