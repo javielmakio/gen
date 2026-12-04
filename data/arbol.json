@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:23:19.967Z",
+ "exportedAt": "2026-12-04T18:26:14.913Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -340,6 +340,37 @@
    "createdAt": "2026-12-04T18:23:17.465Z",
    "updatedAt": "2026-12-04T18:23:17.465Z",
    "rev": 1
+  },
+  {
+   "id": "p_92cb751e-7cdb-4226-b71c-8bbb2ead8396",
+   "firstName": "JOSE ABAD",
+   "lastName": "GIRALDO",
+   "lastName2": "PEREZ",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1955,
+   "birthMonth": 10,
+   "birthDay": 31,
+   "birthPlace": "FLORENCIA, CALDAS",
+   "birthCountry": "Colombia",
+   "birthGeo": null,
+   "livePlace": "",
+   "liveCountry": "",
+   "liveGeo": null,
+   "books": [],
+   "deceased": true,
+   "deathYear": 2025,
+   "deathMonth": 10,
+   "deathDay": 18,
+   "deathPlace": "Bogotá",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:26:12.412Z",
+   "updatedAt": "2026-12-04T18:26:12.412Z",
+   "rev": 1
   }
  ],
  "unions": [
@@ -431,6 +462,15 @@
    "kind": "biological",
    "createdAt": "2026-12-04T18:23:17.465Z",
    "updatedAt": "2026-12-04T18:23:17.465Z",
+   "rev": 1
+  },
+  {
+   "id": "l_8ae5b040-fdf5-428f-a3b0-86acd568e71e",
+   "unionId": "u_7fd2455d-7e0c-4823-b1c1-193f1a8bd19a",
+   "childId": "p_92cb751e-7cdb-4226-b71c-8bbb2ead8396",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:26:12.412Z",
+   "updatedAt": "2026-12-04T18:26:12.412Z",
    "rev": 1
   }
  ]
