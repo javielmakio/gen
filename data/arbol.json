@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:44:08.563Z",
+ "exportedAt": "2026-12-04T17:44:12.080Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -10,33 +10,6 @@
   "createdAt": "2026-12-04T17:43:44.134Z"
  },
  "persons": [
-  {
-   "id": "p_764640e2-5df9-4de9-baf2-e7a311989678",
-   "firstName": "Antonio",
-   "lastName": "Fernández",
-   "lastName2": "Gil",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 1862,
-   "birthMonth": 11,
-   "birthDay": 22,
-   "birthPlace": "Toledo",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 1931,
-   "deathMonth": 3,
-   "deathDay": 28,
-   "deathPlace": "",
-   "occupation": "Agricultor",
-   "description": "Cultivaba olivos en la finca familiar de Los Yébenes.",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:43:44.133Z",
-   "updatedAt": "2026-12-04T17:43:44.133Z",
-   "rev": 1
-  },
   {
    "id": "p_1d3312d5-44e3-4c2e-829b-018d2ff0436f",
    "firstName": "Ramón",
@@ -1121,15 +1094,13 @@
  "unions": [
   {
    "id": "u_95acda36-421d-4207-a485-6210fcdf0517",
-   "partners": [
-    "p_764640e2-5df9-4de9-baf2-e7a311989678"
-   ],
+   "partners": [],
    "status": "married",
    "startYear": 1890,
    "endYear": null,
    "createdAt": "2026-12-04T17:43:44.134Z",
-   "updatedAt": "2026-12-04T17:44:08.104Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T17:44:11.705Z",
+   "rev": 3
   },
   {
    "id": "u_bd28be29-dd38-4bad-8150-af7fcf3d63c0",
