@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:48:33.799Z",
+ "exportedAt": "2026-12-04T17:48:38.026Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -141,33 +141,6 @@
    "deathPlace": "",
    "occupation": "Pescador",
    "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
-   "id": "p_f25e08eb-a922-4c76-b23b-f215c287b91f",
-   "firstName": "Elena",
-   "lastName": "Castillo",
-   "lastName2": "Vega",
-   "nickname": "",
-   "gender": "F",
-   "birthYear": 1936,
-   "birthMonth": 7,
-   "birthDay": 2,
-   "birthPlace": "Cádiz",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "La abuela de la familia. Enviudó joven y volvió a casarse.",
    "photoId": null,
    "archived": false,
    "pos": null,
@@ -883,26 +856,13 @@
   {
    "id": "u_e00f3537-427a-41b8-bfa5-fef2bd6b1cc2",
    "partners": [
-    "p_6c56c3c8-cdfa-4f0f-a55b-97f60b058275",
-    "p_f25e08eb-a922-4c76-b23b-f215c287b91f"
+    "p_6c56c3c8-cdfa-4f0f-a55b-97f60b058275"
    ],
    "status": "widowed",
    "startYear": 1958,
    "endYear": 1975,
    "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "u_2acb8d95-71ea-4e8c-be9f-d9e2ef8976bb",
-   "partners": [
-    "p_f25e08eb-a922-4c76-b23b-f215c287b91f"
-   ],
-   "status": "married",
-   "startYear": 1978,
-   "endYear": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:48:33.195Z",
+   "updatedAt": "2026-12-04T17:48:35.524Z",
    "rev": 2
   },
   {
@@ -1062,15 +1022,6 @@
    "id": "l_960d6a48-cfe4-4f56-be5a-b87170b5e086",
    "unionId": "u_e00f3537-427a-41b8-bfa5-fef2bd6b1cc2",
    "childId": "p_0bae094c-f03a-42ea-8147-a0cf5e86e339",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "l_534bb2c5-0977-4934-9981-c36ec91dcdf6",
-   "unionId": "u_2acb8d95-71ea-4e8c-be9f-d9e2ef8976bb",
-   "childId": "p_127f7f1e-2acb-4159-8c45-68d1ad6b5938",
    "kind": "biological",
    "createdAt": "2026-12-04T17:47:07.434Z",
    "updatedAt": "2026-12-04T17:47:07.434Z",
