@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:42:51.871Z",
+ "exportedAt": "2026-12-04T18:43:43.785Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -615,6 +615,37 @@
    "createdAt": "2026-12-04T18:42:49.369Z",
    "updatedAt": "2026-12-04T18:42:49.369Z",
    "rev": 1
+  },
+  {
+   "id": "p_abc135eb-3ee4-4946-bac1-e421115f8fe9",
+   "firstName": "JUAN DIEGO",
+   "lastName": "CARDONA",
+   "lastName2": "CUBILLOS",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 2021,
+   "birthMonth": 4,
+   "birthDay": 23,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": null,
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": null,
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:43:41.284Z",
+   "updatedAt": "2026-12-04T18:43:41.284Z",
+   "rev": 1
   }
  ],
  "unions": [
@@ -790,6 +821,15 @@
    "kind": "biological",
    "createdAt": "2026-12-04T18:42:49.370Z",
    "updatedAt": "2026-12-04T18:42:49.370Z",
+   "rev": 1
+  },
+  {
+   "id": "l_04d62200-3de9-4fc1-b49c-ed1e2f980b9e",
+   "unionId": "u_a4b44c00-3042-4e4c-b9d7-e867ad8bcdd0",
+   "childId": "p_abc135eb-3ee4-4946-bac1-e421115f8fe9",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:43:41.284Z",
+   "updatedAt": "2026-12-04T18:43:41.284Z",
    "rev": 1
   }
  ]
