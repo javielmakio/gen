@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:49:32.124Z",
+ "exportedAt": "2026-12-04T17:49:38.720Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -60,33 +60,6 @@
    "deathPlace": "",
    "occupation": "Músico",
    "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "p_127f7f1e-2acb-4159-8c45-68d1ad6b5938",
-   "firstName": "Sergio",
-   "lastName": "Molina",
-   "lastName2": "Castillo",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 1979,
-   "birthMonth": 12,
-   "birthDay": 22,
-   "birthPlace": "Málaga",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "Medio hermano de Laura (hijo del segundo matrimonio de Elena).",
    "photoId": null,
    "archived": false,
    "pos": null,
@@ -230,33 +203,6 @@
    "rev": 1
   },
   {
-   "id": "p_b62c3296-4756-4fd4-a9af-1d5bbaabc36d",
-   "firstName": "Daniel",
-   "lastName": "Fernández",
-   "lastName2": "",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 2005,
-   "birthMonth": 12,
-   "birthDay": 21,
-   "birthPlace": "Bogotá",
-   "birthCountry": "Colombia",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "Adoptado por Jorge en 2009.",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
    "id": "p_e637de91-454c-48a3-a64f-f6ab90e4fc07",
    "firstName": "Martina",
    "lastName": "Fernández",
@@ -374,18 +320,6 @@
    "rev": 2
   },
   {
-   "id": "u_4eaf6bbe-0047-4bf1-9fb0-275c986cdf4c",
-   "partners": [
-    "p_1a50b22f-59bf-49e8-adec-507b12c206e4"
-   ],
-   "status": "unknown",
-   "startYear": null,
-   "endYear": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
    "id": "u_a88dd99d-f2b5-4131-8d07-df882aa1e6e7",
    "partners": [
     "p_8af94ce0-5462-4b59-95ce-f66a7e466579",
@@ -454,15 +388,6 @@
    "unionId": "u_74d80759-c61c-4d5d-9223-3e8736e0e837",
    "childId": "p_c37e5e68-b4c2-4e16-ac56-5f929849907a",
    "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "l_6af5a5c0-ef6a-4251-acf3-ee5fb2a44e02",
-   "unionId": "u_4eaf6bbe-0047-4bf1-9fb0-275c986cdf4c",
-   "childId": "p_b62c3296-4756-4fd4-a9af-1d5bbaabc36d",
-   "kind": "adopted",
    "createdAt": "2026-12-04T17:47:07.434Z",
    "updatedAt": "2026-12-04T17:47:07.434Z",
    "rev": 1
