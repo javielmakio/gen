@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:49:19.547Z",
+ "exportedAt": "2026-12-04T17:49:22.966Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -30,33 +30,6 @@
    "deathPlace": "",
    "occupation": "Herrero",
    "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
-   "id": "p_50bda43a-4e36-47f8-97b2-22b05a9f2cbb",
-   "firstName": "",
-   "lastName": "",
-   "lastName2": "",
-   "nickname": "",
-   "gender": "F",
-   "birthYear": null,
-   "birthMonth": null,
-   "birthDay": null,
-   "birthPlace": "",
-   "birthCountry": "",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "Esposa de Ramón. Pendiente de investigar en el archivo parroquial.",
    "photoId": null,
    "archived": false,
    "pos": null,
@@ -477,19 +450,6 @@
   }
  ],
  "unions": [
-  {
-   "id": "u_d445d553-494a-4e3f-af58-8df8a52034e7",
-   "partners": [
-    "p_bdce1388-0361-40d6-93b2-78cbe97a28b7",
-    "p_50bda43a-4e36-47f8-97b2-22b05a9f2cbb"
-   ],
-   "status": "married",
-   "startYear": null,
-   "endYear": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
   {
    "id": "u_5b1dddeb-2e0e-4419-8cf5-a9c925cfd200",
    "partners": [],
