@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:52:12.671Z",
+ "exportedAt": "2026-12-04T17:53:29.752Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -36,8 +36,49 @@
    "createdAt": "2026-12-04T17:52:09.385Z",
    "updatedAt": "2026-12-04T17:52:09.385Z",
    "rev": 1
+  },
+  {
+   "id": "p_08af0d50-bddc-49b9-8fac-210323f87cb2",
+   "firstName": "LIBARDO",
+   "lastName": "GIRALDO",
+   "lastName2": "MURILLO",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1930,
+   "birthMonth": 11,
+   "birthDay": 9,
+   "birthPlace": "FLORENCIA, CALDAS",
+   "birthCountry": "Colombia",
+   "birthGeo": null,
+   "deceased": true,
+   "deathYear": 2023,
+   "deathMonth": 10,
+   "deathDay": 10,
+   "deathPlace": "Bogotá",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T17:53:27.251Z",
+   "updatedAt": "2026-12-04T17:53:27.251Z",
+   "rev": 1
   }
  ],
- "unions": [],
+ "unions": [
+  {
+   "id": "u_7fd2455d-7e0c-4823-b1c1-193f1a8bd19a",
+   "partners": [
+    "p_fd7f6696-b33d-4b04-acff-37e46e2866e4",
+    "p_08af0d50-bddc-49b9-8fac-210323f87cb2"
+   ],
+   "status": "married",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-04T17:53:27.251Z",
+   "updatedAt": "2026-12-04T17:53:27.251Z",
+   "rev": 1
+  }
+ ],
  "links": []
 }
