@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:19:18.799Z",
+ "exportedAt": "2026-12-04T18:19:23.771Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -103,7 +103,11 @@
    },
    "livePlace": "EL COLEGIO, CUNDINAMARCA",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 4.58026,
+    "lng": -74.44237,
+    "q": "el colegio, cundinamarca, colombia"
+   },
    "books": [],
    "deceased": false,
    "deathYear": null,
@@ -116,8 +120,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:02:04.869Z",
-   "updatedAt": "2026-12-04T18:19:16.297Z",
-   "rev": 4
+   "updatedAt": "2026-12-04T18:19:21.270Z",
+   "rev": 5
   },
   {
    "id": "p_d6315747-fbd0-4b9f-a021-260515aa3d0a",
