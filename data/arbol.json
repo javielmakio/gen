@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:19:23.771Z",
+ "exportedAt": "2026-12-04T18:19:47.639Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -210,7 +210,7 @@
     "lng": -74.08363,
     "q": "bogotá, colombia"
    },
-   "livePlace": "",
+   "livePlace": "Bogotá",
    "liveCountry": "",
    "liveGeo": null,
    "books": [],
@@ -225,8 +225,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:15:52.531Z",
-   "updatedAt": "2026-12-04T18:18:40.568Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:19:45.138Z",
+   "rev": 3
   },
   {
    "id": "p_d661b5ef-0067-47b5-94bb-79dd6df990e0",
