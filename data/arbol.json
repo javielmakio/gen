@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:46:05.670Z",
+ "exportedAt": "2026-12-04T18:46:09.677Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -347,7 +347,11 @@
    },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "books": [],
    "deceased": false,
    "deathYear": null,
@@ -360,8 +364,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:23:17.465Z",
-   "updatedAt": "2026-12-04T18:46:03.169Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
   },
   {
    "id": "p_92cb751e-7cdb-4226-b71c-8bbb2ead8396",
@@ -426,7 +430,11 @@
    },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "books": [],
    "deceased": false,
    "deathYear": null,
@@ -439,8 +447,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:27:49.130Z",
-   "updatedAt": "2026-12-04T18:46:03.169Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
   },
   {
    "id": "p_7664fca2-c564-4634-95ad-dc75646db0dd",
@@ -461,7 +469,11 @@
    },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "books": [],
    "deceased": false,
    "deathYear": null,
@@ -474,8 +486,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:35:07.306Z",
-   "updatedAt": "2026-12-04T18:46:03.169Z",
-   "rev": 3
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 4
   },
   {
    "id": "p_aa7319b3-45e9-4bbe-8d9e-e511afcbfa73",
@@ -496,7 +508,11 @@
    },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "books": [],
    "deceased": false,
    "deathYear": null,
@@ -509,8 +525,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:37:43.205Z",
-   "updatedAt": "2026-12-04T18:46:03.169Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
   },
   {
    "id": "p_753e6dd6-4098-45a2-bfd3-e772dd812edc",
@@ -531,7 +547,11 @@
    },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "books": [],
    "deceased": false,
    "deathYear": null,
@@ -544,8 +564,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:39:32.626Z",
-   "updatedAt": "2026-12-04T18:46:03.169Z",
-   "rev": 3
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 4
   },
   {
    "id": "p_859d8397-12d4-4fc8-bc94-abdb963ae6a0",
@@ -566,7 +586,11 @@
    },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "books": [],
    "deceased": false,
    "deathYear": null,
@@ -579,8 +603,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:40:54.001Z",
-   "updatedAt": "2026-12-04T18:46:03.169Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
   },
   {
    "id": "p_39abaf3a-1f33-4804-8499-912c940c27be",
@@ -601,7 +625,11 @@
    },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "books": [],
    "deceased": false,
    "deathYear": null,
@@ -614,8 +642,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:41:54.003Z",
-   "updatedAt": "2026-12-04T18:46:03.169Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
   },
   {
    "id": "p_1d2ce0cd-8e77-4ada-93e5-d395111fbe1a",
@@ -636,7 +664,11 @@
    },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "books": [],
    "deceased": false,
    "deathYear": null,
@@ -649,8 +681,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:42:49.369Z",
-   "updatedAt": "2026-12-04T18:46:03.169Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
   },
   {
    "id": "p_abc135eb-3ee4-4946-bac1-e421115f8fe9",
@@ -671,7 +703,11 @@
    },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "books": [],
    "deceased": false,
    "deathYear": null,
@@ -684,8 +720,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:43:41.284Z",
-   "updatedAt": "2026-12-04T18:46:03.169Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
   },
   {
    "id": "p_578eb80b-4ec7-4ff3-9800-670c93500ddb",
@@ -706,7 +742,11 @@
    },
    "livePlace": "MEDELLIN",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 6.26973,
+    "lng": -75.60256,
+    "q": "medellin, colombia"
+   },
    "books": [],
    "deceased": false,
    "deathYear": null,
@@ -719,8 +759,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:44:34.600Z",
-   "updatedAt": "2026-12-04T18:46:03.169Z",
-   "rev": 3
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 4
   }
  ],
  "unions": [
