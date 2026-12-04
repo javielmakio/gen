@@ -5,7 +5,7 @@
 import { html, raw } from '../utils/dom.js';
 import { icon } from './icons.js';
 import { avatarHTML } from './components.js';
-import { fullName, lifespan, isIncomplete } from '../core/model.js';
+import { fullName, lifespan, isIncomplete, birthPlaceLabel } from '../core/model.js';
 import { relationship, generationLabel } from '../core/kinship.js';
 import { genColor, genNumber } from './treeRenderer.js';
 
@@ -41,7 +41,7 @@ export function renderSidePanel(app) {
       <div class="sp-avatar">${avatarHTML(p, app.photoUrl, 84)}</div>
       <h3>${fullName(p)}</h3>
       ${p.nickname ? html`<div class="muted">“${p.nickname}”</div>` : ''}
-      <div class="sp-meta">${[lifespan(p), p.birthPlace].filter(Boolean).join(' · ')}</div>
+      <div class="sp-meta">${[lifespan(p), birthPlaceLabel(p)].filter(Boolean).join(' · ')}</div>
       ${homeId === id ? html`<span class="badge badge-blue">${icon('star', 12)} Persona principal</span>` : rel && rel.type !== 'none' ? html`<span class="badge">${rel.label} de ${g.person(homeId)?.firstName}</span>` : ''}
       ${isIncomplete(p) ? html`<span class="badge badge-amber">Datos incompletos</span>` : ''}
     </div>

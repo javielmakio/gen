@@ -70,17 +70,29 @@ function validPos(pos) {
   return { x: Math.round(pos.x), y: Math.round(pos.y) };
 }
 
+/** Coordenadas {lat, lng, q} (q = lugar buscado, para saber si siguen vigentes). */
+function validGeo(g) {
+  if (!g || typeof g !== 'object') return null;
+  const lat = Number(g.lat);
+  const lng = Number(g.lng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return { lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5, q: String(g.q || '') };
+}
+
 /* ───────────────────────────── Person ───────────────────────────── */
 
 export function normalizePerson(d) {
   return {
     id: d.id,
     firstName: str(d.firstName),
-    lastName: str(d.lastName),
+    lastName: str(d.lastName), // primer apellido
+    lastName2: str(d.lastName2), // segundo apellido
     nickname: str(d.nickname),
     gender: ['M', 'F', 'X'].includes(d.gender) ? d.gender : '',
     birthYear: toYear(d.birthYear),
-    birthPlace: str(d.birthPlace),
+    birthPlace: str(d.birthPlace), // pueblo, ciudad o municipio
+    birthCountry: str(d.birthCountry),
+    birthGeo: validGeo(d.birthGeo), // coordenadas del lugar de nacimiento (mapa) o null
     deceased: Boolean(d.deceased || toYear(d.deathYear)),
     deathYear: toYear(d.deathYear),
     deathPlace: str(d.deathPlace),
@@ -173,8 +185,23 @@ export function unknownName(p) {
 
 export function fullName(p) {
   if (!p) return '';
-  const n = `${p.firstName} ${p.lastName}`.trim();
+  const n = [p.firstName, p.lastName, p.lastName2].filter(Boolean).join(' ').trim();
   return n || unknownName(p);
+}
+
+/** Apellidos de la persona (cada uno es una etiqueta para filtrar). */
+export function surnames(p) {
+  return [p?.lastName, p?.lastName2].map((x) => (x || '').trim()).filter(Boolean);
+}
+
+/** Lugar de nacimiento legible: "Pueblo, País". */
+export function birthPlaceLabel(p) {
+  return [p?.birthPlace, p?.birthCountry].map((x) => (x || '').trim()).filter(Boolean).join(', ');
+}
+
+/** Texto que se busca en el mapa para ubicar el nacimiento ('' si no hay datos). */
+export function birthGeoQuery(p) {
+  return birthPlaceLabel(p).toLowerCase();
 }
 
 export function lifespan(p) {
@@ -195,7 +222,7 @@ export function age(p) {
 
 /** Persona con datos clave sin completar (se marca visualmente). */
 export function isIncomplete(p) {
-  return !p.firstName || !p.lastName || !p.birthYear || !p.birthPlace;
+  return !p.firstName || !p.lastName || !p.birthYear || !(p.birthPlace || p.birthCountry);
 }
 
 export function initials(p) {

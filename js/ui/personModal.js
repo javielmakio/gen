@@ -10,7 +10,7 @@ import { html, raw, el, $ } from '../utils/dom.js';
 import { icon } from './icons.js';
 import { openModal, confirmDialog, toast, avatarHTML, showMenu } from './components.js';
 import { personFieldsHTML, wirePersonFields, readPersonFields } from './personForm.js';
-import { fullName, lifespan, age, isIncomplete, UNION_STATUS, CHILD_KINDS } from '../core/model.js';
+import { fullName, lifespan, age, isIncomplete, birthPlaceLabel, UNION_STATUS, CHILD_KINDS } from '../core/model.js';
 import { relationship } from '../core/kinship.js';
 import * as R from '../core/relations.js';
 import { openAddRelative } from './addRelative.js';
@@ -103,15 +103,16 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
       ${p.description ? html`<p class="pm-desc">${p.description}</p>` : (ro ? '' : html`<p class="pm-desc muted">Sin descripción. <a href="#" data-tab="edit">Agregar una</a>.</p>`)}
       <dl class="info-grid">
         ${row('Nombre', p.firstName)}
-        ${row('Apellidos', p.lastName)}
+        ${row('Primer apellido', p.lastName)}
+        ${row('Segundo apellido', p.lastName2)}
         ${row('Apodo', p.nickname)}
         ${row('Género', { M: 'Masculino', F: 'Femenino', X: 'Otro / no especificado' }[p.gender])}
-        ${row('Nacimiento', [p.birthYear, p.birthPlace].filter(Boolean).join(' · '))}
+        ${row('Nacimiento', [p.birthYear, birthPlaceLabel(p)].filter(Boolean).join(' · '))}
         ${p.deceased ? row('Fallecimiento', [p.deathYear || 'Año desconocido', p.deathPlace].filter(Boolean).join(' · ')) : ''}
         ${row('Ocupación', p.occupation)}
         ${row('Familia', summary)}
       </dl>
-      ${isIncomplete(p) ? html`<p class="muted small">${icon('info', 13)} Faltan datos: ${[!p.firstName && 'nombre', !p.lastName && 'apellidos', !p.birthYear && 'año de nacimiento', !p.birthPlace && 'lugar de nacimiento'].filter(Boolean).join(', ')}.</p>` : ''}`;
+      ${isIncomplete(p) ? html`<p class="muted small">${icon('info', 13)} Faltan datos: ${[!p.firstName && 'nombre', !p.lastName && 'primer apellido', !p.birthYear && 'año de nacimiento', !(p.birthPlace || p.birthCountry) && 'lugar de nacimiento'].filter(Boolean).join(', ')}.</p>` : ''}`;
   }
 
   function relationsHTML(p) {
@@ -182,7 +183,7 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
         eb.hidden = false;
       }
     });
-    setTimeout(() => form.querySelector('[name=firstName]')?.focus(), 30);
+    setTimeout(() => { if (!form.contains(document.activeElement)) form.querySelector('[name=firstName]')?.focus(); }, 30);
   }
 
   async function changePhoto(anchor) {

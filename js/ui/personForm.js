@@ -15,8 +15,12 @@ export function personFieldsHTML(p = {}, { compact = false } = {}) {
         <input class="input" name="firstName" value="${p.firstName || ''}" placeholder="Ej. María" autocomplete="off">
       </label>
       <label class="field">
-        <span class="field-label">Apellidos</span>
-        <input class="input" name="lastName" value="${p.lastName || ''}" placeholder="Ej. García López" autocomplete="off">
+        <span class="field-label">Primer apellido</span>
+        <input class="input" name="lastName" value="${p.lastName || ''}" placeholder="Ej. García" autocomplete="off" list="dl-surnames">
+      </label>
+      <label class="field">
+        <span class="field-label">Segundo apellido</span>
+        <input class="input" name="lastName2" value="${p.lastName2 || ''}" placeholder="Ej. López" autocomplete="off" list="dl-surnames">
       </label>
       <label class="field">
         <span class="field-label">Apodo <em>opcional</em></span>
@@ -31,8 +35,12 @@ export function personFieldsHTML(p = {}, { compact = false } = {}) {
         <input class="input" name="birthYear" type="number" inputmode="numeric" min="1" max="2999" value="${p.birthYear ?? ''}" placeholder="Ej. 1950">
       </label>
       <label class="field">
-        <span class="field-label">Lugar de nacimiento</span>
-        <input class="input" name="birthPlace" value="${p.birthPlace || ''}" placeholder="Ciudad, país" autocomplete="off">
+        <span class="field-label">Nació en <em>pueblo, ciudad o municipio</em></span>
+        <input class="input" name="birthPlace" value="${p.birthPlace || ''}" placeholder="Ej. Medellín" autocomplete="off" list="dl-places">
+      </label>
+      <label class="field">
+        <span class="field-label">País de nacimiento</span>
+        <input class="input" name="birthCountry" value="${p.birthCountry || ''}" placeholder="Ej. Colombia" autocomplete="off" list="dl-countries">
       </label>
       <label class="field field-check span-2">
         <input type="checkbox" name="deceased" ${p.deceased ? raw('checked') : ''}>
@@ -101,10 +109,12 @@ export function readPersonFields(root) {
   return {
     firstName: v('firstName'),
     lastName: v('lastName'),
+    lastName2: v('lastName2'),
     nickname: v('nickname'),
     gender: root.querySelector('[name=gender]:checked')?.value ?? '',
     birthYear: v('birthYear'),
     birthPlace: v('birthPlace'),
+    birthCountry: v('birthCountry'),
     deceased,
     deathYear: deceased ? v('deathYear') : '',
     deathPlace: deceased ? v('deathPlace') : '',

@@ -46,7 +46,7 @@ const step = async (name, fn) => {
 };
 
 const app = (fn, arg) => page.evaluate(fn, arg);
-const persons = () => app(() => __app.store.graph.persons.map((p) => ({ id: p.id, name: `${p.firstName} ${p.lastName}`.trim() })));
+const persons = () => app(() => __app.store.graph.persons.map((p) => ({ id: p.id, name: [p.firstName, p.lastName, p.lastName2].filter(Boolean).join(" ") })));
 const idOf = async (name) => (await persons()).find((p) => p.name === name)?.id;
 const fillPerson = async (scope, { first, last = '', year = '', place = '' }) => {
   await page.fill(`${scope} [name=firstName]`, first);

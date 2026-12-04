@@ -23,6 +23,9 @@ import { buildDemo } from '../data/demo.js';
 import { serializeTree, parseBackup } from '../storage/backup.js';
 import { processImageFile, blobToDataURL, dataURLToBlob } from '../utils/image.js';
 import { searchPersons } from '../utils/search.js';
+import { emptyTagSelection, tagSelectionSize, matchesTags, buildTagIndex } from '../core/tags.js';
+import { toggleFilterPanel, closeFilterPanel, renderTagBar } from './filters.js';
+import { MapView } from './mapView.js';
 
 const PREFS_KEY = 'raices.prefs';
 /** localStorage puede no existir o lanzar (iframes aislados, modo privado). */
@@ -75,7 +78,7 @@ export class App {
   }
 
   _freshUI() {
-    return { selected: null, hlMode: 'lineage', hiddenLevels: new Set(), query: '', matches: new Set() };
+    return { selected: null, hlMode: 'lineage', hiddenLevels: new Set(), query: '', matches: new Set(), tags: emptyTagSelection(), tagMatches: new Set() };
   }
 
   /* ─────────────────────────── Ciclo de vida ─────────────────────────── */
@@ -103,6 +106,10 @@ export class App {
 
   _teardownTree() {
     document.removeEventListener('keydown', this._onKey);
+    closeFilterPanel();
+    this.mapView?.destroy();
+    this.mapView = null;
+    this.mode = 'tree';
     for (const url of this.photoUrls.values()) URL.revokeObjectURL(url);
     this.photoUrls.clear();
     this.store = null;
@@ -303,6 +310,11 @@ export class App {
           </div>
         </div>
         <div class="tb-right">
+          <div class="view-toggle" role="tablist" aria-label="Vista">
+            <button type="button" role="tab" class="vt-btn active" data-view="tree" aria-selected="true">${icon('tree', 15)}<span class="hide-sm">Árbol</span></button>
+            <button type="button" role="tab" class="vt-btn" data-view="map" aria-selected="false">${icon('map', 15)}<span class="hide-sm">Mapa</span></button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm filter-btn" data-act="filters" aria-haspopup="dialog" title="Filtrar por apellido, lugar o país">${icon('filter', 16)}<span class="hide-sm">Filtrar</span><span class="filter-n" hidden></span></button>
           <span class="counter" title="Integrantes registrados"></span>
           ${this.canEdit ? html`<div class="btn-group">
             <button type="button" class="icon-btn" data-act="undo" title="Deshacer (Ctrl+Z)">${icon('undo')}</button>
@@ -317,6 +329,8 @@ export class App {
         <aside class="rail"></aside>
         <button type="button" class="rail-open" data-act="rail-toggle" title="Generaciones">${icon('layers', 17)}</button>
         <div class="canvas" tabindex="-1"></div>
+        <div class="map-wrap" hidden></div>
+        <div class="tag-bar" hidden></div>
         <aside class="side-panel" aria-label="Persona seleccionada"></aside>
         <div class="canvas-controls">
           <button type="button" class="icon-btn" data-act="zoom-out" title="Alejar (−)">${icon('zoomOut')}</button>
@@ -345,7 +359,11 @@ export class App {
       empty: $('.empty-state', ws),
       saveState: $('.save-state', ws),
       name: $('.tree-name', ws),
+      mapWrap: $('.map-wrap', ws),
+      tagBar: $('.tag-bar', ws),
+      filterBtn: $('.filter-btn', ws),
     };
+    this.mode = 'tree';
     document.title = `${this.meta.name} · Raíces`;
     this._setSaveState('saved');
     if (this.prefs.railHidden || window.innerWidth < 900) ws.classList.add('rail-hidden');
@@ -391,6 +409,8 @@ export class App {
     this._applyHighlight();
     this.view.setMatches(this.ui.matches);
     this._applyFilter();
+    this.applyTags();
+    this._updateDatalists();
     renderSidePanel(this);
     renderGenerationRail(this);
     this._updateCounter();
@@ -424,7 +444,7 @@ export class App {
   }
 
   _updateOverviewBtn() {
-    const active = this.ui.selected || this.ui.hiddenLevels.size || this.ui.query;
+    const active = this.ui.selected || this.ui.hiddenLevels.size || this.ui.query || this.tagsActive();
     this.dom.overview.hidden = !active;
   }
 
@@ -437,6 +457,7 @@ export class App {
 
   select(id, { center = false } = {}) {
     if (!this.store) return;
+    if (center && id && this.mode === 'map') this.setMode('tree');
     if (id && !this.store.graph.has(id)) id = null;
     // Si está oculta por una rama contraída, se expande para mostrarla.
     if (id && this.layout && !this.layout.nodes.has(id)) {
@@ -487,6 +508,77 @@ export class App {
     }
   }
 
+  /* ─────────────────────────── Etiquetas (filtro) ─────────────────────────── */
+
+  tagsActive() {
+    return tagSelectionSize(this.ui.tags) > 0;
+  }
+
+  /** Recalcula quién cumple el filtro de etiquetas y lo refleja en árbol, mapa y barra. */
+  applyTags({ fit = false } = {}) {
+    if (!this.store || !this.view) return;
+    const active = this.tagsActive();
+    this.ui.tagMatches = active ? new Set(this.store.graph.persons.filter((p) => matchesTags(p, this.ui.tags)).map((p) => p.id)) : new Set();
+    this.view.setTagged(active ? this.ui.tagMatches : null);
+    renderTagBar(this);
+    const n = tagSelectionSize(this.ui.tags);
+    const badge = $('.filter-n', this.dom.filterBtn);
+    badge.hidden = !n;
+    badge.textContent = n;
+    this.dom.filterBtn.classList.toggle('active', !!n);
+    if (this.mode === 'map') this.mapView?.update({ fit });
+    else if (fit && active) {
+      const ids = new Set([...this.ui.tagMatches].filter((id) => this.layout.nodes.has(id)));
+      if (ids.size) this.view.fit(ids, true, { maxK: 1 });
+    }
+    this._updateOverviewBtn?.();
+  }
+
+  clearTags() {
+    this.ui.tags = emptyTagSelection();
+    this.applyTags({ fit: false });
+  }
+
+  /** Sugerencias al escribir apellidos, lugares y países (los ya usados en el árbol). */
+  _updateDatalists() {
+    let box = document.getElementById('raices-datalists');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'raices-datalists';
+      box.hidden = true;
+      document.body.appendChild(box);
+    }
+    const idx = buildTagIndex(this.store.graph.persons);
+    const opts = (list) => list.map((t) => html`<option value="${t.label}"></option>`);
+    box.innerHTML = String(html`<datalist id="dl-surnames">${opts(idx.surname)}</datalist><datalist id="dl-places">${opts(idx.place)}</datalist><datalist id="dl-countries">${opts(idx.country)}</datalist>`);
+  }
+
+  /* ─────────────────────────── Árbol / mapa ─────────────────────────── */
+
+  setMode(mode) {
+    if (mode === this.mode || !this.dom) return;
+    this.mode = mode;
+    closeFilterPanel();
+    for (const b of this.dom.ws.querySelectorAll('[data-view]')) {
+      const on = b.dataset.view === mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    }
+    const map = mode === 'map';
+    this.dom.ws.classList.toggle('mode-map', map);
+    this.dom.mapWrap.hidden = !map;
+    if (map) {
+      this.mapView ||= new MapView(this.dom.mapWrap, this);
+      this.mapView.show();
+    } else {
+      requestAnimationFrame(() => this.view.fit(null, false));
+    }
+  }
+
+  openPerson(id) {
+    openPersonModal(this, id);
+  }
+
   _applyFilter() {
     const hidden = new Set();
     if (this.ui.hiddenLevels.size) for (const n of this.layout.nodes.values()) if (this.ui.hiddenLevels.has(n.level)) hidden.add(n.id);
@@ -519,9 +611,12 @@ export class App {
     this.dom.results.hidden = true;
     this.view.setMatches(this.ui.matches);
     this._applyFilter();
+    this.ui.tags = emptyTagSelection();
+    this.applyTags();
     this.select(null);
     renderGenerationRail(this);
-    this.view.fit();
+    if (this.mode === 'map') this.mapView?.update({ fit: true });
+    else this.view.fit();
   }
 
   setHome(id) {
@@ -640,6 +735,7 @@ export class App {
       return;
     }
     if (typing || hasModal() || mod || e.altKey) return;
+    if (this.mode === 'map' && e.key !== '/') return; // en el mapa, las teclas son del mapa
     const g = this.store.graph;
     const sel = this.ui.selected;
     const nodes = this.layout.nodes;
@@ -708,6 +804,13 @@ export class App {
     if (flt) return this.toggleLevel(+flt.dataset.filter);
     const hl = t.closest('[data-hl]');
     if (hl) return this.setHighlightMode(hl.dataset.hl);
+    const vw = t.closest('[data-view]');
+    if (vw) return this.setMode(vw.dataset.view);
+    const untag = t.closest('[data-untag]');
+    if (untag) {
+      this.ui.tags[untag.dataset.untag].delete(untag.dataset.key);
+      return this.applyTags({ fit: true });
+    }
     const btn = t.closest('[data-act]');
     if (!btn) return;
     const act = btn.dataset.act;
@@ -737,6 +840,10 @@ export class App {
         return this.view.fit();
       case 'center-home':
         return this.meta.homePersonId && this.select(this.meta.homePersonId, { center: true });
+      case 'filters':
+        return toggleFilterPanel(this, btn);
+      case 'clear-tags':
+        return this.clearTags();
       case 'overview':
         return this.overview();
       case 'export':

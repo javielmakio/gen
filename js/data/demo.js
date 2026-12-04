@@ -9,7 +9,12 @@ import { addPerson, connectPartner, connectChild, connectSibling } from '../core
 
 export function buildDemo() {
   const d = new Draft(emptyState());
-  const P = (firstName, lastName, gender, birthYear, extra = {}) => addPerson(d, { firstName, lastName, gender, birthYear, ...extra });
+  // "Apellido1 Apellido2" → dos casillas; "Ciudad, País" → lugar + país (España por defecto).
+  const P = (firstName, lastNames, gender, birthYear, extra = {}) => {
+    const [lastName = '', ...rest] = lastNames.split(' ');
+    const [place = '', country] = (extra.birthPlace || '').split(',').map((x) => x.trim());
+    return addPerson(d, { firstName, lastName, lastName2: rest.join(' '), gender, birthYear, ...extra, birthPlace: place, birthCountry: place ? country || 'España' : '' });
+  };
   const couple = (a, b, status = 'married', startYear = null, endYear = null) => connectPartner(d, a, b, { status, startYear, endYear });
   const kids = (a, b, list, kind) => list.forEach((c) => connectChild(d, a, c, { otherParentId: b, kind }));
 

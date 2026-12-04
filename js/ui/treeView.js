@@ -78,6 +78,7 @@ export class TreeView extends EventTarget {
     }
     this.gNodes.innerHTML = s;
     this.svg.classList.toggle('has-hl', !!this.hl);
+    if (this.tagged) this.setTagged(this.tagged);
     this._applyTransform();
   }
 
@@ -103,6 +104,13 @@ export class TreeView extends EventTarget {
       elx.classList.toggle('hl', on);
       elx.querySelectorAll?.('*').forEach((c) => c.classList.toggle('hl', on));
     });
+  }
+
+  /** Filtro de etiquetas: atenúa a quien no lo cumple (null = sin filtro). */
+  setTagged(set) {
+    this.tagged = set || null;
+    this.svg.classList.toggle('has-tag', !!this.tagged);
+    for (const g of this.gNodes.children) g.classList.toggle('tag', !!this.tagged?.has(g.dataset.id));
   }
 
   setMatches(set) {

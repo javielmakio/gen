@@ -48,6 +48,17 @@ en la nube (`js/storage/claudeDb.js`):
   reciben los cambios en vivo.
 - Para verlo hay que tener sesión iniciada en claude.ai.
 
+## Etiquetas, mapa y generaciones
+
+- **Dos casillas de apellido** (primero y segundo) y **lugar de nacimiento** en dos casillas: pueblo, ciudad o municipio, y país.
+- **Filtrar:** cada apellido, lugar y país es una etiqueta (`js/core/tags.js`).
+  - Dentro de un mismo tipo basta con cumplir una etiqueta; entre tipos distintos hay que cumplirlas todas.
+  - El árbol atenúa a quien no cumple el filtro, y el mapa solo muestra a quien lo cumple.
+- **Mapa** (`js/ui/mapView.js`): con Leaflet y OpenStreetMap, agrupa a las personas por lugar de nacimiento.
+  - Las coordenadas se buscan en Nominatim, como mucho una consulta por segundo, y se recuerdan.
+  - El editor las guarda en la ficha (`birthGeo`), así nadie más tiene que buscarlas.
+- **Generaciones:** se numeran desde la más antigua registrada (Gen 1).
+
 ## Funciones
 
 - **Bienvenida**: crear árbol (con la primera persona), importar copia, continuar un árbol guardado, demostración (46 personas, 6 generaciones).

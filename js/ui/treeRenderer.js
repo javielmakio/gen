@@ -5,7 +5,7 @@
  * dentro del propio SVG (TREE_CSS) y no dependen de la hoja de estilos.
  */
 import { LAYOUT, levelY } from '../core/layout.js';
-import { fullName, lifespan, isIncomplete, initials } from '../core/model.js';
+import { fullName, lifespan, isIncomplete, initials, birthPlaceLabel } from '../core/model.js';
 import { generationLabel } from '../core/kinship.js';
 import { escapeHtml as esc } from '../utils/dom.js';
 
@@ -15,9 +15,9 @@ const { CARD_W: W, CARD_H: H, ROW_GAP, ROW_H } = LAYOUT;
 export const GEN_COLORS = ['#a0715a', '#b8913f', '#6f9a5d', '#4f8aa3', '#6d6ab0', '#a3608a', '#5f8f8a', '#9a7b4f'];
 export const genColor = (gen) => GEN_COLORS[(((gen - 1) % GEN_COLORS.length) + GEN_COLORS.length) % GEN_COLORS.length];
 
-/** Número de generación: Gen 1 = tatarabuelos de la persona principal (o el antepasado más lejano). */
+/** Número de generación: Gen 1 = la generación más antigua registrada. */
 export function genNumber(layout, level) {
-  return level - Math.min(layout.minLevel, -4) + 1;
+  return level - layout.minLevel + 1; // la fila más antigua del árbol es siempre la Gen 1
 }
 
 export const TREE_CSS = `
@@ -58,6 +58,9 @@ export const TREE_CSS = `
 .ft.has-hl .edge.hl{stroke:#2f6feb;stroke-width:2}
 .ft.has-hl .anchor.hl{fill:#2f6feb}
 .ft .node.filtered,.ft .edge.filtered,.ft .anchor.filtered{display:none}
+.ft.has-tag .node:not(.tag){opacity:.16}
+.ft.has-tag .edge,.ft.has-tag .anchor,.ft.has-tag .unknown-parents{opacity:.35}
+.ft.has-tag .node.tag .card{stroke:#2f6feb;stroke-width:2}
 `;
 
 /* ───────────────────── Medición y recorte de texto ───────────────────── */
@@ -246,7 +249,7 @@ export function renderCard(p, n, opts) {
   const years = lifespan(p);
   const nick = p.nickname ? `“${p.nickname}”` : '';
   const line2 = fit([nick, years].filter(Boolean).join(' · ') || (unknown ? 'Datos por completar' : 'Año desconocido'), W - 90, `12px ${FONT}`);
-  const line3 = fit(p.birthPlace || p.occupation || '', W - 90, `11.5px ${FONT}`);
+  const line3 = fit(birthPlaceLabel(p) || p.occupation || '', W - 90, `11.5px ${FONT}`);
   const line4 = fit(p.description || '', W - 90, `italic 11px ${FONT}`);
   const url = p.photoId && opts.photoUrl ? opts.photoUrl(p.photoId) : null;
 

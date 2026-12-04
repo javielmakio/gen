@@ -240,7 +240,7 @@ export function openAddRelative(app, preset = {}) {
     const data = readPersonFields(form);
     if (source === 'new' && !data.firstName && !data.lastName && !data.nickname) {
       // Se permiten personas "desconocidas", pero pedimos confirmación implícita con el género o algún dato.
-      if (!data.birthYear && !data.description && !data.birthPlace && !data.gender) return showError('Escribe al menos el nombre o algún dato para identificar a la persona.');
+      if (!data.birthYear && !data.description && !data.birthPlace && !data.birthCountry && !data.gender) return showError('Escribe al menos el nombre o algún dato para identificar a la persona.');
     }
     const submitBtn = form.querySelector('[type=submit]');
     submitBtn.disabled = true;
@@ -280,6 +280,6 @@ export function openAddRelative(app, preset = {}) {
 
   renderOptions();
   syncSource();
-  setTimeout(() => form.querySelector('[name=firstName]').focus(), 60);
+  setTimeout(() => { if (!form.contains(document.activeElement)) form.querySelector('[name=firstName]').focus(); }, 60);
   return m;
 }
