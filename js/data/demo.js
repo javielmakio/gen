@@ -13,7 +13,11 @@ export function buildDemo() {
   const P = (firstName, lastNames, gender, birthYear, extra = {}) => {
     const [lastName = '', ...rest] = lastNames.split(' ');
     const [place = '', country] = (extra.birthPlace || '').split(',').map((x) => x.trim());
-    return addPerson(d, { firstName, lastName, lastName2: rest.join(' '), gender, birthYear, ...extra, birthPlace: place, birthCountry: place ? country || 'España' : '' });
+    // Fechas de ejemplo (día y mes) para el calendario, fijas para cada nombre.
+    const h = [...`${firstName}${lastNames}`].reduce((acc, c) => (acc * 31 + c.charCodeAt(0)) >>> 0, 7);
+    const dates = firstName && birthYear ? { birthMonth: (h % 12) + 1, birthDay: ((h >>> 4) % 28) + 1 } : {};
+    if (extra.deathYear) Object.assign(dates, { deathMonth: ((h >>> 8) % 12) + 1, deathDay: ((h >>> 12) % 28) + 1 });
+    return addPerson(d, { firstName, lastName, lastName2: rest.join(' '), gender, birthYear, ...dates, ...extra, birthPlace: place, birthCountry: place ? country || 'España' : '' });
   };
   const couple = (a, b, status = 'married', startYear = null, endYear = null) => connectPartner(d, a, b, { status, startYear, endYear });
   const kids = (a, b, list, kind) => list.forEach((c) => connectChild(d, a, c, { otherParentId: b, kind }));

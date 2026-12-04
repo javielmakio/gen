@@ -10,7 +10,7 @@ import { html, raw, el, $ } from '../utils/dom.js';
 import { icon } from './icons.js';
 import { openModal, confirmDialog, toast, avatarHTML, showMenu } from './components.js';
 import { personFieldsHTML, wirePersonFields, readPersonFields } from './personForm.js';
-import { fullName, lifespan, age, isIncomplete, birthPlaceLabel, UNION_STATUS, CHILD_KINDS } from '../core/model.js';
+import { fullName, lifespan, age,  isIncomplete, birthPlaceLabel, formatDate, UNION_STATUS, CHILD_KINDS } from '../core/model.js';
 import { relationship } from '../core/kinship.js';
 import * as R from '../core/relations.js';
 import { openAddRelative } from './addRelative.js';
@@ -107,8 +107,8 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
         ${row('Segundo apellido', p.lastName2)}
         ${row('Apodo', p.nickname)}
         ${row('Género', { M: 'Masculino', F: 'Femenino', X: 'Otro / no especificado' }[p.gender])}
-        ${row('Nacimiento', [p.birthYear, birthPlaceLabel(p)].filter(Boolean).join(' · '))}
-        ${p.deceased ? row('Fallecimiento', [p.deathYear || 'Año desconocido', p.deathPlace].filter(Boolean).join(' · ')) : ''}
+        ${row('Nacimiento', [formatDate(p.birthDay, p.birthMonth, p.birthYear), birthPlaceLabel(p)].filter(Boolean).join(' · '))}
+        ${p.deceased ? row('Fallecimiento', [formatDate(p.deathDay, p.deathMonth, p.deathYear) || 'Fecha desconocida', p.deathPlace].filter(Boolean).join(' · ')) : ''}
         ${row('Ocupación', p.occupation)}
         ${row('Familia', summary)}
       </dl>

@@ -58,6 +58,11 @@ en la nube (`js/storage/claudeDb.js`):
   - Las coordenadas se buscan en Nominatim, como mucho una consulta por segundo, y se recuerdan.
   - El editor las guarda en la ficha (`birthGeo`), así nadie más tiene que buscarlas.
 - **Generaciones:** se numeran desde la más antigua registrada (Gen 1).
+- **Calendario** (`js/ui/calendarView.js`): muestra cumpleaños, natalicios y aniversarios de fallecimiento.
+  - Necesita día y mes en la ficha; ambos son opcionales.
+  - Incluye la vista por mes y la lista de los próximos 30 días.
+  - Al abrir, avisa de las fechas de hoy.
+  - Se puede descargar como `.ics` con fechas que se repiten cada año.
 
 ## Funciones
 

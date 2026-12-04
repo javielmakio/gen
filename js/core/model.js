@@ -65,6 +65,29 @@ export function toYear(v) {
   return Number.isFinite(n) && n > 0 && n < 3000 ? n : null;
 }
 
+export const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const MONTH_DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; // febrero admite el 29
+
+export function toMonth(v) {
+  const n = parseInt(v, 10);
+  return Number.isInteger(n) && n >= 1 && n <= 12 ? n : null;
+}
+
+/** Día válido para ese mes (null si no hay mes o no existe, p. ej. 31 de abril). */
+export function toDay(v, month) {
+  const n = parseInt(v, 10);
+  if (!month || !Number.isInteger(n) || n < 1) return null;
+  return n <= MONTH_DAYS[month - 1] ? n : null;
+}
+
+/** "12 de marzo de 1950", "marzo de 1950", "12 de marzo", "1950" o "". */
+export function formatDate(day, month, year) {
+  const m = month ? MONTHS[month - 1] : '';
+  if (day && m) return year ? `${day} de ${m} de ${year}` : `${day} de ${m}`;
+  if (m) return year ? `${m} de ${year}` : m;
+  return year ? String(year) : '';
+}
+
 function validPos(pos) {
   if (!pos || !Number.isFinite(pos.x) || !Number.isFinite(pos.y)) return null;
   return { x: Math.round(pos.x), y: Math.round(pos.y) };
@@ -90,11 +113,15 @@ export function normalizePerson(d) {
     nickname: str(d.nickname),
     gender: ['M', 'F', 'X'].includes(d.gender) ? d.gender : '',
     birthYear: toYear(d.birthYear),
+    birthMonth: toMonth(d.birthMonth),
+    birthDay: toDay(d.birthDay, toMonth(d.birthMonth)),
     birthPlace: str(d.birthPlace), // pueblo, ciudad o municipio
     birthCountry: str(d.birthCountry),
     birthGeo: validGeo(d.birthGeo), // coordenadas del lugar de nacimiento (mapa) o null
     deceased: Boolean(d.deceased || toYear(d.deathYear)),
     deathYear: toYear(d.deathYear),
+    deathMonth: toMonth(d.deathMonth),
+    deathDay: toDay(d.deathDay, toMonth(d.deathMonth)),
     deathPlace: str(d.deathPlace),
     occupation: str(d.occupation),
     description: str(d.description),

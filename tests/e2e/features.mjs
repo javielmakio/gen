@@ -21,7 +21,7 @@ const COORDS = { madrid: [40.4, -3.7], toledo: [39.86, -4.02], sevilla: [37.39, 
 let geoCalls = 0;
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && errors.push(m.text()));
@@ -172,6 +172,77 @@ await step('búsqueda encuentra por segundo apellido y por país', async () => {
   await page.waitForSelector('.search-results:not([hidden]) .sr-item, .search-results:not([hidden]) [data-id]');
   assert.ok((await page.evaluate(() => __app.ui.matches.size)) >= 1);
   await page.keyboard.press('Escape');
+});
+
+await step('ficha: fecha de nacimiento con día, mes y año', async () => {
+  const now = new Date();
+  const id = await page.evaluate(() => __app.store.graph.persons.find((x) => x.firstName === 'Lucía').id);
+  await page.evaluate((id) => __app.openPerson(id), id);
+  await page.click('.person-modal [data-tab=edit]');
+  await page.selectOption('.person-modal [name=birthDay]', String(now.getDate()));
+  await page.selectOption('.person-modal [name=birthMonth]', String(now.getMonth() + 1));
+  await page.fill('.person-modal [name=birthYear]', '1992');
+  await page.click('.person-modal .edit-form [type=submit]');
+  await page.waitForSelector('.person-modal .pm-content dl');
+  const months = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  assert.match(await page.textContent('.person-modal .pm-content'), new RegExp(`${now.getDate()} de ${months[now.getMonth()]} de 1992`));
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('.modal-overlay:not(.closing)'));
+});
+
+await step('calendario: cumpleaños de hoy en la celda de hoy y en "próximos"', async () => {
+  await page.click('[data-view=calendar]');
+  await page.waitForSelector('.cal-wrap:not([hidden]) .cal-grid');
+  const today = await page.textContent('.cal-cell.today');
+  assert.match(today, /Lucía/);
+  const age = new Date().getFullYear() - 1992;
+  const side = await page.textContent('.cal-side');
+  assert.match(side, new RegExp(`Lucía Fernández Ruiz`));
+  assert.match(side, new RegExp(`Cumple ${age} años · ¡hoy!`));
+});
+
+await step('calendario: natalicios y aniversarios de fallecimiento', async () => {
+  // Antonio (fallecido en 1931): buscar su mes de fallecimiento.
+  const a = await page.evaluate(() => { const p = __app.store.graph.persons.find((x) => x.firstName === 'Antonio'); return { m: p.deathMonth, y: p.deathYear, bm: p.birthMonth }; });
+  assert.ok(a.m && a.bm);
+  const now = new Date();
+  let diff = (a.m - (now.getMonth() + 1) + 12) % 12;
+  for (let i = 0; i < diff; i++) await page.click('[data-cal=next]');
+  const agenda = await page.textContent('.cal-agenda');
+  assert.match(agenda, new RegExp(`Antonio Fernández Gil.*✝ ${(now.getFullYear() + ((now.getMonth() + 1 + diff) > 12 ? 1 : 0)) - a.y} años de su fallecimiento`, 's'));
+  await page.click('[data-cal=today]');
+  assert.ok(await page.locator('.cal-cell.today').count());
+});
+
+await step('calendario: respeta el filtro de etiquetas', async () => {
+  const before = await page.locator('.cal-agenda .cal-item').count();
+  await page.click('[data-act=filters]');
+  await page.click('.filter-pop .tag-chip[data-kind=surname][data-key="ruiz"]');
+  await page.click('.filter-pop [data-done]');
+  const names = await page.locator('.cal-agenda .ci-text b').allTextContents();
+  assert.ok(names.every((n) => /Ruiz/.test(n)));
+  assert.ok(names.length <= before);
+  await page.click('.tag-bar [data-act=clear-tags]');
+});
+
+await step('calendario: descargar .ics con fechas anuales', async () => {
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-cal=ics]')]);
+  const text = await (await import('node:fs/promises')).readFile(await dl.path(), 'utf8');
+  assert.match(dl.suggestedFilename(), /\.ics$/);
+  assert.match(text, /BEGIN:VCALENDAR/);
+  assert.match(text, /RRULE:FREQ=YEARLY/);
+  assert.match(text, /Cumpleaños de Lucía Fernández Ruiz/);
+  const nEvents = (text.match(/BEGIN:VEVENT/g) || []).length;
+  assert.ok(nEvents > 40);
+  await page.screenshot({ path: '/tmp/claude-0/s/849975352064/scratchpad/cal.png' });
+});
+
+await step('aviso de cumpleaños de hoy al abrir', async () => {
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto(`http://localhost:${PORT}/?continue`); // reabre el mismo árbol
+  await page.waitForFunction(() => window.__app?.store?.graph.persons.length > 40);
+  await page.waitForSelector('.toast:has-text("Hoy:")');
+  assert.match(await page.textContent('.toast:has-text("Hoy:")'), /Lucía/);
 });
 
 await step('sin errores en consola', async () => {

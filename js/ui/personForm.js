@@ -4,6 +4,22 @@
  */
 import { html, raw, $ } from '../utils/dom.js';
 import { icon } from './icons.js';
+import { MONTHS } from '../core/model.js';
+
+/** Día + mes + año en una sola fila (día y mes opcionales). */
+function dateFieldHTML(prefix, label, p, cls = '') {
+  const day = p[`${prefix}Day`];
+  const month = p[`${prefix}Month`];
+  const year = p[`${prefix}Year`];
+  return html`<div class="field ${cls}" ${cls && !p.deceased ? raw('hidden') : ''}>
+    <span class="field-label">${label}</span>
+    <div class="date-row">
+      <select class="input" name="${prefix}Day" aria-label="Día"><option value="">Día</option>${Array.from({ length: 31 }, (_, i) => html`<option value="${i + 1}" ${day === i + 1 ? raw('selected') : ''}>${i + 1}</option>`)}</select>
+      <select class="input" name="${prefix}Month" aria-label="Mes"><option value="">Mes</option>${MONTHS.map((m, i) => html`<option value="${i + 1}" ${month === i + 1 ? raw('selected') : ''}>${m}</option>`)}</select>
+      <input class="input" name="${prefix}Year" type="number" inputmode="numeric" min="1" max="2999" value="${year ?? ''}" placeholder="${prefix === 'death' ? 'Año' : 'Año, ej. 1950'}" aria-label="Año">
+    </div>
+  </div>`;
+}
 
 export function personFieldsHTML(p = {}, { compact = false } = {}) {
   const g = p.gender || '';
@@ -30,10 +46,7 @@ export function personFieldsHTML(p = {}, { compact = false } = {}) {
         <span class="field-label">Género</span>
         <div class="seg seg-sm">${genderBtn('F', 'Mujer')}${genderBtn('M', 'Hombre')}${genderBtn('X', 'Otro')}${genderBtn('', '—')}</div>
       </div>
-      <label class="field">
-        <span class="field-label">Año de nacimiento</span>
-        <input class="input" name="birthYear" type="number" inputmode="numeric" min="1" max="2999" value="${p.birthYear ?? ''}" placeholder="Ej. 1950">
-      </label>
+      ${dateFieldHTML('birth', 'Fecha de nacimiento', p)}
       <label class="field">
         <span class="field-label">Nació en <em>pueblo, ciudad o municipio</em></span>
         <input class="input" name="birthPlace" value="${p.birthPlace || ''}" placeholder="Ej. Medellín" autocomplete="off" list="dl-places">
@@ -46,10 +59,7 @@ export function personFieldsHTML(p = {}, { compact = false } = {}) {
         <input type="checkbox" name="deceased" ${p.deceased ? raw('checked') : ''}>
         <span>Persona fallecida</span>
       </label>
-      <label class="field death-field" ${p.deceased ? '' : raw('hidden')}>
-        <span class="field-label">Año de fallecimiento</span>
-        <input class="input" name="deathYear" type="number" inputmode="numeric" min="1" max="2999" value="${p.deathYear ?? ''}" placeholder="Si se conoce">
-      </label>
+      ${dateFieldHTML('death', 'Fecha de fallecimiento', p, 'death-field')}
       <label class="field death-field" ${p.deceased ? '' : raw('hidden')}>
         <span class="field-label">Lugar de fallecimiento</span>
         <input class="input" name="deathPlace" value="${p.deathPlace || ''}" autocomplete="off">
@@ -113,10 +123,14 @@ export function readPersonFields(root) {
     nickname: v('nickname'),
     gender: root.querySelector('[name=gender]:checked')?.value ?? '',
     birthYear: v('birthYear'),
+    birthMonth: v('birthMonth'),
+    birthDay: v('birthDay'),
     birthPlace: v('birthPlace'),
     birthCountry: v('birthCountry'),
     deceased,
     deathYear: deceased ? v('deathYear') : '',
+    deathMonth: deceased ? v('deathMonth') : '',
+    deathDay: deceased ? v('deathDay') : '',
     deathPlace: deceased ? v('deathPlace') : '',
     occupation: v('occupation'),
     description: v('description'),

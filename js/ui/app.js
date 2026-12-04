@@ -26,6 +26,7 @@ import { searchPersons } from '../utils/search.js';
 import { emptyTagSelection, tagSelectionSize, matchesTags, buildTagIndex } from '../core/tags.js';
 import { toggleFilterPanel, closeFilterPanel, renderTagBar } from './filters.js';
 import { MapView } from './mapView.js';
+import { CalendarView, personEvents } from './calendarView.js';
 import { BRAND } from '../config.js';
 
 const PREFS_KEY = 'raices.prefs';
@@ -110,6 +111,7 @@ export class App {
     closeFilterPanel();
     this.mapView?.destroy();
     this.mapView = null;
+    this.calView = null;
     this.mode = 'tree';
     for (const url of this.photoUrls.values()) URL.revokeObjectURL(url);
     this.photoUrls.clear();
@@ -179,6 +181,21 @@ export class App {
     this.refresh({ fit: !this.meta.view });
     if (this.meta.view) this.view.setView(this.meta.view);
     this._gcPhotos(photos);
+    this._todayNotice();
+  }
+
+  /** Aviso de los cumpleaños y aniversarios de hoy (una vez por día y pestaña). */
+  _todayNotice() {
+    const now = new Date();
+    const key = `raices.today.${now.toDateString()}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch { /* sin almacenamiento */ }
+    const evs = this.store.graph.persons.flatMap((p) => personEvents(p, now.getFullYear())).filter((e) => e.month === now.getMonth() + 1 && e.day === now.getDate());
+    if (!evs.length) return;
+    const txt = evs.slice(0, 3).map((e) => `${e.type === 'birth' ? '🎂' : '✝'} ${fullName(e.person)}`).join(' · ');
+    toast(`Hoy: ${txt}${evs.length > 3 ? ` y ${evs.length - 3} más` : ''}`, { duration: 8000, action: { label: 'Ver calendario', fn: () => this.setMode('calendar') } });
   }
 
   async createTree(name, firstPerson = null, photoFile = null) {
@@ -314,6 +331,7 @@ export class App {
           <div class="view-toggle" role="tablist" aria-label="Vista">
             <button type="button" role="tab" class="vt-btn active" data-view="tree" aria-selected="true">${icon('tree', 15)}<span class="hide-sm">Árbol</span></button>
             <button type="button" role="tab" class="vt-btn" data-view="map" aria-selected="false">${icon('map', 15)}<span class="hide-sm">Mapa</span></button>
+            <button type="button" role="tab" class="vt-btn" data-view="calendar" aria-selected="false">${icon('calendar', 15)}<span class="hide-sm">Calendario</span></button>
           </div>
           <button type="button" class="btn btn-ghost btn-sm filter-btn" data-act="filters" aria-haspopup="dialog" title="Filtrar por apellido, lugar o país">${icon('filter', 16)}<span class="hide-sm">Filtrar</span><span class="filter-n" hidden></span></button>
           <span class="counter" title="Integrantes registrados"></span>
@@ -331,6 +349,7 @@ export class App {
         <button type="button" class="rail-open" data-act="rail-toggle" title="Generaciones">${icon('layers', 17)}</button>
         <div class="canvas" tabindex="-1"></div>
         <div class="map-wrap" hidden></div>
+        <div class="cal-wrap" hidden></div>
         <div class="tag-bar" hidden></div>
         <aside class="side-panel" aria-label="Persona seleccionada"></aside>
         <div class="canvas-controls">
@@ -362,6 +381,7 @@ export class App {
       saveState: $('.save-state', ws),
       name: $('.tree-name', ws),
       mapWrap: $('.map-wrap', ws),
+      calWrap: $('.cal-wrap', ws),
       tagBar: $('.tag-bar', ws),
       filterBtn: $('.filter-btn', ws),
     };
@@ -459,7 +479,7 @@ export class App {
 
   select(id, { center = false } = {}) {
     if (!this.store) return;
-    if (center && id && this.mode === 'map') this.setMode('tree');
+    if (center && id && this.mode !== 'tree') this.setMode('tree');
     if (id && !this.store.graph.has(id)) id = null;
     // Si está oculta por una rama contraída, se expande para mostrarla.
     if (id && this.layout && !this.layout.nodes.has(id)) {
@@ -529,6 +549,7 @@ export class App {
     badge.textContent = n;
     this.dom.filterBtn.classList.toggle('active', !!n);
     if (this.mode === 'map') this.mapView?.update({ fit });
+    else if (this.mode === 'calendar') this.calView?.update();
     else if (fit && active) {
       const ids = new Set([...this.ui.tagMatches].filter((id) => this.layout.nodes.has(id)));
       if (ids.size) this.view.fit(ids, true, { maxK: 1 });
@@ -567,11 +588,17 @@ export class App {
       b.setAttribute('aria-selected', String(on));
     }
     const map = mode === 'map';
+    const cal = mode === 'calendar';
     this.dom.ws.classList.toggle('mode-map', map);
+    this.dom.ws.classList.toggle('mode-cal', cal);
     this.dom.mapWrap.hidden = !map;
+    this.dom.calWrap.hidden = !cal;
     if (map) {
       this.mapView ||= new MapView(this.dom.mapWrap, this);
       this.mapView.show();
+    } else if (cal) {
+      this.calView ||= new CalendarView(this.dom.calWrap, this);
+      this.calView.show();
     } else {
       requestAnimationFrame(() => this.view.fit(null, false));
     }
@@ -618,6 +645,7 @@ export class App {
     this.select(null);
     renderGenerationRail(this);
     if (this.mode === 'map') this.mapView?.update({ fit: true });
+    else if (this.mode === 'calendar') this.calView?.update();
     else this.view.fit();
   }
 
@@ -737,7 +765,7 @@ export class App {
       return;
     }
     if (typing || hasModal() || mod || e.altKey) return;
-    if (this.mode === 'map' && e.key !== '/') return; // en el mapa, las teclas son del mapa
+    if (this.mode !== 'tree' && e.key !== '/') return; // en mapa y calendario no aplican los atajos del árbol
     const g = this.store.graph;
     const sel = this.ui.selected;
     const nodes = this.layout.nodes;
