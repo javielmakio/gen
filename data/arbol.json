@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:45:56.941Z",
+ "exportedAt": "2026-12-04T18:46:05.670Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -340,7 +340,11 @@
    "birthDay": 9,
    "birthPlace": "Bogotá",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
    "liveGeo": null,
@@ -356,8 +360,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:23:17.465Z",
-   "updatedAt": "2026-12-04T18:23:17.465Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:46:03.169Z",
+   "rev": 2
   },
   {
    "id": "p_92cb751e-7cdb-4226-b71c-8bbb2ead8396",
@@ -371,7 +375,11 @@
    "birthDay": 31,
    "birthPlace": "FLORENCIA, CALDAS",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 5.52465,
+    "lng": -75.04174,
+    "q": "florencia, caldas, colombia"
+   },
    "livePlace": "",
    "liveCountry": "",
    "liveGeo": null,
@@ -396,8 +404,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:26:12.412Z",
-   "updatedAt": "2026-12-04T18:34:17.231Z",
-   "rev": 4
+   "updatedAt": "2026-12-04T18:46:03.169Z",
+   "rev": 5
   },
   {
    "id": "p_aa1bd41c-104a-4fb4-b0fd-06e2188af50c",
@@ -411,7 +419,11 @@
    "birthDay": 27,
    "birthPlace": "Bogotá",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
    "liveGeo": null,
@@ -427,8 +439,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:27:49.130Z",
-   "updatedAt": "2026-12-04T18:27:49.130Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:46:03.169Z",
+   "rev": 2
   },
   {
    "id": "p_7664fca2-c564-4634-95ad-dc75646db0dd",
@@ -442,7 +454,11 @@
    "birthDay": 11,
    "birthPlace": "Bogotá",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
    "liveGeo": null,
@@ -458,8 +474,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:35:07.306Z",
-   "updatedAt": "2026-12-04T18:36:00.569Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:46:03.169Z",
+   "rev": 3
   },
   {
    "id": "p_aa7319b3-45e9-4bbe-8d9e-e511afcbfa73",
@@ -473,7 +489,11 @@
    "birthDay": 8,
    "birthPlace": "Bogotá",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
    "liveGeo": null,
@@ -489,8 +509,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:37:43.205Z",
-   "updatedAt": "2026-12-04T18:37:43.205Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:46:03.169Z",
+   "rev": 2
   },
   {
    "id": "p_753e6dd6-4098-45a2-bfd3-e772dd812edc",
@@ -504,7 +524,11 @@
    "birthDay": 6,
    "birthPlace": "Bogotá",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
    "liveGeo": null,
@@ -520,8 +544,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:39:32.626Z",
-   "updatedAt": "2026-12-04T18:45:54.440Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:46:03.169Z",
+   "rev": 3
   },
   {
    "id": "p_859d8397-12d4-4fc8-bc94-abdb963ae6a0",
@@ -535,7 +559,11 @@
    "birthDay": 8,
    "birthPlace": "Bogotá",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
    "liveGeo": null,
@@ -551,8 +579,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:40:54.001Z",
-   "updatedAt": "2026-12-04T18:40:54.001Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:46:03.169Z",
+   "rev": 2
   },
   {
    "id": "p_39abaf3a-1f33-4804-8499-912c940c27be",
@@ -566,7 +594,11 @@
    "birthDay": 6,
    "birthPlace": "Bogotá",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
    "liveGeo": null,
@@ -582,8 +614,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:41:54.003Z",
-   "updatedAt": "2026-12-04T18:41:54.003Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:46:03.169Z",
+   "rev": 2
   },
   {
    "id": "p_1d2ce0cd-8e77-4ada-93e5-d395111fbe1a",
@@ -597,7 +629,11 @@
    "birthDay": 23,
    "birthPlace": "Bogotá",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
    "liveGeo": null,
@@ -613,8 +649,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:42:49.369Z",
-   "updatedAt": "2026-12-04T18:42:49.369Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:46:03.169Z",
+   "rev": 2
   },
   {
    "id": "p_abc135eb-3ee4-4946-bac1-e421115f8fe9",
@@ -628,7 +664,11 @@
    "birthDay": 23,
    "birthPlace": "Bogotá",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
    "liveGeo": null,
@@ -644,8 +684,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:43:41.284Z",
-   "updatedAt": "2026-12-04T18:43:41.284Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:46:03.169Z",
+   "rev": 2
   },
   {
    "id": "p_578eb80b-4ec7-4ff3-9800-670c93500ddb",
@@ -659,7 +699,11 @@
    "birthDay": 15,
    "birthPlace": "Bogotá",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "livePlace": "MEDELLIN",
    "liveCountry": "Colombia",
    "liveGeo": null,
@@ -675,8 +719,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:44:34.600Z",
-   "updatedAt": "2026-12-04T18:45:28.010Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:46:03.169Z",
+   "rev": 3
   }
  ],
  "unions": [
