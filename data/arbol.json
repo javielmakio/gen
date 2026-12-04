@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:48:11.706Z",
+ "exportedAt": "2026-12-04T17:48:15.818Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -114,33 +114,6 @@
    "deathPlace": "",
    "occupation": "",
    "description": "Emigró a Buenos Aires en 1925.",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
-   "id": "p_96de39d1-2eab-4b39-ac9d-830609917983",
-   "firstName": "Rosa",
-   "lastName": "García",
-   "lastName2": "Peña",
-   "nickname": "",
-   "gender": "F",
-   "birthYear": 1899,
-   "birthMonth": 5,
-   "birthDay": 4,
-   "birthPlace": "Ciudad Real",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 1975,
-   "deathMonth": 2,
-   "deathDay": 19,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
    "photoId": null,
    "archived": false,
    "pos": null,
@@ -1097,15 +1070,14 @@
   {
    "id": "u_98af3839-177e-40b7-b643-c1f8554d7cf5",
    "partners": [
-    "p_bc44d73e-4a77-4cbd-a6ac-cb7560905679",
-    "p_96de39d1-2eab-4b39-ac9d-830609917983"
+    "p_bc44d73e-4a77-4cbd-a6ac-cb7560905679"
    ],
    "status": "married",
    "startYear": 1925,
    "endYear": null,
    "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T17:48:12.948Z",
+   "rev": 2
   },
   {
    "id": "u_1bc96f82-314a-4d4b-9b9c-d587fada7738",
