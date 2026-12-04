@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:48:04.673Z",
+ "exportedAt": "2026-12-04T17:48:08.200Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -10,33 +10,6 @@
   "createdAt": "2026-12-04T17:47:07.435Z"
  },
  "persons": [
-  {
-   "id": "p_2465d0fe-a6ca-499d-a441-edb5c4460e99",
-   "firstName": "Carmen",
-   "lastName": "López",
-   "lastName2": "Vidal",
-   "nickname": "",
-   "gender": "F",
-   "birthYear": 1866,
-   "birthMonth": 6,
-   "birthDay": 22,
-   "birthPlace": "Toledo",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 1940,
-   "deathMonth": 7,
-   "deathDay": 17,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "Conocida por sus recetas de mazapán.",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
   {
    "id": "p_bdce1388-0361-40d6-93b2-78cbe97a28b7",
    "firstName": "Ramón",
@@ -1127,15 +1100,13 @@
  "unions": [
   {
    "id": "u_33fcf7bf-b220-4d77-b691-de87eea14f20",
-   "partners": [
-    "p_2465d0fe-a6ca-499d-a441-edb5c4460e99"
-   ],
+   "partners": [],
    "status": "married",
    "startYear": 1890,
    "endYear": null,
    "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:48:04.159Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T17:48:07.343Z",
+   "rev": 3
   },
   {
    "id": "u_d445d553-494a-4e3f-af58-8df8a52034e7",
