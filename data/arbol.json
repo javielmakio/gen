@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:48:23.248Z",
+ "exportedAt": "2026-12-04T17:48:26.952Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -138,33 +138,6 @@
    "deathYear": 2015,
    "deathMonth": 5,
    "deathDay": 7,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
-   "id": "p_9aa73998-3ed4-4cf7-9596-c2b86beac737",
-   "firstName": "Tomás",
-   "lastName": "Herrera",
-   "lastName2": "Gil",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 1929,
-   "birthMonth": 9,
-   "birthDay": 17,
-   "birthPlace": "Madrid",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 2001,
-   "deathMonth": 4,
-   "deathDay": 28,
    "deathPlace": "",
    "occupation": "",
    "description": "",
@@ -1004,15 +977,14 @@
   {
    "id": "u_34dc93ac-e56b-4343-a68e-43d64e227fcf",
    "partners": [
-    "p_d6bf512f-fdb3-45ca-b19d-5b79dd335235",
-    "p_9aa73998-3ed4-4cf7-9596-c2b86beac737"
+    "p_d6bf512f-fdb3-45ca-b19d-5b79dd335235"
    ],
    "status": "married",
    "startYear": 1955,
    "endYear": null,
    "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T17:48:25.521Z",
+   "rev": 2
   },
   {
    "id": "u_e00f3537-427a-41b8-bfa5-fef2bd6b1cc2",
