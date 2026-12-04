@@ -24,6 +24,7 @@ export const GITHUB = {
   branch: 'claude/brave-johnson-ch0ck8',
   dataPath: 'data/arbol.json',
   photoDir: 'data/fotos',
+  bookDir: 'data/libros',
 };
 
 /** ¿Estamos en GitHub Pages (o forzado con ?github para pruebas)? */

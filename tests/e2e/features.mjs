@@ -1,6 +1,7 @@
 /**
  * Prueba E2E de: apellidos en dos casillas, lugar + país de nacimiento,
- * filtro por etiquetas, numeración de generaciones (desde Gen 1) y mapa.
+ * filtro por etiquetas, numeración de generaciones (desde Gen 1), mapa de
+ * nacimiento y de residencia, calendario y libros con PDF.
  * El buscador de lugares (Nominatim) se simula para no depender de la red.
  *
  *   node tests/e2e/features.mjs
@@ -17,7 +18,7 @@ const PORT = 9200 + Math.floor(Math.random() * 300);
 const server = spawn(process.execPath, ['scripts/serve.mjs'], { cwd: root, env: { ...process.env, PORT: String(PORT) }, stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 600));
 
-const COORDS = { madrid: [40.4, -3.7], toledo: [39.86, -4.02], sevilla: [37.39, -5.98], 'lima': [-12.05, -77.04], 'bogotá': [4.71, -74.07] };
+const COORDS = { madrid: [40.4, -3.7], toledo: [39.86, -4.02], sevilla: [37.39, -5.98], 'lima': [-12.05, -77.04], 'bogotá': [4.71, -74.07], miami: [25.76, -80.19], 'buenos aires': [-34.6, -58.38], londres: [51.5, -0.12] };
 let geoCalls = 0;
 
 const browser = await chromium.launch();
@@ -93,7 +94,8 @@ await step('filtro por etiquetas: apellido (cualquiera de los dos) + país', asy
   await page.click('[data-act=filters]');
   await page.waitForSelector('.filter-pop');
   const sections = await page.locator('.fp-sec h4').allTextContents();
-  assert.equal(sections.length, 3);
+  assert.equal(sections.length, 4);
+  assert.match(sections[3], /Vive en/);
   await page.click('.filter-pop .tag-chip[data-kind=surname][data-key="ruiz"]');
   const nRuiz = await page.evaluate(() => __app.ui.tagMatches.size);
   const expected = await page.evaluate(() => __app.store.graph.persons.filter((p) => [p.lastName, p.lastName2].includes('Ruiz')).length);
@@ -145,8 +147,9 @@ await step('mapa: ubica los lugares (1 consulta por lugar) y respeta el filtro',
 
 await step('mapa: al pulsar un marcador se ve la lista y se abre la ficha', async () => {
   await page.click('.tag-bar [data-act=clear-tags]');
-  await page.waitForTimeout(200);
-  await page.locator('.map-pin').first().click();
+  await page.evaluate(() => __app.mapView.update({ fit: true }));
+  await page.waitForTimeout(700);
+  await page.locator('.map-pin').first().click({ force: true }); // los marcadores pueden solaparse: vale el que quede encima
   await page.waitForSelector('.leaflet-popup .mp-person');
   await page.locator('.leaflet-popup .mp-person').first().click();
   await page.waitForSelector('.person-modal');
@@ -235,6 +238,135 @@ await step('calendario: descargar .ics con fechas anuales', async () => {
   const nEvents = (text.match(/BEGIN:VEVENT/g) || []).length;
   assert.ok(nEvents > 40);
   await page.screenshot({ path: '/tmp/claude-0/s/849975352064/scratchpad/cal.png' });
+});
+
+await step('mapa "Dónde viven": marcadores verdes de quienes viven, por residencia', async () => {
+  await page.click('[data-view=map]');
+  await page.waitForSelector('.map-wrap:not([hidden]) .map-kind');
+  assert.equal(await page.getAttribute('[data-map-kind=birth]', 'aria-selected'), 'true');
+  await page.click('[data-map-kind=live]');
+  await page.waitForFunction(() => !__app.mapView.geocoding && document.querySelectorAll('.map-pin.live').length > 0, null, { timeout: 30000 });
+  assert.equal(await page.locator('.map-pin.birth').count(), 0);
+  // Coordenadas de residencia guardadas en las fichas (por el editor).
+  const r = await page.evaluate(() => {
+    const ps = __app.store.graph.persons;
+    return { geo: ps.filter((p) => p.liveGeo).length, deadWithGeo: ps.filter((p) => p.deceased && p.liveGeo).length, londres: ps.filter((p) => p.liveCountry === 'Reino Unido').length };
+  });
+  assert.ok(r.geo > 5);
+  assert.equal(r.deadWithGeo, 0);
+  const sum = await page.evaluate(() => [...document.querySelectorAll('.map-pin span')].reduce((a, s) => a + Number(s.textContent), 0));
+  const expect = await page.evaluate(() => __app.store.graph.persons.filter((p) => !p.deceased && p.liveGeo).length);
+  assert.equal(sum, expect);
+  // Marcador de Londres: lista "viven aquí".
+  await page.locator('.map-pin[title^="Londres"]').click();
+  await page.waitForSelector('.leaflet-popup .mp-sub');
+  assert.match(await page.textContent('.leaflet-popup .mp-sub'), new RegExp(`${r.londres} personas viven aquí`));
+  await page.screenshot({ path: '/tmp/claude-0/s/849975352064/scratchpad/map-live.png' });
+  await page.click('[data-map-kind=birth]');
+  await page.waitForFunction(() => document.querySelectorAll('.map-pin.birth').length > 0);
+  await page.click('[data-view=tree]');
+});
+
+await step('filtro "Vive en" (solo personas vivas)', async () => {
+  await page.click('[data-act=filters]');
+  await page.fill('.filter-pop .fp-search input', 'miami');
+  await page.click('.filter-pop .tag-chip[data-kind=live]');
+  const names = await page.evaluate(() => __app.store.graph.persons.filter((p) => __app.ui.tagMatches.has(p.id)).map((p) => p.firstName));
+  assert.deepEqual(names, ['Javier']);
+  await page.click('.filter-pop [data-clear]');
+  await page.click('.filter-pop [data-done]');
+});
+
+await step('formulario: "Vive en" se oculta si la persona falleció', async () => {
+  const id = await page.evaluate(() => __app.store.graph.persons.find((x) => x.firstName === 'Diego').id);
+  await page.evaluate((id) => __app.openPerson(id), id);
+  assert.match(await page.textContent('.person-modal .pm-content'), /Vive en\s*Londres, Reino Unido/);
+  await page.click('.person-modal [data-tab=edit]');
+  assert.equal(await page.inputValue('.person-modal [name=livePlace]'), 'Londres');
+  assert.equal(await page.inputValue('.person-modal [name=liveCountry]'), 'Reino Unido');
+  assert.ok(await page.isVisible('.person-modal [name=livePlace]'));
+  await page.check('.person-modal [name=deceased]');
+  assert.ok(!(await page.isVisible('.person-modal [name=livePlace]')));
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(150);
+  // Descartar cambios si pregunta.
+  if (await page.locator('.confirm-dialog, .modal:has-text("Descartar")').count()) await page.click('.modal-actions .btn-danger, .modal-actions button:has-text("Descartar")');
+  await page.waitForFunction(() => !document.querySelector('.modal-overlay:not(.closing)'));
+  assert.equal(await page.evaluate(() => __app.store.graph.persons.find((x) => x.firstName === 'Diego').deceased), false);
+});
+
+const PDF = Buffer.from('%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n');
+
+await step('libros: la demostración muestra los libros en la ficha y en la tarjeta', async () => {
+  assert.ok((await page.locator('.ft .book-badge').count()) >= 2);
+  const id = await page.evaluate(() => __app.store.graph.persons.find((x) => x.firstName === 'Laura').id);
+  await page.evaluate((id) => __app.openPerson(id), id);
+  await page.waitForSelector('.person-modal .books');
+  assert.match(await page.textContent('.person-modal .books'), /Cuentos de la Bahía.*2009/s);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('.modal-overlay:not(.closing)'));
+});
+
+await step('libros: agregar un libro subiendo su PDF y abrirlo', async () => {
+  const id = await page.evaluate(() => __app.store.graph.persons.find((x) => x.firstName === 'Lucía').id);
+  await page.evaluate((id) => __app.openPerson(id), id);
+  await page.click('.person-modal [data-book-add]');
+  await page.waitForSelector('.book-form');
+  await page.fill('.book-form [name=title]', 'Raíces de la familia');
+  await page.fill('.book-form [name=year]', '2024');
+  await page.fill('.book-form [name=description]', 'Historia de los Fernández.');
+  // Un archivo que no es PDF se rechaza.
+  await page.setInputFiles('.book-form [name=file]', { name: 'nota.txt', mimeType: 'text/plain', buffer: Buffer.from('hola') });
+  await page.click('.book-form [type=submit]');
+  await page.waitForSelector('.book-form .form-error:not([hidden])');
+  await page.setInputFiles('.book-form [name=file]', { name: 'raices.pdf', mimeType: 'application/pdf', buffer: PDF });
+  await page.click('.book-form [type=submit]');
+  await page.waitForSelector('.book-form', { state: 'detached' });
+  await page.waitForSelector('.person-modal .book-item:has-text("Raíces de la familia")');
+  const book = await page.evaluate((id) => __app.store.graph.person(id).books[0], id);
+  assert.match(book.fileId, /^bk_/);
+  assert.equal(book.year, 2024);
+  const blob = await page.evaluate(async (b) => { const x = await __app.adapter.getPhoto(__app.meta.id, b); return { size: x.size, type: x.type }; }, book.fileId);
+  assert.equal(blob.size, PDF.length);
+  assert.equal(blob.type, 'application/pdf');
+  // Se abre en una pestaña nueva (Chromium sin interfaz lo descarga en vez de mostrarlo).
+  const opened = new Promise((resolve) => page.context().once('page', (pg) => {
+    pg.once('download', (d) => resolve({ pg, d }));
+    pg.once('framenavigated', (f) => f.url().startsWith('blob:') && resolve({ pg }));
+  }));
+  await page.click('.person-modal [data-book-open]');
+  const { pg: popup, d: dl } = await opened;
+  if (dl) assert.equal((await (await import('node:fs/promises')).readFile(await dl.path())).length, PDF.length);
+  else await popup.waitForURL(/^blob:/, { timeout: 5000, waitUntil: 'commit' });
+  await popup.close();
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('.modal-overlay:not(.closing)'));
+});
+
+await step('libros: biblioteca familiar con todos los libros', async () => {
+  await page.click('[data-act=more]');
+  await page.click('.menu-item:has-text("Biblioteca familiar (3)")');
+  await page.waitForSelector('.lib-row');
+  assert.equal(await page.locator('.lib-row').count(), 3);
+  assert.match(await page.locator('.modal:has(.lib-row)').textContent(), /Raíces de la familia.*Lucía Fernández Ruiz/s);
+  await page.screenshot({ path: '/tmp/claude-0/s/849975352064/scratchpad/library.png' });
+  await page.locator('.lib-row:has-text("Cuentos de la Bahía") .lib-author').click();
+  await page.waitForSelector('.person-modal .books');
+  assert.match(await page.textContent('.person-modal'), /Laura/);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('.modal-overlay:not(.closing)'));
+});
+
+await step('libros: quitar un libro borra también su PDF', async () => {
+  const id = await page.evaluate(() => __app.store.graph.persons.find((x) => x.firstName === 'Lucía').id);
+  const fileId = await page.evaluate((id) => __app.store.graph.person(id).books[0].fileId, id);
+  await page.evaluate((id) => __app.openPerson(id), id);
+  await page.click('.person-modal [data-book-del]');
+  await page.click('.modal-actions .btn-danger');
+  await page.waitForFunction((id) => __app.store.graph.person(id).books.length === 0, id);
+  await page.waitForFunction(async (f) => !(await __app.adapter.getPhoto(__app.meta.id, f)), fileId);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('.modal-overlay:not(.closing)'));
 });
 
 await step('aviso de cumpleaños de hoy al abrir', async () => {

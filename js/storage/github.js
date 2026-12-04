@@ -123,12 +123,31 @@ export class GitHubAdapter {
     return res.text();
   }
 
+  /** Ruta en el repositorio: fotos en data/fotos/<id>.jpg, libros (bk_…) en data/libros/<id>.pdf. */
+  _pathFor(id) {
+    return id.startsWith('bk_') ? `${this.cfg.bookDir || 'data/libros'}/${id}.pdf` : `${this.cfg.photoDir}/${id}.jpg`;
+  }
+
+  /**
+   * Dirección para abrir un archivo (p. ej. el PDF de un libro).
+   * Visitantes: el archivo publicado. Editor: el más reciente (puede no estar publicado aún).
+   */
+  async fileUrl(id) {
+    const queued = this.photoQueue.get(id);
+    if (queued) return URL.createObjectURL(queued);
+    if (!this.token) return this._pathFor(id);
+    const blob = await this._readPhoto(id);
+    if (!blob) throw new GitHubError('No se encontró el archivo.', 404);
+    return URL.createObjectURL(blob);
+  }
+
   async _readPhoto(id) {
-    const path = `${this.cfg.photoDir}/${id}.jpg`;
+    const path = this._pathFor(id);
+    const type = path.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg';
     try {
       if (this.token) {
         const res = await this._api(`${this._repoPath('/contents/')}${this._encPath(path)}?ref=${encodeURIComponent(this.cfg.branch)}`, { accept: 'application/vnd.github.raw' });
-        return new Blob([await res.arrayBuffer()], { type: 'image/jpeg' });
+        return new Blob([await res.arrayBuffer()], { type });
       }
       const res = await fetch(path);
       return res.ok ? await res.blob() : null;
@@ -292,7 +311,7 @@ export class GitHubAdapter {
       const commit = await this._api(this._repoPath(`/git/commits/${parent}`));
       const entries = [{ path: this.cfg.dataPath, mode: '100644', type: 'blob', content: json }];
       for (const [id, blob] of photos) {
-        const path = `${this.cfg.photoDir}/${id}.jpg`;
+        const path = this._pathFor(id);
         if (blob) entries.push({ path, mode: '100644', type: 'blob', sha: blobShas.get(id) });
         else if (await this._exists(path, parent)) entries.push({ path, mode: '100644', type: 'blob', sha: null });
       }

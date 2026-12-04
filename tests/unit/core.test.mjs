@@ -288,3 +288,45 @@ test('copia de seguridad: ida y vuelta y saneado de datos rotos', () => {
   assert.throws(() => parseBackup('{no json'), /JSON/);
   assert.throws(() => parseBackup({ format: 'otro', persons: [] }), /copia/);
 });
+
+import { normalizePerson, livePlaceLabel, liveGeoQuery } from '../../js/core/model.js';
+import { personTags, buildTagIndex, matchesTags, emptyTagSelection } from '../../js/core/tags.js';
+
+test('libros: se sanean (título obligatorio, solo PDF propio o enlace https)', () => {
+  const p = normalizePerson({
+    firstName: 'Ana',
+    books: [
+      { title: '  Memorias ', year: '1999', fileId: 'bk_abc', url: 'https://x.org/a' },
+      { title: 'Sin archivo', fileId: '../evil', url: 'javascript:alert(1)' },
+      { title: '' },
+      'basura',
+    ],
+  });
+  assert.equal(p.books.length, 2);
+  assert.equal(p.books[0].title, 'Memorias');
+  assert.equal(p.books[0].year, 1999);
+  assert.equal(p.books[0].fileId, 'bk_abc');
+  assert.equal(p.books[1].fileId, null);
+  assert.equal(p.books[1].url, null);
+  assert.ok(p.books.every((b) => b.id));
+});
+
+test('residencia actual: etiqueta "Vive en" solo para vivos y demo con gente en el extranjero', () => {
+  const vivo = normalizePerson({ firstName: 'A', livePlace: 'Miami', liveCountry: 'Estados Unidos' });
+  const muerto = normalizePerson({ firstName: 'B', livePlace: 'Miami', liveCountry: 'Estados Unidos', deceased: true });
+  assert.equal(livePlaceLabel(vivo), 'Miami, Estados Unidos');
+  assert.equal(liveGeoQuery(vivo), 'miami, estados unidos');
+  assert.equal(personTags(vivo).live.length, 1);
+  assert.equal(personTags(muerto).live.length, 0);
+  const idx = buildTagIndex([vivo, muerto]);
+  assert.equal(idx.live[0].count, 1);
+  const sel = emptyTagSelection();
+  sel.live.add(idx.live[0].key);
+  assert.ok(matchesTags(vivo, sel));
+  assert.ok(!matchesTags(muerto, sel));
+  const { state } = buildDemo();
+  const persons = state.persons instanceof Map ? [...state.persons.values()] : Object.values(state.persons);
+  assert.ok(persons.some((p) => p.liveCountry === 'Reino Unido'));
+  assert.ok(persons.filter((p) => p.deceased).every((p) => !p.livePlace));
+  assert.ok(persons.some((p) => p.books.length));
+});

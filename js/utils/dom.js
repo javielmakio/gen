@@ -93,5 +93,5 @@ export function slugify(s) {
 
 /** Minúsculas sin tildes, para búsquedas. */
 export function normalize(s) {
-  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 }

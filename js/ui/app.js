@@ -28,6 +28,7 @@ import { toggleFilterPanel, closeFilterPanel, renderTagBar } from './filters.js'
 import { MapView } from './mapView.js';
 import { CalendarView, personEvents } from './calendarView.js';
 import { BRAND } from '../config.js';
+import { openLibrary } from './books.js';
 
 const PREFS_KEY = 'raices.prefs';
 /** localStorage puede no existir o lanzar (iframes aislados, modo privado). */
@@ -300,10 +301,50 @@ export class App {
     return id;
   }
 
+  /** Archivos en uso: fotos de las fichas y PDF de los libros. */
+  _usedFileIds() {
+    const used = new Set();
+    for (const p of this.store.state.persons.values()) {
+      if (p.photoId) used.add(p.photoId);
+      for (const b of p.books || []) if (b.fileId) used.add(b.fileId);
+    }
+    return used;
+  }
+
+  /** Guarda el PDF de un libro y devuelve su id (bk_…). */
+  async saveBookFile(file, maxMb = 40) {
+    if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) throw new Error('El archivo debe ser un PDF.');
+    if (file.size > maxMb * 1024 * 1024) throw new Error(`El PDF pesa ${(file.size / 1048576).toFixed(1)} MB; el máximo es ${maxMb} MB.`);
+    const id = uid('bk_');
+    await this.adapter.putPhoto(this.meta.id, id, new Blob([file], { type: 'application/pdf' }));
+    return id;
+  }
+
+  /** Abre el PDF de un libro en una pestaña nueva. */
+  async openBookFile(id) {
+    // La pestaña se abre ya (durante el clic) para que el navegador no la bloquee.
+    const w = window.open('', '_blank');
+    try {
+      let url = this.photoUrls.get(id);
+      if (!url && this.adapter.fileUrl) url = await this.adapter.fileUrl(id);
+      if (!url) {
+        const blob = await this.adapter.getPhoto(this.meta.id, id);
+        if (!blob) throw new Error('No se encontró el PDF.');
+        url = URL.createObjectURL(blob);
+      }
+      url = new URL(url, location.href).href;
+      if (w) w.location.href = url;
+      else location.assign(url);
+    } catch (err) {
+      w?.close();
+      toast(`No se pudo abrir el libro: ${err.message}`, { type: 'error' });
+    }
+  }
+
   /** Borra fotos que ya no usa nadie (p. ej. tras reemplazarlas). */
   async _gcPhotos(photos) {
     if (!this.canEdit) return;
-    const used = new Set([...this.store.state.persons.values()].map((p) => p.photoId).filter(Boolean));
+    const used = this._usedFileIds();
     for (const id of photos.keys()) if (!used.has(id)) await this.adapter.deletePhoto(this.meta.id, id).catch(() => {});
   }
 
@@ -938,6 +979,7 @@ export class App {
       ...(ed ? [{ label: 'Importar / restaurar copia', icon: 'upload', onClick: () => this.importBackup() }] : []),
       ...(ed && this.shared ? [{ label: 'Reemplazar con el ejemplo', icon: 'wand', onClick: async () => { if (await confirmDialog({ title: 'Cargar ejemplo', message: 'Se reemplazará el árbol publicado por la familia de ejemplo. ¿Continuar?', confirmText: 'Reemplazar', danger: true })) this.createDemo(); } }] : []),
       'sep',
+      { label: `Biblioteca familiar (${this.store.graph.persons.reduce((n, p) => n + (p.books?.length || 0), 0)})`, icon: 'book', onClick: () => openLibrary(this) },
       { label: 'Expandir todas las ramas', icon: 'chevronDown', disabled: !this.meta.collapsed?.length, onClick: () => { this.meta.collapsed = []; this._saveMeta(); this.refresh(); } },
       ...(ed ? [{ label: 'Reorganizar automáticamente', icon: 'wand', disabled: !manual, onClick: () => this.store.transact('Reorganizar', (d) => R.clearAllPositions(d)) },
         { label: `Personas archivadas (${archived})`, icon: 'archive', disabled: !archived, onClick: () => this._showArchived() }] : []),
@@ -1052,7 +1094,7 @@ export class App {
     if (withPhotos) {
       photos = {};
       const all = await this.adapter.getAllPhotos(this.meta.id);
-      const used = new Set([...this.store.state.persons.values()].map((p) => p.photoId));
+      const used = this._usedFileIds();
       for (const [id, blob] of all) if (used.has(id)) photos[id] = await blobToDataURL(blob);
     }
     const data = serializeTree({ meta: this.meta, state: this.store.state, photos });

@@ -100,7 +100,7 @@ async function handleApi(route) {
 async function handleData(route) {
   const path = new URL(route.request().url()).pathname.slice(1);
   if (!files.has(path)) return route.fulfill({ status: 404, body: 'Not found' });
-  return route.fulfill({ status: 200, contentType: path.endsWith('.json') ? 'application/json' : 'image/jpeg', body: files.get(path) });
+  return route.fulfill({ status: 200, contentType: path.endsWith('.json') ? 'application/json' : path.endsWith('.pdf') ? 'application/pdf' : 'image/jpeg', body: files.get(path) });
 }
 
 const browser = await chromium.launch();
@@ -191,6 +191,20 @@ await step('editor: subir una foto la guarda en data/fotos/', async () => {
   assert.ok([...files.keys()].some((k) => k.startsWith('data/fotos/') && k.endsWith('.jpg')));
 });
 
+await step('editor: un libro en PDF se guarda en data/libros/', async () => {
+  const id = await editor.evaluate(() => __app.meta.homePersonId);
+  await editor.evaluate(async (id) => {
+    const fileId = await __app.saveBookFile(new File(['%PDF-1.4 libro'], 'libro.pdf', { type: 'application/pdf' }));
+    __app.store.transact('libro', (d) => d.put('persons', { ...d.get('persons', id), books: [{ id: 'b_1', title: 'Mi libro', year: 2020, description: '', fileId, url: null }] }));
+  }, id);
+  await editor.waitForFunction(() => document.querySelector('.save-state').textContent === 'Guardado en GitHub', null, { timeout: 15000 });
+  const pdf = [...files.keys()].find((k) => /^data\/libros\/bk_[\w-]+\.pdf$/.test(k));
+  assert.ok(pdf, [...files.keys()].join(', '));
+  assert.equal(files.get(pdf).toString(), '%PDF-1.4 libro');
+  const book = JSON.parse(files.get('data/arbol.json')).persons.find((x) => x.id === id).books[0];
+  assert.equal(`data/libros/${book.fileId}.pdf`, pdf);
+});
+
 await step('editor: recargar mantiene la sesión y los datos', async () => {
   await editor.reload();
   await editor.waitForFunction(() => window.__app?.store?.graph.persons.length > 40);
@@ -204,6 +218,16 @@ await step('visitante: al recargar ve lo publicado (con foto), solo lectura', as
   assert.equal(await visitor.evaluate(() => __app.photoUrls.size), 1);
   const nick = await visitor.evaluate(() => __app.store.graph.person(__app.meta.homePersonId).nickname);
   assert.equal(nick, 'Luli');
+  // El visitante abre el PDF publicado (data/libros/…), sin poder editar libros.
+  const home = await visitor.evaluate(() => __app.meta.homePersonId);
+  await visitor.evaluate((id) => __app.openPerson(id), home);
+  await visitor.waitForSelector('.person-modal .book-item:has-text("Mi libro")');
+  assert.equal(await visitor.locator('.person-modal [data-book-add], .person-modal [data-book-edit], .person-modal [data-book-del]').count(), 0);
+  const [popup] = await Promise.all([visitor.waitForEvent('popup'), visitor.click('.person-modal [data-book-open]')]);
+  await popup.waitForURL(/\/data\/libros\/bk_[\w-]+\.pdf$/, { waitUntil: 'commit' }).catch(() => {});
+  assert.match(popup.url(), /\/data\/libros\/bk_[\w-]+\.pdf$/);
+  await popup.close();
+  await visitor.keyboard.press('Escape');
   assert.equal(await visitor.locator('[data-act=add], [data-act=undo]').count(), 0);
   const before = commitCount;
   assert.equal(await visitor.evaluate(() => __app.store.transact('x', () => {})), null);

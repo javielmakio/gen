@@ -55,6 +55,14 @@ export function personFieldsHTML(p = {}, { compact = false } = {}) {
         <span class="field-label">País de nacimiento</span>
         <input class="input" name="birthCountry" value="${p.birthCountry || ''}" placeholder="Ej. Colombia" autocomplete="off" list="dl-countries">
       </label>
+      <label class="field live-field" ${p.deceased ? raw('hidden') : ''}>
+        <span class="field-label">Vive en <em>pueblo, ciudad o municipio</em></span>
+        <input class="input" name="livePlace" value="${p.livePlace || ''}" placeholder="Dónde vive actualmente" autocomplete="off" list="dl-places">
+      </label>
+      <label class="field live-field" ${p.deceased ? raw('hidden') : ''}>
+        <span class="field-label">País donde vive</span>
+        <input class="input" name="liveCountry" value="${p.liveCountry || ''}" placeholder="Ej. Estados Unidos" autocomplete="off" list="dl-countries">
+      </label>
       <label class="field field-check span-2">
         <input type="checkbox" name="deceased" ${p.deceased ? raw('checked') : ''}>
         <span>Persona fallecida</span>
@@ -86,7 +94,10 @@ export function personFieldsHTML(p = {}, { compact = false } = {}) {
 /** Conecta comportamientos dinámicos (fallecido, vista previa de foto). */
 export function wirePersonFields(root, { photoUrl = null } = {}) {
   const deceased = $('[name=deceased]', root);
-  const toggle = () => root.querySelectorAll('.death-field').forEach((f) => (f.hidden = !deceased.checked));
+  const toggle = () => {
+    root.querySelectorAll('.death-field').forEach((f) => (f.hidden = !deceased.checked));
+    root.querySelectorAll('.live-field').forEach((f) => (f.hidden = deceased.checked));
+  };
   deceased.addEventListener('change', toggle);
   const file = $('[name=photo]', root);
   const preview = $('.photo-preview', root);
@@ -127,6 +138,8 @@ export function readPersonFields(root) {
     birthDay: v('birthDay'),
     birthPlace: v('birthPlace'),
     birthCountry: v('birthCountry'),
+    livePlace: deceased ? '' : v('livePlace'),
+    liveCountry: deceased ? '' : v('liveCountry'),
     deceased,
     deathYear: deceased ? v('deathYear') : '',
     deathMonth: deceased ? v('deathMonth') : '',

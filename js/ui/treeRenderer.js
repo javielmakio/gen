@@ -58,6 +58,8 @@ export const TREE_CSS = `
 .ft.has-hl .edge.hl{stroke:#2f6feb;stroke-width:2}
 .ft.has-hl .anchor.hl{fill:#2f6feb}
 .ft .node.filtered,.ft .edge.filtered,.ft .anchor.filtered{display:none}
+.ft .book-badge rect{fill:#fdf0de;stroke:#f0d3a6}
+.ft .book-badge text{font-size:9.5px;font-weight:600;dominant-baseline:middle;text-anchor:middle;fill:#8a5208}
 .ft.has-tag .node:not(.tag){opacity:.16}
 .ft.has-tag .edge,.ft.has-tag .anchor,.ft.has-tag .unknown-parents{opacity:.35}
 .ft.has-tag .node.tag .card{stroke:#2f6feb;stroke-width:2}
@@ -270,6 +272,10 @@ export function renderCard(p, n, opts) {
     s += `<circle class="home-badge" cx="${W - 14}" cy="16" r="8"><title>Persona principal</title></circle><text class="home-star" x="${W - 14}" y="16.5">★</text>`;
   } else if (!unknown && isIncomplete(p)) {
     s += `<circle class="badge-dot" cx="${W - 14}" cy="16" r="3.5"><title>Datos incompletos</title></circle>`;
+  }
+  if (p.books?.length) {
+    const n = p.books.length;
+    s += `<g class="book-badge" transform="translate(${W - 46},${H - 8})"><title>${n} ${n === 1 ? 'libro' : 'libros'}</title><rect width="34" height="16" rx="8"/><text x="17" y="8.5">📖 ${n}</text></g>`;
   }
   if (opts.toggle && opts.interactive) {
     const label = opts.toggle.collapsed ? `+${opts.toggle.count}` : '−';

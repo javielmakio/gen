@@ -30,7 +30,7 @@ Dirección: **https://javielmakio.github.io/gen/**
 **Cómo funciona:**
 
 - Cualquiera que abra la dirección ve el árbol en **solo lectura**. No necesita cuenta.
-- El árbol vive en el repositorio: `data/arbol.json` y `data/fotos/<id>.jpg`.
+- El árbol vive en el repositorio: `data/arbol.json`, `data/fotos/<id>.jpg` y los libros en `data/libros/<id>.pdf`.
 - **Editor:** pulsa el candado 🔒 y pega un *fine-grained token* de GitHub. El token debe tener acceso solo a este repositorio y el permiso **Contents: Read and write**.
 - GitHub verifica el token. Sin permiso de escritura en el repositorio no se puede guardar nada.
 - Cada tanda de cambios se guarda como **un commit**. La página publicada se actualiza en aproximadamente 1 minuto.
@@ -54,9 +54,16 @@ en la nube (`js/storage/claudeDb.js`):
 - **Filtrar:** cada apellido, lugar y país es una etiqueta (`js/core/tags.js`).
   - Dentro de un mismo tipo basta con cumplir una etiqueta; entre tipos distintos hay que cumplirlas todas.
   - El árbol atenúa a quien no cumple el filtro, y el mapa solo muestra a quien lo cumple.
-- **Mapa** (`js/ui/mapView.js`): con Leaflet y OpenStreetMap, agrupa a las personas por lugar de nacimiento.
+- **Dónde vive:** la ficha de cada persona viva tiene "Vive en" (pueblo o ciudad, y país). La casilla se oculta si la persona falleció.
+- **Mapa** (`js/ui/mapView.js`): con Leaflet y OpenStreetMap. Tiene dos mapas que se cambian con un selector arriba:
+  - **Dónde nacieron** (marcadores azules): agrupa a las personas por lugar de nacimiento.
+  - **Dónde viven** (marcadores verdes): agrupa a las personas vivas por lugar de residencia actual.
   - Las coordenadas se buscan en Nominatim, como mucho una consulta por segundo, y se recuerdan.
-  - El editor las guarda en la ficha (`birthGeo`), así nadie más tiene que buscarlas.
+  - El editor las guarda en la ficha (`birthGeo` y `liveGeo`), así nadie más tiene que buscarlas.
+- **Libros** (`js/ui/books.js`): en la ficha (pestaña Información) se listan los libros de cada persona con título, año, descripción y un botón **Abrir PDF**, que abre el libro en una pestaña nueva.
+  - El editor sube el PDF (hasta 40 MB) o pone un enlace `https://`, por ejemplo de Google Drive.
+  - Las tarjetas del árbol muestran 📖 con el número de libros.
+  - **Biblioteca familiar** (menú ⋯) reúne todos los libros del árbol.
 - **Generaciones:** se numeran desde la más antigua registrada (Gen 1).
 - **Calendario** (`js/ui/calendarView.js`): muestra cumpleaños, natalicios y aniversarios de fallecimiento.
   - Necesita día y mes en la ficha; ambos son opcionales.
@@ -79,7 +86,7 @@ en la nube (`js/storage/claudeDb.js`):
 
 ```bash
 npm test             # pruebas unitarias del núcleo (node:test)
-npm run test:e2e     # 27 escenarios de extremo a extremo en Chromium (Playwright)
+npm run test:e2e     # escenarios de extremo a extremo en Chromium (Playwright): app, funciones, vitrina y GitHub Pages
 ```
 
 ## Estructura

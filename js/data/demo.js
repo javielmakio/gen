@@ -17,7 +17,11 @@ export function buildDemo() {
     const h = [...`${firstName}${lastNames}`].reduce((acc, c) => (acc * 31 + c.charCodeAt(0)) >>> 0, 7);
     const dates = firstName && birthYear ? { birthMonth: (h % 12) + 1, birthDay: ((h >>> 4) % 28) + 1 } : {};
     if (extra.deathYear) Object.assign(dates, { deathMonth: ((h >>> 8) % 12) + 1, deathDay: ((h >>> 12) % 28) + 1 });
-    return addPerson(d, { firstName, lastName, lastName2: rest.join(' '), gender, birthYear, ...dates, ...extra, birthPlace: place, birthCountry: place ? country || 'España' : '' });
+    // Dónde vive (solo vivos): "Ciudad, País"; si no se indica, donde nació.
+    const alive = firstName && !extra.deathYear && !extra.deceased;
+    const [lp = place, lc] = (extra.livePlace || '').split(',').map((x) => x.trim()).filter(Boolean);
+    const live = alive && lp ? { livePlace: lp, liveCountry: lc || (extra.livePlace ? 'España' : country || 'España') } : { livePlace: '', liveCountry: '' };
+    return addPerson(d, { firstName, lastName, lastName2: rest.join(' '), gender, birthYear, ...dates, ...extra, birthPlace: place, birthCountry: place ? country || 'España' : '', ...live });
   };
   const couple = (a, b, status = 'married', startYear = null, endYear = null) => connectPartner(d, a, b, { status, startYear, endYear });
   const kids = (a, b, list, kind) => list.forEach((c) => connectChild(d, a, c, { otherParentId: b, kind }));
@@ -54,7 +58,7 @@ export function buildDemo() {
   const tomas = P('Tomás', 'Herrera Gil', 'M', 1929, { deathYear: 2001, birthPlace: 'Madrid' });
   const mercedes = P('Mercedes', 'Navarro Díaz', 'F', 1932, { deathYear: 2019, birthPlace: 'Zaragoza', nickname: 'Merche', description: 'Costurera. Bordó el ajuar de toda la familia.' });
   const pedro = P('Pedro', 'Ruiz Torres', 'M', 1929, { deathYear: 1975, birthPlace: 'Sevilla', occupation: 'Pescador' });
-  const elena = P('Elena', 'Castillo Vega', 'F', 1936, { birthPlace: 'Cádiz', description: 'La abuela de la familia. Enviudó joven y volvió a casarse.' });
+  const elena = P('Elena', 'Castillo Vega', 'F', 1936, { birthPlace: 'Cádiz', livePlace: 'Sevilla', description: 'La abuela de la familia. Enviudó joven y volvió a casarse.' });
   const ricardo = P('Ricardo', 'Molina Sanz', 'M', 1934, { deathYear: 2012, birthPlace: 'Málaga' });
   kids(manuel, rosa, [jose, isabel]);
   kids(luis, amparo, [mercedes]);
@@ -65,17 +69,17 @@ export function buildDemo() {
   couple(elena, ricardo, 'married', 1978);
 
   // ── Generación 4: padres y tíos ──
-  const javierH = P('Javier', 'Herrera Fernández', 'M', 1958, { birthPlace: 'Madrid', occupation: 'Arquitecto' });
-  const carlos = P('Carlos', 'Fernández Navarro', 'M', 1958, { birthPlace: 'Madrid', occupation: 'Ingeniero', description: 'Apasionado de la fotografía; digitalizó el archivo familiar.' });
+  const javierH = P('Javier', 'Herrera Fernández', 'M', 1958, { birthPlace: 'Madrid', livePlace: 'Miami, Estados Unidos', occupation: 'Arquitecto' });
+  const carlos = P('Carlos', 'Fernández Navarro', 'M', 1958, { birthPlace: 'Madrid', occupation: 'Ingeniero', description: 'Apasionado de la fotografía; digitalizó el archivo familiar.', books: [{ title: 'Álbum de la familia Fernández', year: 2015, description: 'Fotografías y recuerdos de cinco generaciones.' }] });
   const anaF = P('Ana', 'Fernández Navarro', 'F', 1961, { birthPlace: 'Madrid', occupation: 'Médica' });
   const miguel = P('Miguel', 'Ortiz Sanz', 'M', 1959, { birthPlace: 'Valladolid' });
-  const jorge = P('Jorge', 'Fernández Navarro', 'M', 1965, { birthPlace: 'Madrid', nickname: 'Coque', occupation: 'Músico' });
-  const laura = P('Laura', 'Ruiz Castillo', 'F', 1962, { birthPlace: 'Cádiz', occupation: 'Profesora' });
+  const jorge = P('Jorge', 'Fernández Navarro', 'M', 1965, { birthPlace: 'Madrid', livePlace: 'Buenos Aires, Argentina', nickname: 'Coque', occupation: 'Músico' });
+  const laura = P('Laura', 'Ruiz Castillo', 'F', 1962, { birthPlace: 'Cádiz', livePlace: 'Madrid', occupation: 'Profesora', books: [{ title: 'Cuentos de la Bahía', year: 2009, description: 'Relatos para niños inspirados en su infancia en Cádiz.' }] });
   const raul = P('Raúl', 'Ruiz Castillo', 'M', 1960, { deathYear: 2001, birthPlace: 'Cádiz' });
   const sergio = P('Sergio', 'Molina Castillo', 'M', 1979, { birthPlace: 'Málaga', description: 'Medio hermano de Laura (hijo del segundo matrimonio de Elena).' });
   const nuria = P('Nuria', 'Prats Coll', 'F', 1981, { birthPlace: 'Barcelona' });
   const andres = P('Andrés', 'Vidal Romero', 'M', 1960, { birthPlace: 'Valencia', description: 'Segundo esposo de Laura.' });
-  const beatriz = P('Beatriz', 'Soto Lima', 'F', 1970, { birthPlace: 'Lima, Perú' });
+  const beatriz = P('Beatriz', 'Soto Lima', 'F', 1970, { birthPlace: 'Lima, Perú', livePlace: 'Madrid' });
   connectChild(d, isabel, javierH, { otherParentId: tomas });
   kids(jose, mercedes, [carlos, anaF, jorge]);
   kids(pedro, elena, [raul, laura]);
@@ -87,16 +91,16 @@ export function buildDemo() {
   couple(carlos, beatriz, 'partner', 2005);
 
   // ── Generación 5: hijos, hermanos y primos ──
-  const diego = P('Diego', 'Fernández Ruiz', 'M', 1989, { birthPlace: 'Madrid', occupation: 'Chef' });
+  const diego = P('Diego', 'Fernández Ruiz', 'M', 1989, { birthPlace: 'Madrid', livePlace: 'Londres, Reino Unido', occupation: 'Chef' });
   const lucia = P('Lucía', 'Fernández Ruiz', 'F', 1992, { birthPlace: 'Madrid', occupation: 'Diseñadora', description: 'Creadora de este árbol genealógico.' });
-  const clara = P('Clara', 'Méndez Ríos', 'F', 1990, { birthPlace: 'Oviedo' });
+  const clara = P('Clara', 'Méndez Ríos', 'F', 1990, { birthPlace: 'Oviedo', livePlace: 'Londres, Reino Unido' });
   const alvaro = P('Álvaro', 'Gómez Prieto', 'M', 1990, { birthPlace: 'Salamanca' });
   const hugo = P('Hugo', 'Vidal', 'M', 1990, { birthPlace: 'Valencia', description: 'Hijo de Andrés de una relación anterior; hermanastro de Lucía.' });
   const sofia = P('Sofía', 'Vidal Ruiz', 'F', 2003, { birthPlace: 'Madrid' });
   const mateo = P('Mateo', 'Fernández Soto', 'M', 2008, { birthPlace: 'Madrid' });
   const pablo = P('Pablo', 'Ortiz Fernández', 'M', 1990, { birthPlace: 'Madrid' });
   const marta = P('Marta', 'Ortiz Fernández', 'F', 1994, { birthPlace: 'Madrid' });
-  const daniel = P('Daniel', 'Fernández', 'M', 2005, { birthPlace: 'Bogotá, Colombia', description: 'Adoptado por Jorge en 2009.' });
+  const daniel = P('Daniel', 'Fernández', 'M', 2005, { birthPlace: 'Bogotá, Colombia', livePlace: 'Buenos Aires, Argentina', description: 'Adoptado por Jorge en 2009.' });
   const leo = P('Leo', 'Molina Prats', 'M', 2012, { birthPlace: 'Barcelona' });
   kids(carlos, laura, [diego, lucia]);
   connectChild(d, andres, hugo);
@@ -109,8 +113,8 @@ export function buildDemo() {
   couple(lucia, alvaro, 'married', 2020);
 
   // ── Generación 6: descendientes ──
-  const martina = P('Martina', 'Fernández Méndez', 'F', 2018, { birthPlace: 'Madrid' });
-  const bruno = P('Bruno', 'Fernández Méndez', 'M', 2021, { birthPlace: 'Madrid' });
+  const martina = P('Martina', 'Fernández Méndez', 'F', 2018, { birthPlace: 'Madrid', livePlace: 'Londres, Reino Unido' });
+  const bruno = P('Bruno', 'Fernández Méndez', 'M', 2021, { birthPlace: 'Londres, Reino Unido', livePlace: 'Londres, Reino Unido' });
   const valeria = P('Valeria', 'Gómez Fernández', 'F', 2022, { birthPlace: 'Madrid' });
   kids(diego, clara, [martina]);
   connectSibling(d, martina, bruno);

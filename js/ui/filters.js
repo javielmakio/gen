@@ -42,7 +42,7 @@ export function toggleFilterPanel(app, anchor) {
         <h4>${TAG_KINDS[kind].label} <span class="count">${all.length}</span></h4>
         ${shown.length
           ? html`<div class="chips">${shown.map((t) => html`<button type="button" class="tag-chip ${sel[kind].has(t.key) ? 'on' : ''}" data-kind="${kind}" data-key="${t.key}" aria-pressed="${sel[kind].has(t.key)}">
-              <span>${t.label}</span>${t.sub && kind === 'place' ? html`<span class="tc-sub">${t.sub}</span>` : ''}<span class="tc-n">${t.count}</span></button>`)}</div>
+              <span>${t.label}</span>${t.sub && (kind === 'place' || kind === 'live') ? html`<span class="tc-sub">${t.sub}</span>` : ''}<span class="tc-n">${t.count}</span></button>`)}</div>
             ${items.length > shown.length ? html`<p class="muted small">Y ${items.length - shown.length} más: escribe arriba para encontrarlas.</p>` : ''}`
           : html`<p class="muted small">${all.length ? 'Ninguna coincide.' : kind === 'surname' ? 'Aún no hay apellidos registrados.' : 'Aún no hay lugares registrados.'}</p>`}
       </section>`;
@@ -52,7 +52,7 @@ export function toggleFilterPanel(app, anchor) {
       <header class="fp-head">
         <div class="fp-search">${icon('search', 15)}<input type="search" placeholder="Buscar etiqueta…" value="${query}" aria-label="Buscar etiqueta"></div>
       </header>
-      <div class="fp-body">${section('surname')}${section('place')}${section('country')}</div>
+      <div class="fp-body">${section('surname')}${section('place')}${section('country')}${section('live')}</div>
       <footer class="fp-foot">
         <span class="muted small">${n ? `${app.ui.tagMatches.size} persona${app.ui.tagMatches.size === 1 ? '' : 's'}` : 'Elige una o varias etiquetas'}</span>
         <span class="spacer"></span>

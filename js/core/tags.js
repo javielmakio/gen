@@ -5,6 +5,7 @@
  *   surname  → cada uno de sus apellidos (primero y segundo por separado)
  *   place    → pueblo, ciudad o municipio de nacimiento (agrupado con su país)
  *   country  → país de nacimiento
+ *   live     → dónde vive actualmente (ciudad y país)
  *
  * Las etiquetas se comparan sin mayúsculas ni tildes ("Pérez" = "perez").
  * Filtro: dentro de un mismo tipo basta con cumplir UNA etiqueta (o);
@@ -17,25 +18,29 @@ export const TAG_KINDS = {
   surname: { label: 'Apellidos', one: 'Apellido' },
   place: { label: 'Lugar de nacimiento', one: 'Lugar' },
   country: { label: 'País de nacimiento', one: 'País' },
+  live: { label: 'Vive en', one: 'Vive en' },
 };
 
 /** Clave de comparación: minúsculas, sin tildes ni espacios sobrantes. */
 export const tagKey = (s) =>
   String(s || '')
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/\s+/g, ' ')
     .trim();
 
 /** Etiquetas de una persona: { surname: [{key,label}], place: [...], country: [...] } */
 export function personTags(p) {
-  const out = { surname: [], place: [], country: [] };
+  const out = { surname: [], place: [], country: [], live: [] };
   for (const s of surnames(p)) out.surname.push({ key: tagKey(s), label: s });
   const place = (p.birthPlace || '').trim();
   const country = (p.birthCountry || '').trim();
   if (place) out.place.push({ key: `${tagKey(place)}|${tagKey(country)}`, label: place, sub: country });
   if (country) out.country.push({ key: tagKey(country), label: country });
+  const lp = (p.livePlace || '').trim();
+  const lc = (p.liveCountry || '').trim();
+  if (!p.deceased && (lp || lc)) out.live.push({ key: `${tagKey(lp)}|${tagKey(lc)}`, label: lp || lc, sub: lp ? lc : '' });
   return out;
 }
 
@@ -44,7 +49,7 @@ export function personTags(p) {
  * @returns {{surname: Array<{key,label,sub,count}>, place: [...], country: [...]}}
  */
 export function buildTagIndex(persons) {
-  const maps = { surname: new Map(), place: new Map(), country: new Map() };
+  const maps = { surname: new Map(), place: new Map(), country: new Map(), live: new Map() };
   for (const p of persons) {
     const t = personTags(p);
     for (const kind of Object.keys(maps)) {
@@ -68,9 +73,9 @@ export function buildTagIndex(persons) {
   return out;
 }
 
-export const emptyTagSelection = () => ({ surname: new Set(), place: new Set(), country: new Set() });
+export const emptyTagSelection = () => ({ surname: new Set(), place: new Set(), country: new Set(), live: new Set() });
 
-export const tagSelectionSize = (sel) => sel.surname.size + sel.place.size + sel.country.size;
+export const tagSelectionSize = (sel) => sel.surname.size + sel.place.size + sel.country.size + sel.live.size;
 
 /** ¿La persona cumple el filtro de etiquetas? */
 export function matchesTags(p, sel) {

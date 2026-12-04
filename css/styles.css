@@ -563,12 +563,24 @@ span.brand-btn:hover { background: none; }
 .map-wrap { position: absolute; inset: 0; z-index: 12; background: var(--bg); }
 .map-canvas { position: absolute; inset: 0; }
 .mode-map .rail, .mode-map .rail-open, .mode-map .canvas-controls, .mode-map .overview-btn, .mode-map .side-panel, .mode-map .empty-state { display: none !important; }
-.map-status { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); z-index: 500; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow); font-size: 13px; white-space: nowrap; max-width: calc(100% - 24px); overflow: hidden; }
+.map-status { position: absolute; left: 50%; top: 62px; transform: translateX(-50%); z-index: 500; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow); font-size: 13px; white-space: nowrap; max-width: calc(100% - 24px); overflow: hidden; }
 .map-empty { position: absolute; inset: 0; z-index: 400; display: grid; place-items: center; pointer-events: none; }
 .spin { width: 13px; height: 13px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .map-pin span { display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: #fff; font: 700 12.5px Inter, system-ui, sans-serif; border: 2.5px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .map-pin:hover span { background: #1f5ad6; }
+.map-pin.live span { background: #16a34a; }
+.map-pin.live:hover span { background: #12813b; }
+/* Selector de mapa: dónde nacieron / dónde viven */
+.map-kind { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 510; display: inline-flex; padding: 3px; gap: 2px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; box-shadow: var(--shadow); }
+.mk-btn { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 550; color: var(--text-2); cursor: pointer; white-space: nowrap; }
+.mk-btn i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); opacity: .45; }
+.mk-btn.live i { background: #16a34a; }
+.mk-btn:hover { color: var(--text); }
+.mk-btn.active { background: var(--accent-soft); color: var(--accent); }
+.mk-btn.live.active { background: #e7f6ec; color: #12813b; }
+.mk-btn.active i { opacity: 1; }
+@media (max-width: 520px) { .mk-btn { padding: 7px 10px; font-size: 12.5px; } .map-status { font-size: 12px; } }
 .mp-title { font-weight: 650; font-size: 14px; }
 .mp-sub { color: var(--text-3); font-size: 12px; margin-bottom: 8px; }
 .mp-list { display: flex; flex-direction: column; gap: 2px; max-height: 240px; overflow: auto; }
@@ -691,4 +703,32 @@ span.brand-btn:hover { background: none; }
   .tb-left { min-width: 0; }
   .tb-center { min-width: 38px; }
   .vt-btn { padding: 0 7px; }
+}
+
+/* ── Libros ─────────────────────────────────────────── */
+.books { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.books-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.books-head h4 { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); }
+.books-head .count { color: var(--text-3); font-weight: 500; }
+.book-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.book-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); flex: 1; min-width: 0; }
+.book-cover { flex: 0 0 auto; width: 38px; height: 50px; border-radius: 4px 7px 7px 4px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #8a5a2b, #b9844a); box-shadow: inset 4px 0 0 rgba(0,0,0,.18), 0 1px 3px rgba(0,0,0,.15); }
+.book-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.book-info b { font-size: 14px; overflow-wrap: anywhere; }
+.book-info p { margin: 3px 0 0; color: var(--text-2); }
+.book-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.lib-row { display: flex; align-items: center; gap: 10px; }
+.lib-author { flex: 0 0 auto; border: 0; background: transparent; padding: 0; border-radius: 50%; cursor: pointer; }
+.lib-author:hover { box-shadow: 0 0 0 3px var(--accent-soft); }
+.lib-empty { text-align: center; padding: 30px 10px; color: var(--text-3); }
+.book-form .book-file input[type=file] { display: block; margin-bottom: 6px; font: inherit; font-size: 13px; }
+.book-form { display: flex; flex-direction: column; gap: 14px; }
+.book-form .field { margin: 0; }
+.book-form .form-row { margin: 0; }
+.book-form .seg { margin-top: 4px; align-self: flex-start; }
+.book-form .book-file { padding: 12px; border: 1px dashed var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.book-form .modal-actions { margin-top: 4px; }
+@media (max-width: 520px) {
+  .book-item { flex-wrap: wrap; }
+  .book-actions { width: 100%; justify-content: flex-start; }
 }

@@ -124,6 +124,8 @@ export class ClaudeDbAdapter {
 
   async putPhoto(treeId, id, blob) {
     const data = await blobToDataURL(blob);
+    // Cada documento admite como mucho 256 KiB: los PDF grandes no caben aquí.
+    if (data.length > 250000) throw new Error('El archivo es demasiado grande para guardarlo en esta versión (máx. ~180 KB). Usa un enlace al PDF.');
     await this._retry(() => this.db.doc(`photos/${id}`).set({ data }));
   }
 

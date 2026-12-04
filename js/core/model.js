@@ -102,6 +102,22 @@ function validGeo(g) {
   return { lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5, q: String(g.q || '') };
 }
 
+/** Libros: [{id, title, year, description, fileId (PDF guardado) | null, url (https) | null}] */
+function normalizeBooks(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .slice(0, 100)
+    .map((b) => ({
+      id: typeof b?.id === 'string' && b.id ? b.id : uid('b_'),
+      title: str(b?.title).slice(0, 200),
+      year: toYear(b?.year),
+      description: str(b?.description).slice(0, 600),
+      fileId: typeof b?.fileId === 'string' && /^bk_[\w-]+$/.test(b.fileId) ? b.fileId : null,
+      url: /^https:\/\/\S+$/i.test(str(b?.url)) ? str(b.url) : null,
+    }))
+    .filter((b) => b.title);
+}
+
 /* ───────────────────────────── Person ───────────────────────────── */
 
 export function normalizePerson(d) {
@@ -118,6 +134,10 @@ export function normalizePerson(d) {
     birthPlace: str(d.birthPlace), // pueblo, ciudad o municipio
     birthCountry: str(d.birthCountry),
     birthGeo: validGeo(d.birthGeo), // coordenadas del lugar de nacimiento (mapa) o null
+    livePlace: str(d.livePlace), // dónde vive actualmente: pueblo, ciudad o municipio
+    liveCountry: str(d.liveCountry),
+    liveGeo: validGeo(d.liveGeo),
+    books: normalizeBooks(d.books), // libros escritos por la persona
     deceased: Boolean(d.deceased || toYear(d.deathYear)),
     deathYear: toYear(d.deathYear),
     deathMonth: toMonth(d.deathMonth),
@@ -224,6 +244,15 @@ export function surnames(p) {
 /** Lugar de nacimiento legible: "Pueblo, País". */
 export function birthPlaceLabel(p) {
   return [p?.birthPlace, p?.birthCountry].map((x) => (x || '').trim()).filter(Boolean).join(', ');
+}
+
+/** Dónde vive: "Ciudad, País". */
+export function livePlaceLabel(p) {
+  return [p?.livePlace, p?.liveCountry].map((x) => (x || '').trim()).filter(Boolean).join(', ');
+}
+
+export function liveGeoQuery(p) {
+  return livePlaceLabel(p).toLowerCase();
 }
 
 /** Texto que se busca en el mapa para ubicar el nacimiento ('' si no hay datos). */
