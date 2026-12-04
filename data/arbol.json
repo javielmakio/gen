@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:45:30.511Z",
+ "exportedAt": "2026-12-04T18:45:56.941Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -499,9 +499,9 @@
    "lastName2": "GIRALDO",
    "nickname": "",
    "gender": "F",
-   "birthYear": null,
-   "birthMonth": null,
-   "birthDay": null,
+   "birthYear": 1989,
+   "birthMonth": 3,
+   "birthDay": 6,
    "birthPlace": "Bogotá",
    "birthCountry": "Colombia",
    "birthGeo": null,
@@ -520,8 +520,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:39:32.626Z",
-   "updatedAt": "2026-12-04T18:39:32.626Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:45:54.440Z",
+   "rev": 2
   },
   {
    "id": "p_859d8397-12d4-4fc8-bc94-abdb963ae6a0",
