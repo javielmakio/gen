@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:35:09.809Z",
+ "exportedAt": "2026-12-04T18:36:03.071Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -434,17 +434,17 @@
    "id": "p_7664fca2-c564-4634-95ad-dc75646db0dd",
    "firstName": "DAVID NICOLAS",
    "lastName": "GIRALDO",
-   "lastName2": "CORR",
+   "lastName2": "CORREDOR",
    "nickname": "",
-   "gender": "",
-   "birthYear": null,
-   "birthMonth": null,
-   "birthDay": null,
-   "birthPlace": "",
-   "birthCountry": "",
+   "gender": "M",
+   "birthYear": 1990,
+   "birthMonth": 4,
+   "birthDay": 11,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
    "birthGeo": null,
-   "livePlace": "",
-   "liveCountry": "",
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
    "liveGeo": null,
    "books": [],
    "deceased": false,
@@ -458,8 +458,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:35:07.306Z",
-   "updatedAt": "2026-12-04T18:35:07.306Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:36:00.569Z",
+   "rev": 2
   }
  ],
  "unions": [
