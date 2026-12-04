@@ -7,7 +7,7 @@
  *   acción del usuario → store.transact() → evento 'change'
  *        → persistencia (diff) + recálculo de layout + render
  */
-import { html, el, $, debounce, downloadBlob, pickFile, slugify } from '../utils/dom.js';
+import { html, raw, el, $, debounce, downloadBlob, pickFile, slugify } from '../utils/dom.js';
 import { icon } from './icons.js';
 import { toast, showMenu, confirmDialog, openModal, hasModal, avatarHTML } from './components.js';
 import { FamilyStore, stateFromArrays } from '../core/store.js';
@@ -36,9 +36,20 @@ const ls = {
 };
 
 export class App {
-  constructor(root, adapter) {
+  /**
+   * @param {HTMLElement} root
+   * @param {object} adapter  Adaptador de almacenamiento (ver storage/adapter.js)
+   * @param {object} [opts]
+   * @param {boolean} [opts.shared]   Modo publicado: un único árbol compartido, sin pantalla de inicio.
+   * @param {boolean} [opts.canEdit]  false = solo lectura (visitantes).
+   * @param {(blob: Blob, filename: string) => Promise|void} [opts.saveFile]  Cómo descargar archivos.
+   */
+  constructor(root, adapter, opts = {}) {
     this.root = root;
     this.adapter = adapter;
+    this.shared = !!opts.shared;
+    this.canEdit = opts.canEdit ?? true;
+    this.saveFile = opts.saveFile || downloadBlob;
     this.store = null;
     this.meta = null;
     this.layout = null;
@@ -58,6 +69,8 @@ export class App {
   /* ─────────────────────────── Ciclo de vida ─────────────────────────── */
 
   async start() {
+    document.body.classList.toggle('ro', !this.canEdit);
+    if (this.shared) return this.openShared();
     const last = ls.get('raices.lastTree');
     const trees = await this.adapter.listTrees();
     const params = new URLSearchParams(location.search);
@@ -85,8 +98,44 @@ export class App {
     this.view = null;
   }
 
+  /** Modo publicado: abre directamente el árbol compartido. */
+  async openShared() {
+    await this.openTree(this.adapter.treeId || 'main');
+    if (!this.canEdit && this.adapter.subscribe) {
+      this._unsub?.();
+      this._unsub = this.adapter.subscribe(() => this._reloadShared());
+    }
+  }
+
+  /** Recarga los datos compartidos (cambios de la persona editora) sin perder la vista. */
+  async _reloadShared() {
+    if (!this.store) return;
+    try {
+      const data = await this.adapter.loadTree(this.meta.id);
+      const photos = await this.adapter.getAllPhotos(this.meta.id);
+      for (const [id, blob] of photos) if (!this.photoUrls.has(id)) this.photoUrls.set(id, URL.createObjectURL(blob));
+      if (data.meta) {
+        this.meta.name = data.meta.name;
+        if (this.dom?.name) this.dom.name.value = data.meta.name;
+        document.title = `${this.meta.name} · Raíces`;
+        if (!this._localHome) this.meta.homePersonId = data.meta.homePersonId;
+      }
+      const wasEmpty = this.store.graph.persons.length === 0;
+      this.store.load(stateFromArrays(data));
+      if (wasEmpty) this.refresh({ fit: true });
+    } catch (err) {
+      console.warn('No se pudo actualizar el árbol compartido:', err);
+    }
+  }
+
   async openTree(treeId) {
     const data = await this.adapter.loadTree(treeId);
+    if (!data.meta && this.shared) {
+      // Árbol compartido aún sin crear: se empieza vacío.
+      const now = new Date().toISOString();
+      data.meta = { id: treeId, name: 'Nuestra familia', homePersonId: null, createdAt: now, updatedAt: now };
+      if (this.canEdit) await this.adapter.saveTree(data.meta);
+    }
     if (!data.meta) {
       toast('No se encontró el árbol.', { type: 'error' });
       return this.showWelcome();
@@ -96,6 +145,13 @@ export class App {
     const photos = await this.adapter.getAllPhotos(treeId);
     for (const [id, blob] of photos) this.photoUrls.set(id, URL.createObjectURL(blob));
     this.store = new FamilyStore(stateFromArrays(data));
+    if (!this.canEdit) {
+      // Solo lectura: ninguna acción puede modificar los datos.
+      this.store.transact = () => {
+        toast('Solo lectura: no tienes permiso para editar este árbol.', { type: 'error' });
+        return null;
+      };
+    }
     this.store.addEventListener('change', (e) => this._onStoreChange(e.detail));
     this.ui = this._freshUI();
     ls.set('raices.lastTree', treeId);
@@ -129,13 +185,25 @@ export class App {
   }
 
   async createDemo() {
+    if (!this.canEdit) return;
     const { state, homeId, name } = buildDemo();
+    const sharedId = this.meta?.id || 'main';
+    this._replacing = true; // evita que un guardado pendiente del árbol anterior se cuele
+    try {
+      if (this.shared) await this.adapter.deleteTree(sharedId);
+      await this._createDemoTree(this.shared ? sharedId : uid('t_'), state, homeId, name);
+    } finally {
+      this._replacing = false;
+    }
+    toast(this.shared ? 'Ejemplo cargado y publicado.' : 'Árbol de demostración creado. Puedes editarlo libremente.', { type: 'success' });
+  }
+
+  async _createDemoTree(id, state, homeId, name) {
     const now = new Date().toISOString();
-    const meta = { id: uid('t_'), name, homePersonId: homeId, collapsed: [], createdAt: now, updatedAt: now, schemaVersion: SCHEMA_VERSION };
+    const meta = { id, name, homePersonId: homeId, collapsed: [], createdAt: now, updatedAt: now, schemaVersion: SCHEMA_VERSION };
     await this.adapter.createTree(meta);
     await this.adapter.replaceTree(meta.id, { persons: [...state.persons.values()], unions: [...state.unions.values()], links: [...state.links.values()] });
     await this.openTree(meta.id);
-    toast('Árbol de demostración creado. Puedes editarlo libremente.', { type: 'success' });
   }
 
   /* ─────────────────────────── Persistencia ─────────────────────────── */
@@ -163,7 +231,7 @@ export class App {
   }
 
   async _persistMeta() {
-    if (!this.meta) return;
+    if (!this.meta || !this.canEdit || this._replacing) return; // quien solo ve no guarda nada en la nube
     try {
       await this.adapter.saveTree({ ...this.meta, collapsed: [...(this.meta.collapsed || [])] });
     } catch (err) {
@@ -175,7 +243,12 @@ export class App {
     const elx = this.dom?.saveState;
     if (!elx) return;
     elx.dataset.state = s;
-    elx.textContent = s === 'saving' ? 'Guardando…' : s === 'error' ? 'Error al guardar' : this.adapter.persistent ? 'Guardado' : 'Sin guardar (modo privado)';
+    if (!this.canEdit) {
+      elx.dataset.state = 'readonly';
+      elx.textContent = 'Solo lectura';
+      return;
+    }
+    elx.textContent = s === 'saving' ? 'Guardando…' : s === 'error' ? 'Error al guardar' : this.shared ? 'Guardado en la nube' : this.adapter.persistent ? 'Guardado' : 'Sin guardar (modo privado)';
   }
 
   /** Guarda una foto (reducida) y devuelve su id. */
@@ -189,6 +262,7 @@ export class App {
 
   /** Borra fotos que ya no usa nadie (p. ej. tras reemplazarlas). */
   async _gcPhotos(photos) {
+    if (!this.canEdit) return;
     const used = new Set([...this.store.state.persons.values()].map((p) => p.photoId).filter(Boolean));
     for (const id of photos.keys()) if (!used.has(id)) await this.adapter.deletePhoto(this.meta.id, id).catch(() => {});
   }
@@ -199,9 +273,9 @@ export class App {
     const ws = el(html`<div class="workspace">
       <header class="topbar">
         <div class="tb-left">
-          <button type="button" class="brand-btn" data-act="home-screen" title="Volver al inicio">${icon('tree', 22)}</button>
+          ${this.shared ? html`<span class="brand-btn">${icon('tree', 22)}</span>` : html`<button type="button" class="brand-btn" data-act="home-screen" title="Volver al inicio">${icon('tree', 22)}</button>`}
           <div class="tree-title">
-            <input class="tree-name" value="${this.meta.name}" aria-label="Nombre del árbol" spellcheck="false">
+            <input class="tree-name" value="${this.meta.name}" aria-label="Nombre del árbol" spellcheck="false" ${this.canEdit ? '' : raw('readonly')}>
             <span class="save-state" data-state="saved"></span>
           </div>
         </div>
@@ -215,13 +289,13 @@ export class App {
         </div>
         <div class="tb-right">
           <span class="counter" title="Integrantes registrados"></span>
-          <div class="btn-group">
+          ${this.canEdit ? html`<div class="btn-group">
             <button type="button" class="icon-btn" data-act="undo" title="Deshacer (Ctrl+Z)">${icon('undo')}</button>
             <button type="button" class="icon-btn" data-act="redo" title="Rehacer (Ctrl+Y)">${icon('redo')}</button>
-          </div>
+          </div>` : ''}
           <button type="button" class="btn btn-ghost btn-sm hide-sm" data-act="export">${icon('download', 16)}<span>Exportar</span></button>
           <button type="button" class="icon-btn" data-act="more" title="Más opciones">${icon('more')}</button>
-          <button type="button" class="btn btn-primary" data-act="add">${icon('plus', 17)}<span class="hide-xs">Agregar familiar</span></button>
+          ${this.canEdit ? html`<button type="button" class="btn btn-primary" data-act="add">${icon('plus', 17)}<span class="hide-xs">Agregar familiar</span></button>` : html`<span class="ro-badge" title="Puedes explorar el árbol, pero no modificarlo">${icon('eye', 15)}<span class="hide-xs">Solo lectura</span></span>`}
         </div>
       </header>
       <div class="main">
@@ -262,6 +336,7 @@ export class App {
     if (this.prefs.railHidden || window.innerWidth < 900) ws.classList.add('rail-hidden');
 
     this.view = new TreeView(this.dom.canvas, { photoUrl: this.photoUrl });
+    this.view.readOnly = !this.canEdit;
     this.view.getInsets = () => {
       if (window.innerWidth < 720) return { left: 0, right: 0 };
       const railOpen = !this.dom.ws.classList.contains('rail-hidden') && this.dom.rail.childElementCount;
@@ -317,7 +392,7 @@ export class App {
   }
 
   _updateUndoButtons() {
-    if (!this.dom) return;
+    if (!this.dom || !this.canEdit) return;
     $('[data-act=undo]', this.dom.ws).disabled = !this.store?.canUndo;
     $('[data-act=redo]', this.dom.ws).disabled = !this.store?.canRedo;
   }
@@ -325,8 +400,11 @@ export class App {
   _updateEmptyState() {
     const empty = this.store.graph.persons.length === 0;
     this.dom.empty.hidden = !empty;
-    if (empty) {
-      this.dom.empty.innerHTML = String(html`<div class="empty-card">${icon('tree', 34)}<h3>Tu árbol está vacío</h3><p class="muted">Agrega a la primera persona para empezar a construir la familia.</p><button type="button" class="btn btn-primary" data-act="add">${icon('plus', 16)} Agregar la primera persona</button></div>`);
+    if (empty && !this.canEdit) {
+      this.dom.empty.innerHTML = String(html`<div class="empty-card">${icon('tree', 34)}<h3>Árbol en construcción</h3><p class="muted">Todavía no hay familiares publicados. Vuelve pronto: los cambios aparecerán aquí automáticamente.</p></div>`);
+    } else if (empty) {
+      this.dom.empty.innerHTML = String(html`<div class="empty-card">${icon('tree', 34)}<h3>Tu árbol está vacío</h3><p class="muted">Agrega a la primera persona para empezar a construir la familia.</p><button type="button" class="btn btn-primary" data-act="add">${icon('plus', 16)} Agregar la primera persona</button>
+        ${this.shared ? html`<div class="empty-alt"><button type="button" class="btn btn-ghost btn-sm" data-act="load-demo">${icon('wand', 15)} Cargar ejemplo</button><button type="button" class="btn btn-ghost btn-sm" data-act="import">${icon('upload', 15)} Importar copia (JSON)</button></div>` : ''}</div>`);
     }
   }
 
@@ -433,12 +511,14 @@ export class App {
 
   setHome(id) {
     this.meta.homePersonId = id;
+    if (!this.canEdit) this._localHome = true; // para visitantes es solo una preferencia local
     this._saveMeta();
     this.refresh();
     toast(`${fullName(this.store.graph.person(id))} es ahora la persona principal. Los parentescos y generaciones se calculan desde ella.`, { type: 'success' });
   }
 
   renameTree(name) {
+    if (!this.canEdit) return;
     const n = name.trim() || this.meta.name;
     this.meta.name = n;
     this.dom.name.value = n;
@@ -528,13 +608,13 @@ export class App {
     if (!this.store) return;
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
     const mod = e.ctrlKey || e.metaKey;
-    if (mod && e.key.toLowerCase() === 'z' && !typing) {
+    if (mod && e.key.toLowerCase() === 'z' && !typing && this.canEdit) {
       e.preventDefault();
       if (e.shiftKey) this.redo();
       else this.undo();
       return;
     }
-    if (mod && e.key.toLowerCase() === 'y' && !typing) {
+    if (mod && e.key.toLowerCase() === 'y' && !typing && this.canEdit) {
       e.preventDefault();
       this.redo();
       return;
@@ -572,7 +652,7 @@ export class App {
         break;
       case 'n':
       case 'N':
-        openAddRelative(this);
+        if (this.canEdit) openAddRelative(this);
         break;
       case 'ArrowUp':
       case 'ArrowDown':
@@ -619,6 +699,7 @@ export class App {
     const sel = this.ui.selected;
     switch (act) {
       case 'add':
+        if (!this.canEdit) return;
         if (btn.closest('.side-panel')) return this._addMenu(btn, sel);
         return openAddRelative(this);
       case 'open':
@@ -659,7 +740,11 @@ export class App {
         renderGenerationRail(this);
         return this._updateOverviewBtn();
       case 'home-screen':
-        return this.showWelcome();
+        return this.shared ? null : this.showWelcome();
+      case 'load-demo':
+        return this.createDemo();
+      case 'import':
+        return this.importBackup();
       default:
     }
   }
@@ -681,29 +766,31 @@ export class App {
       { label: 'Imagen PNG', icon: 'image', onClick: () => this.exportAs('png') },
       { label: 'Documento PDF', icon: 'file', onClick: () => this.exportAs('pdf') },
       { label: 'Imagen vectorial SVG', icon: 'image', onClick: () => this.exportAs('svg') },
-      { label: 'Imprimir', icon: 'printer', onClick: () => this.exportAs('print') },
-      'sep',
-      { header: 'Datos' },
-      { label: 'Copia de seguridad completa (JSON + fotos)', icon: 'fileJson', onClick: () => this.exportBackup(true) },
-      { label: 'Solo datos (JSON, sin fotos)', icon: 'fileJson', onClick: () => this.exportBackup(false) },
+      ...(this.shared ? [] : [{ label: 'Imprimir', icon: 'printer', onClick: () => this.exportAs('print') }]),
+      ...(this.canEdit
+        ? ['sep', { header: 'Datos' },
+          { label: 'Copia de seguridad completa (JSON + fotos)', icon: 'fileJson', onClick: () => this.exportBackup(true) },
+          { label: 'Solo datos (JSON, sin fotos)', icon: 'fileJson', onClick: () => this.exportBackup(false) }]
+        : []),
     ]);
   }
 
   _moreMenu(anchor) {
     const archived = this.store.state.persons.size - this.store.graph.persons.length;
     const manual = [...this.store.state.persons.values()].some((p) => p.pos);
+    const ed = this.canEdit;
     showMenu(anchor, [
       { label: 'Exportar…', icon: 'download', onClick: () => this._exportMenu(anchor) },
-      { label: 'Importar / restaurar copia', icon: 'upload', onClick: () => this.importBackup() },
+      ...(ed ? [{ label: 'Importar / restaurar copia', icon: 'upload', onClick: () => this.importBackup() }] : []),
+      ...(ed && this.shared ? [{ label: 'Reemplazar con el ejemplo', icon: 'wand', onClick: async () => { if (await confirmDialog({ title: 'Cargar ejemplo', message: 'Se reemplazará el árbol publicado por la familia de ejemplo. ¿Continuar?', confirmText: 'Reemplazar', danger: true })) this.createDemo(); } }] : []),
       'sep',
       { label: 'Expandir todas las ramas', icon: 'chevronDown', disabled: !this.meta.collapsed?.length, onClick: () => { this.meta.collapsed = []; this._saveMeta(); this.refresh(); } },
-      { label: 'Reorganizar automáticamente', icon: 'wand', disabled: !manual, onClick: () => this.store.transact('Reorganizar', (d) => R.clearAllPositions(d)) },
-      { label: `Personas archivadas (${archived})`, icon: 'archive', disabled: !archived, onClick: () => this._showArchived() },
+      ...(ed ? [{ label: 'Reorganizar automáticamente', icon: 'wand', disabled: !manual, onClick: () => this.store.transact('Reorganizar', (d) => R.clearAllPositions(d)) },
+        { label: `Personas archivadas (${archived})`, icon: 'archive', disabled: !archived, onClick: () => this._showArchived() }] : []),
       'sep',
       { label: this.prefs.clickOpens ? '✓ Clic abre la ficha' : 'Clic abre la ficha', icon: 'settings', onClick: () => { this.prefs.clickOpens = !this.prefs.clickOpens; this._savePrefs(); toast(this.prefs.clickOpens ? 'Un clic abrirá la ficha completa.' : 'Un clic solo selecciona; doble clic abre la ficha.'); } },
       { label: 'Leyenda y atajos', icon: 'info', onClick: () => this._showLegend() },
-      'sep',
-      { label: 'Volver al inicio', icon: 'home', onClick: () => this.showWelcome() },
+      ...(this.shared ? [] : ['sep', { label: 'Volver al inicio', icon: 'home', onClick: () => this.showWelcome() }]),
     ]);
   }
 
@@ -792,9 +879,9 @@ export class App {
     const base = slugify(this.meta.name);
     try {
       toast('Generando…', { duration: 1500 });
-      if (kind === 'png') downloadBlob(await exportPNG(opts), `${base}.png`);
-      else if (kind === 'svg') downloadBlob(await exportSVG(opts), `${base}.svg`);
-      else if (kind === 'pdf') downloadBlob(await exportPDF(opts, { page: 'A3' }), `${base}.pdf`);
+      if (kind === 'png') await this.saveFile(await exportPNG(opts), `${base}.png`);
+      else if (kind === 'svg') await this.saveFile(await exportSVG(opts), `${base}.svg`);
+      else if (kind === 'pdf') await this.saveFile(await exportPDF(opts, { page: 'A3' }), `${base}.pdf`);
       else if (kind === 'print') return printTree(opts);
       toast('Exportación lista', { type: 'success' });
     } catch (err) {
@@ -813,7 +900,7 @@ export class App {
     }
     const data = serializeTree({ meta: this.meta, state: this.store.state, photos });
     const date = new Date().toISOString().slice(0, 10);
-    downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `${slugify(this.meta.name)}-${date}.json`);
+    await this.saveFile(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), `${slugify(this.meta.name)}-${date}.json`);
     toast(withPhotos ? 'Copia de seguridad descargada' : 'Datos exportados', { type: 'success' });
   }
 
@@ -828,10 +915,18 @@ export class App {
       toast(err.message, { type: 'error', duration: 7000 });
       return;
     }
+    if (!this.canEdit) return;
     const trees = await this.adapter.listTrees();
     const existing = data.tree.id && trees.find((t) => t.id === data.tree.id);
     let treeId = uid('t_');
-    if (existing) {
+    if (this.shared) {
+      // Modo publicado: siempre hay un único árbol, que se reemplaza.
+      if (this.store?.graph.persons.length && !(await confirmDialog({ title: 'Importar copia', message: `Se reemplazará el árbol publicado por la copia (${data.persons.length} integrantes). ¿Continuar?`, confirmText: 'Reemplazar', danger: true }))) return;
+      treeId = this.meta?.id || 'main';
+      toast('Importando…', { duration: 2000 });
+      this._replacing = true; // se desactiva al abrir el árbol importado
+      await this.adapter.deleteTree(treeId);
+    } else if (existing) {
       const replace = await confirmDialog({
         title: 'Restaurar copia de seguridad',
         message: `Ya existe el árbol "${existing.name}" (${existing.personCount} integrantes). ¿Quieres reemplazarlo con la copia (${data.persons.length} integrantes) o importarla como un árbol nuevo?`,
@@ -857,6 +952,7 @@ export class App {
       }
     }
     await this.openTree(treeId);
+    this._replacing = false;
     toast(`Importado: ${data.persons.length} integrantes${photoCount ? `, ${photoCount} fotos` : ''}${data.warnings.length ? ` (${data.warnings.length} avisos corregidos)` : ''}`, { type: 'success', duration: 6000 });
   }
 }

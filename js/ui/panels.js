@@ -48,7 +48,7 @@ export function renderSidePanel(app) {
     ${p.description ? html`<p class="sp-desc">${p.description}</p>` : ''}
     <div class="sp-actions">
       <button type="button" class="btn btn-primary btn-sm" data-act="open">${icon('user', 15)} Abrir ficha</button>
-      <button type="button" class="btn btn-ghost btn-sm" data-act="add">${icon('plus', 15)} Agregar familiar</button>
+      ${app.canEdit ? html`<button type="button" class="btn btn-ghost btn-sm" data-act="add">${icon('plus', 15)} Agregar familiar</button>` : ''}
     </div>
     <div class="sp-section">
       <h4>Resaltar en el árbol</h4>

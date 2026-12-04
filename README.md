@@ -17,6 +17,18 @@ Los módulos ES necesitan un servidor: abrir `index.html` con doble clic (`file:
 
 Atajo: `http://localhost:8080/?demo` crea directamente el árbol de demostración.
 
+## Modo publicado (vitrina)
+
+Publicada como artefacto de claude.ai, la app usa un único árbol compartido
+en la nube (`js/storage/claudeDb.js`):
+
+- **Solo la persona dueña del artefacto edita.** Lo impone el servidor con la
+  regla `{ path: "", read: "view", write: "owner" }`; no depende del código
+  de la página.
+- **Todos los demás lo ven en solo lectura**, sin controles de edición, y
+  reciben los cambios en vivo.
+- Para verlo hay que tener sesión iniciada en claude.ai.
+
 ## Funciones
 
 - **Bienvenida**: crear árbol (con la primera persona), importar copia, continuar un árbol guardado, demostración (46 personas, 6 generaciones).

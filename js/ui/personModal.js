@@ -23,7 +23,8 @@ const SIB_LABEL = (type, g) => {
 };
 
 export function openPersonModal(app, personId, { tab = 'info' } = {}) {
-  let current = tab;
+  const ro = !app.canEdit; // modo solo lectura (visitantes)
+  let current = ro && tab === 'edit' ? 'info' : tab;
   const root = el(html`<div class="person-modal-inner"></div>`);
   const m = openModal({ title: 'Ficha', content: root, size: 'lg', className: 'person-modal', header: '', onClose: () => app.store.removeEventListener('change', onChange) });
   const onChange = () => {
@@ -43,7 +44,7 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
     const home = g.person(app.meta.homePersonId);
     root.innerHTML = String(html`
       <header class="pm-header">
-        <button type="button" class="pm-avatar" data-act="photo" title="Cambiar fotografía">${avatarHTML(p, app.photoUrl, 76)}<span class="pm-avatar-edit">${icon('camera', 15)}</span></button>
+        ${ro ? html`<div class="pm-avatar">${avatarHTML(p, app.photoUrl, 76)}</div>` : html`<button type="button" class="pm-avatar" data-act="photo" title="Cambiar fotografía">${avatarHTML(p, app.photoUrl, 76)}<span class="pm-avatar-edit">${icon('camera', 15)}</span></button>`}
         <div class="pm-title">
           <h2>${fullName(p)}</h2>
           <div class="pm-sub">
@@ -61,7 +62,7 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
         </div>
         <button class="icon-btn modal-close" type="button" aria-label="Cerrar">${icon('x')}</button>
       </header>
-      ${p.archived ? '' : html`<div class="pm-quick">
+      ${p.archived || ro ? '' : html`<div class="pm-quick">
         <span class="muted small">Agregar:</span>
         <button type="button" class="chip-btn" data-add="parent" data-gender="M">${icon('plus', 13)} Padre</button>
         <button type="button" class="chip-btn" data-add="parent" data-gender="F">${icon('plus', 13)} Madre</button>
@@ -72,15 +73,15 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
       <nav class="tabs" role="tablist">
         <button type="button" role="tab" class="tab ${current === 'info' ? 'active' : ''}" data-tab="info">Información</button>
         <button type="button" role="tab" class="tab ${current === 'relations' ? 'active' : ''}" data-tab="relations">Relaciones</button>
-        <button type="button" role="tab" class="tab ${current === 'edit' ? 'active' : ''}" data-tab="edit">${icon('edit', 14)} Editar</button>
+        ${ro ? '' : html`<button type="button" role="tab" class="tab ${current === 'edit' ? 'active' : ''}" data-tab="edit">${icon('edit', 14)} Editar</button>`}
       </nav>
       <div class="pm-content">${current === 'info' ? infoHTML(p) : current === 'relations' ? relationsHTML(p) : ''}</div>
       <footer class="pm-footer">
         ${p.archived ? '' : html`<button type="button" class="btn btn-ghost btn-sm" data-act="home" ${app.meta.homePersonId === p.id ? raw('disabled') : ''}>${icon('star', 15)} Persona principal</button>
         <button type="button" class="btn btn-ghost btn-sm" data-act="locate">${icon('target', 15)} Ver en el árbol</button>`}
         <span class="spacer"></span>
-        <button type="button" class="btn btn-ghost btn-sm" data-act="archive">${icon(p.archived ? 'restore' : 'archive', 15)} ${p.archived ? 'Restaurar' : 'Archivar'}</button>
-        <button type="button" class="btn btn-ghost btn-sm danger" data-act="delete">${icon('trash', 15)} Eliminar</button>
+        ${ro ? '' : html`<button type="button" class="btn btn-ghost btn-sm" data-act="archive">${icon(p.archived ? 'restore' : 'archive', 15)} ${p.archived ? 'Restaurar' : 'Archivar'}</button>
+        <button type="button" class="btn btn-ghost btn-sm danger" data-act="delete">${icon('trash', 15)} Eliminar</button>`}
       </footer>`);
     if (current === 'edit') renderEdit(p);
   }
@@ -99,7 +100,7 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
         ].filter(([n]) => n).map(([n, s, pl]) => `${n} ${n === 1 ? s : pl}`).join(' · ')
       : '';
     return html`
-      ${p.description ? html`<p class="pm-desc">${p.description}</p>` : html`<p class="pm-desc muted">Sin descripción. <a href="#" data-tab="edit">Agregar una</a>.</p>`}
+      ${p.description ? html`<p class="pm-desc">${p.description}</p>` : (ro ? '' : html`<p class="pm-desc muted">Sin descripción. <a href="#" data-tab="edit">Agregar una</a>.</p>`)}
       <dl class="info-grid">
         ${row('Nombre', p.firstName)}
         ${row('Apellidos', p.lastName)}
@@ -130,12 +131,12 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
         <span class="rel-actions">${actions}</span>
       </li>`;
     };
-    const unlinkBtn = (act, id, title) => html`<button type="button" class="icon-btn sm" data-unlink="${act}" data-id="${id}" title="${title}">${icon('unlink', 15)}</button>`;
-    const kindSelect = (linkId, kind) => html`<select class="input input-xs" data-kind="${linkId}" title="Tipo de filiación">${Object.entries(CHILD_KINDS).map(([v, l]) => html`<option value="${v}" ${v === kind ? raw('selected') : ''}>${l}</option>`)}</select>`;
-    const statusSelect = (u) => html`<select class="input input-xs" data-status="${u.id}" title="Estado de la relación">${Object.entries(UNION_STATUS).map(([v, s]) => html`<option value="${v}" ${v === u.status ? raw('selected') : ''}>${s.label}</option>`)}</select>`;
+    const unlinkBtn = (act, id, title) => ro ? '' : html`<button type="button" class="icon-btn sm" data-unlink="${act}" data-id="${id}" title="${title}">${icon('unlink', 15)}</button>`;
+    const kindSelect = (linkId, kind) => ro ? (kind !== 'biological' ? html`<span class="muted small">${CHILD_KINDS[kind]}</span>` : '') : html`<select class="input input-xs" data-kind="${linkId}" title="Tipo de filiación">${Object.entries(CHILD_KINDS).map(([v, l]) => html`<option value="${v}" ${v === kind ? raw('selected') : ''}>${l}</option>`)}</select>`;
+    const statusSelect = (u) => ro ? html`<span class="muted small">${UNION_STATUS[u.status]?.label || ''}</span>` : html`<select class="input input-xs" data-status="${u.id}" title="Estado de la relación">${Object.entries(UNION_STATUS).map(([v, s]) => html`<option value="${v}" ${v === u.status ? raw('selected') : ''}>${s.label}</option>`)}</select>`;
 
     const section = (title, items, empty, addRel, gender) => html`<section class="rel-group">
-      <header><h4>${title} <span class="count">${items.length}</span></h4>${addRel ? html`<button type="button" class="link-btn" data-add="${addRel}" ${gender ? raw(`data-gender="${gender}"`) : ''}>${icon('plus', 13)} Agregar</button>` : ''}</header>
+      <header><h4>${title} <span class="count">${items.length}</span></h4>${addRel && !ro ? html`<button type="button" class="link-btn" data-add="${addRel}" ${gender ? raw(`data-gender="${gender}"`) : ''}>${icon('plus', 13)} Agregar</button>` : ''}</header>
       ${items.length ? html`<ul>${items}</ul>` : html`<p class="muted small">${empty}</p>`}
     </section>`;
 
@@ -206,13 +207,13 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
     const t = e.target;
     const p = person();
     const tabBtn = t.closest('[data-tab]');
-    if (tabBtn) {
+    if (tabBtn && !(ro && tabBtn.dataset.tab === 'edit')) {
       e.preventDefault();
       current = tabBtn.dataset.tab;
       render();
       return;
     }
-    const add = t.closest('[data-add]');
+    const add = !ro && t.closest('[data-add]');
     if (add) {
       openAddRelative(app, { relation: add.dataset.add, targetId: p.id, gender: add.dataset.gender || '' });
       return;
@@ -224,7 +225,7 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
       openPersonModal(app, go.dataset.goto, { tab: current === 'edit' ? 'info' : current });
       return;
     }
-    const un = t.closest('[data-unlink]');
+    const un = !ro && t.closest('[data-unlink]');
     if (un) {
       const other = app.store.graph.person(un.dataset.id);
       const act = un.dataset.unlink;
@@ -249,6 +250,7 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
       return;
     }
     const act = t.closest('[data-act]')?.dataset.act;
+    if (ro && ['photo', 'archive', 'delete'].includes(act)) return;
     if (act === 'photo') changePhoto(t.closest('[data-act]'));
     else if (act === 'home') app.setHome(p.id);
     else if (act === 'locate') {
@@ -272,6 +274,7 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
   });
 
   root.addEventListener('change', (e) => {
+    if (ro) return;
     const k = e.target.closest('[data-kind]');
     if (k) app.store.transact('Tipo de filiación', (d) => R.setLinkKind(d, k.dataset.kind, k.value));
     const s = e.target.closest('[data-status]');
