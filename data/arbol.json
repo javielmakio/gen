@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:48:19.788Z",
+ "exportedAt": "2026-12-04T17:48:23.248Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -93,33 +93,6 @@
    "createdAt": "2026-12-04T17:47:07.433Z",
    "updatedAt": "2026-12-04T17:47:30.878Z",
    "rev": 3
-  },
-  {
-   "id": "p_2618255d-c93b-4ea8-a1a2-ded0758e58ed",
-   "firstName": "Ana",
-   "lastName": "Torres",
-   "lastName2": "Rey",
-   "nickname": "",
-   "gender": "F",
-   "birthYear": 1904,
-   "birthMonth": 1,
-   "birthDay": 8,
-   "birthPlace": "Huelva",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 1990,
-   "deathMonth": 4,
-   "deathDay": 15,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
   },
   {
    "id": "p_97e591b8-9104-4d14-bac3-f5003e243b4d",
@@ -1016,18 +989,6 @@
    "rev": 2
   },
   {
-   "id": "u_f667d5b8-c662-4f7d-bd7f-31f0435c16ce",
-   "partners": [
-    "p_2618255d-c93b-4ea8-a1a2-ded0758e58ed"
-   ],
-   "status": "married",
-   "startYear": 1927,
-   "endYear": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:48:10.473Z",
-   "rev": 2
-  },
-  {
    "id": "u_5b1dddeb-2e0e-4419-8cf5-a9c925cfd200",
    "partners": [
     "p_97e591b8-9104-4d14-bac3-f5003e243b4d",
@@ -1209,15 +1170,6 @@
    "id": "l_6e63b4e2-dff5-4dab-a561-d463d803710b",
    "unionId": "u_98af3839-177e-40b7-b643-c1f8554d7cf5",
    "childId": "p_d6bf512f-fdb3-45ca-b19d-5b79dd335235",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "l_5ffab23c-5a7c-4058-9849-103d138d6c6f",
-   "unionId": "u_f667d5b8-c662-4f7d-bd7f-31f0435c16ce",
-   "childId": "p_6c56c3c8-cdfa-4f0f-a55b-97f60b058275",
    "kind": "biological",
    "createdAt": "2026-12-04T17:47:07.434Z",
    "updatedAt": "2026-12-04T17:47:07.434Z",
