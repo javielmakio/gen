@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:44:15.718Z",
+ "exportedAt": "2026-12-04T17:44:46.759Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -1037,33 +1037,6 @@
    "rev": 1
   },
   {
-   "id": "p_133e8979-0bab-4640-90db-ae6d978e75c3",
-   "firstName": "Daniel",
-   "lastName": "Fernández",
-   "lastName2": "",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 2005,
-   "birthMonth": 12,
-   "birthDay": 21,
-   "birthPlace": "Bogotá",
-   "birthCountry": "Colombia",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "Adoptado por Jorge en 2009.",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:43:44.134Z",
-   "updatedAt": "2026-12-04T17:43:44.134Z",
-   "rev": 1
-  },
-  {
    "id": "p_15c29206-1876-4d9d-ba9d-bf2c8f7c3b19",
    "firstName": "Leo",
    "lastName": "Molina",
@@ -1297,18 +1270,6 @@
    "rev": 1
   },
   {
-   "id": "u_6e6254f9-0661-4a4f-9199-8a2c3f49682b",
-   "partners": [
-    "p_8f352fca-536a-432e-a071-8ed44b4bf02f"
-   ],
-   "status": "unknown",
-   "startYear": null,
-   "endYear": null,
-   "createdAt": "2026-12-04T17:43:44.134Z",
-   "updatedAt": "2026-12-04T17:43:44.134Z",
-   "rev": 1
-  },
-  {
    "id": "u_0eda84cc-fdf8-4275-b3d3-c592f1f4ea6c",
    "partners": [
     "p_95c5b62e-c8bb-4b8b-84de-9a0b90640c5d",
@@ -1530,15 +1491,6 @@
    "unionId": "u_d833bd13-5dda-4189-9443-d4da5845f2c5",
    "childId": "p_17fcace4-8761-48ba-8c78-9801e5c0247a",
    "kind": "biological",
-   "createdAt": "2026-12-04T17:43:44.134Z",
-   "updatedAt": "2026-12-04T17:43:44.134Z",
-   "rev": 1
-  },
-  {
-   "id": "l_646e0f1a-a365-46e5-b4bc-1b6e7a2429d6",
-   "unionId": "u_6e6254f9-0661-4a4f-9199-8a2c3f49682b",
-   "childId": "p_133e8979-0bab-4640-90db-ae6d978e75c3",
-   "kind": "adopted",
    "createdAt": "2026-12-04T17:43:44.134Z",
    "updatedAt": "2026-12-04T17:43:44.134Z",
    "rev": 1
