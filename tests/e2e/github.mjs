@@ -24,8 +24,8 @@ const server = spawn(process.execPath, ['scripts/serve.mjs'], { cwd: root, env: 
 await new Promise((r) => setTimeout(r, 600));
 
 /* ───── GitHub simulado ───── */
-const GOOD = 'github_pat_GOOD';
-const READONLY = 'github_pat_READONLY';
+const GOOD = 'github_pat_GOOD_aaaaaaaaaaaaaaaaaaaaaaaaaa';
+const READONLY = 'github_pat_READONLY_aaaaaaaaaaaaaaaaaaaaaa';
 const files = new Map(); // path → Buffer (estado de la punta de la rama)
 const blobs = new Map(); // sha → Buffer
 const trees = new Map(); // sha → Map(path → Buffer)
@@ -140,7 +140,10 @@ await step('token inválido y token sin permiso son rechazados', async () => {
   await editor.fill('.login-form [name=token]', 'github_pat_MALO');
   await editor.click('.login-form [type=submit]');
   await editor.waitForSelector('.login-form .form-error:not([hidden])');
-  assert.match(await editor.textContent('.login-form .form-error'), /no es válido/);
+  assert.match(await editor.textContent('.login-form .form-error'), /no parece un token/);
+  await editor.fill('.login-form [name=token]', 'github_pat_00000000000000000000000000');
+  await editor.click('.login-form [type=submit]');
+  await editor.waitForFunction(() => /no reconoce/.test(document.querySelector('.login-form .form-error').textContent));
   await editor.fill('.login-form [name=token]', READONLY);
   await editor.click('.login-form [type=submit]');
   await editor.waitForFunction(() => /no tiene permiso/.test(document.querySelector('.login-form .form-error').textContent));

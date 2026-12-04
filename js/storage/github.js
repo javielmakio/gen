@@ -94,7 +94,7 @@ export class GitHubAdapter {
     try {
       user = await a._api('/user');
     } catch (err) {
-      throw new GitHubError(err.status === 401 ? 'El token no es válido o ha caducado.' : `No se pudo conectar con GitHub: ${err.message}`, err.status);
+      throw new GitHubError(err.status === 401 ? 'GitHub no reconoce esta clave: puede que esté incompleta (cópiala entera), que haya caducado o que la hayas borrado. Crea una nueva y pégala completa.' : `No se pudo conectar con GitHub: ${err.message}`, err.status);
     }
     const repo = await a._api(a._repoPath()).catch((err) => {
       throw new GitHubError(err.status === 404 ? `El token no tiene acceso al repositorio ${cfg.owner}/${cfg.repo}.` : err.message, err.status);

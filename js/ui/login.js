@@ -70,8 +70,15 @@ export function openLoginDialog(cfg, onSuccess) {
   setTimeout(() => form.token.focus(), 50);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const token = form.token.value.trim();
+    // Quita espacios, saltos de línea y caracteres invisibles que se cuelan al copiar.
+    const token = form.token.value.replace(/[^\x21-\x7E]/g, '');
     if (!token) return;
+    if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(token)) {
+      err.innerHTML = String(html`Eso no parece un token de GitHub. <b>No es tu contraseña de GitHub</b>: es una clave larga que empieza por <code>github_pat_</code> (o <code>ghp_</code>) y que GitHub te muestra <b>una sola vez</b> al crearla. Abre «¿Cómo consigo mi clave?» más abajo.`);
+      err.hidden = false;
+      $('.login-help', form).open = true;
+      return;
+    }
     const btn = $('[type=submit]', form);
     btn.disabled = true;
     btn.textContent = 'Verificando…';
