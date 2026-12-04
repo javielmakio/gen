@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:40:56.503Z",
+ "exportedAt": "2026-12-04T18:41:56.504Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -553,6 +553,37 @@
    "createdAt": "2026-12-04T18:40:54.001Z",
    "updatedAt": "2026-12-04T18:40:54.001Z",
    "rev": 1
+  },
+  {
+   "id": "p_39abaf3a-1f33-4804-8499-912c940c27be",
+   "firstName": "DESISY KATHERINE",
+   "lastName": "CUBILLOS",
+   "lastName2": "",
+   "nickname": "",
+   "gender": "F",
+   "birthYear": 1989,
+   "birthMonth": 3,
+   "birthDay": 6,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": null,
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": null,
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:41:54.003Z",
+   "updatedAt": "2026-12-04T18:41:54.003Z",
+   "rev": 1
   }
  ],
  "unions": [
@@ -632,6 +663,19 @@
    "endYear": null,
    "createdAt": "2026-12-04T18:39:32.626Z",
    "updatedAt": "2026-12-04T18:39:32.626Z",
+   "rev": 1
+  },
+  {
+   "id": "u_a4b44c00-3042-4e4c-b9d7-e867ad8bcdd0",
+   "partners": [
+    "p_aa7319b3-45e9-4bbe-8d9e-e511afcbfa73",
+    "p_39abaf3a-1f33-4804-8499-912c940c27be"
+   ],
+   "status": "partner",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-04T18:41:54.003Z",
+   "updatedAt": "2026-12-04T18:41:54.003Z",
    "rev": 1
   }
  ],
