@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:18:10.076Z",
+ "exportedAt": "2026-12-04T18:18:35.908Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -93,8 +93,8 @@
    "birthPlace": "FLORENCIA, CALDAS",
    "birthCountry": "Colombia",
    "birthGeo": null,
-   "livePlace": "",
-   "liveCountry": "",
+   "livePlace": "MESITAS DEL COLEGIO CUNDINAMARCA",
+   "liveCountry": "Colombia",
    "liveGeo": null,
    "books": [],
    "deceased": false,
@@ -108,8 +108,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:02:04.869Z",
-   "updatedAt": "2026-12-04T18:02:04.869Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:18:33.406Z",
+   "rev": 2
   },
   {
    "id": "p_d6315747-fbd0-4b9f-a021-260515aa3d0a",
