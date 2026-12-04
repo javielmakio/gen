@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:49:44.946Z",
+ "exportedAt": "2026-12-04T17:49:48.250Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -41,33 +41,6 @@
    "rev": 2
   },
   {
-   "id": "p_8af94ce0-5462-4b59-95ce-f66a7e466579",
-   "firstName": "Diego",
-   "lastName": "Fernández",
-   "lastName2": "Ruiz",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 1989,
-   "birthMonth": 9,
-   "birthDay": 11,
-   "birthPlace": "Madrid",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "Chef",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
    "id": "p_85c01fa8-b918-4da0-acd0-6d1dfce931f0",
    "firstName": "Lucía",
    "lastName": "Fernández",
@@ -105,33 +78,6 @@
    "birthMonth": 9,
    "birthDay": 6,
    "birthPlace": "Oviedo",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "p_2ebe5f28-6dc8-4e00-86ac-f868b941a902",
-   "firstName": "Álvaro",
-   "lastName": "Gómez",
-   "lastName2": "Prieto",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 1990,
-   "birthMonth": 2,
-   "birthDay": 8,
-   "birthPlace": "Salamanca",
    "birthCountry": "España",
    "birthGeo": null,
    "deceased": false,
@@ -258,40 +204,17 @@
   {
    "id": "u_a88dd99d-f2b5-4131-8d07-df882aa1e6e7",
    "partners": [
-    "p_8af94ce0-5462-4b59-95ce-f66a7e466579",
     "p_106a9377-831c-48df-bc99-441739d04513"
    ],
    "status": "married",
    "startYear": 2016,
    "endYear": null,
    "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "u_ef18e1f5-f9ca-4d0e-b54f-a29db6b44fd5",
-   "partners": [
-    "p_85c01fa8-b918-4da0-acd0-6d1dfce931f0",
-    "p_2ebe5f28-6dc8-4e00-86ac-f868b941a902"
-   ],
-   "status": "married",
-   "startYear": 2020,
-   "endYear": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T17:49:45.247Z",
+   "rev": 2
   }
  ],
  "links": [
-  {
-   "id": "l_0e01a8d6-cf63-4e75-a6cc-7d907a5713f0",
-   "unionId": "u_676bd35f-f58b-46ba-bf70-48dd05d014af",
-   "childId": "p_8af94ce0-5462-4b59-95ce-f66a7e466579",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
   {
    "id": "l_ea0532fc-39f2-4f1c-b457-ea131fd5ba0d",
    "unionId": "u_676bd35f-f58b-46ba-bf70-48dd05d014af",
