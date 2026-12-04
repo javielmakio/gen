@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:17:50.503Z",
+ "exportedAt": "2026-12-04T18:18:10.076Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -27,8 +27,8 @@
     "lng": -75.04174,
     "q": "florencia, caldas, colombia"
    },
-   "livePlace": "",
-   "liveCountry": "",
+   "livePlace": "FLORENCIA, CALDAS",
+   "liveCountry": "Colombia",
    "liveGeo": null,
    "books": [],
    "deceased": false,
@@ -42,8 +42,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T17:52:09.385Z",
-   "updatedAt": "2026-12-04T17:54:12.907Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:18:07.575Z",
+   "rev": 3
   },
   {
    "id": "p_08af0d50-bddc-49b9-8fac-210323f87cb2",
