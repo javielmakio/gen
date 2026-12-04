@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:18:35.908Z",
+ "exportedAt": "2026-12-04T18:18:43.069Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -92,7 +92,11 @@
    "birthDay": 27,
    "birthPlace": "FLORENCIA, CALDAS",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 5.52465,
+    "lng": -75.04174,
+    "q": "florencia, caldas, colombia"
+   },
    "livePlace": "MESITAS DEL COLEGIO CUNDINAMARCA",
    "liveCountry": "Colombia",
    "liveGeo": null,
@@ -108,8 +112,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:02:04.869Z",
-   "updatedAt": "2026-12-04T18:18:33.406Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:18:40.568Z",
+   "rev": 3
   },
   {
    "id": "p_d6315747-fbd0-4b9f-a021-260515aa3d0a",
@@ -158,7 +162,11 @@
    "birthDay": 10,
    "birthPlace": "",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.09992,
+    "lng": -72.90881,
+    "q": "colombia"
+   },
    "livePlace": "",
    "liveCountry": "",
    "liveGeo": null,
@@ -174,8 +182,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:11:49.874Z",
-   "updatedAt": "2026-12-04T18:11:49.874Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:18:40.568Z",
+   "rev": 2
   },
   {
    "id": "p_a22adca6-513f-4f07-9fa3-ce3808369dcb",
@@ -189,7 +197,11 @@
    "birthDay": 15,
    "birthPlace": "Bogotá",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "livePlace": "",
    "liveCountry": "",
    "liveGeo": null,
@@ -205,8 +217,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:15:52.531Z",
-   "updatedAt": "2026-12-04T18:15:52.531Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:18:40.568Z",
+   "rev": 2
   },
   {
    "id": "p_d661b5ef-0067-47b5-94bb-79dd6df990e0",
@@ -220,7 +232,11 @@
    "birthDay": 14,
    "birthPlace": "Bogotá",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
    "liveGeo": null,
@@ -236,8 +252,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:17:48.000Z",
-   "updatedAt": "2026-12-04T18:17:48.000Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:18:40.568Z",
+   "rev": 2
   }
  ],
  "unions": [
