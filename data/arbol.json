@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:49:28.463Z",
+ "exportedAt": "2026-12-04T17:49:32.124Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -10,36 +10,6 @@
   "createdAt": "2026-12-04T17:47:07.435Z"
  },
  "persons": [
-  {
-   "id": "p_bc44d73e-4a77-4cbd-a6ac-cb7560905679",
-   "firstName": "Manuel",
-   "lastName": "Fernández",
-   "lastName2": "López",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 1895,
-   "birthMonth": 11,
-   "birthDay": 17,
-   "birthPlace": "Toledo",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 1962,
-   "deathMonth": 10,
-   "deathDay": 8,
-   "deathPlace": "",
-   "occupation": "Maestro",
-   "description": "Fundó la primera escuela del pueblo.",
-   "photoId": null,
-   "archived": false,
-   "pos": {
-    "x": 1480,
-    "y": 400
-   },
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:30.878Z",
-   "rev": 3
-  },
   {
    "id": "p_fbf77904-3f8b-4090-99ed-cb77a558960e",
    "firstName": "Carlos",
@@ -117,33 +87,6 @@
    "deathPlace": "",
    "occupation": "",
    "description": "Medio hermano de Laura (hijo del segundo matrimonio de Elena).",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "p_9bae8c65-9592-4aef-ac05-8f02f51bb9cd",
-   "firstName": "Nuria",
-   "lastName": "Prats",
-   "lastName2": "Coll",
-   "nickname": "",
-   "gender": "F",
-   "birthYear": 1981,
-   "birthMonth": 11,
-   "birthDay": 13,
-   "birthPlace": "Barcelona",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
    "photoId": null,
    "archived": false,
    "pos": null,
@@ -405,19 +348,6 @@
    "createdAt": "2026-12-04T17:47:07.434Z",
    "updatedAt": "2026-12-04T17:48:41.196Z",
    "rev": 3
-  },
-  {
-   "id": "u_c2b8c432-8392-4853-8a79-bfed825a1bc7",
-   "partners": [
-    "p_127f7f1e-2acb-4159-8c45-68d1ad6b5938",
-    "p_9bae8c65-9592-4aef-ac05-8f02f51bb9cd"
-   ],
-   "status": "partner",
-   "startYear": 2008,
-   "endYear": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
   },
   {
    "id": "u_676bd35f-f58b-46ba-bf70-48dd05d014af",
