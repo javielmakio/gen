@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:47:13.128Z",
+ "exportedAt": "2026-12-04T17:47:29.853Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -194,10 +194,13 @@
    "description": "Fundó la primera escuela del pueblo.",
    "photoId": null,
    "archived": false,
-   "pos": null,
+   "pos": {
+    "x": 1429,
+    "y": 475
+   },
    "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T17:47:27.353Z",
+   "rev": 2
   },
   {
    "id": "p_2d901d0a-d5c7-42be-90f0-f8f5c5154cc5",
@@ -599,10 +602,13 @@
    "description": "Apasionado de la fotografía; digitalizó el archivo familiar.",
    "photoId": null,
    "archived": false,
-   "pos": null,
+   "pos": {
+    "x": 802,
+    "y": 175
+   },
    "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T17:47:25.238Z",
+   "rev": 2
   },
   {
    "id": "p_537241b8-d6fb-4fe5-82e0-99b5a5da042a",
