@@ -1,11 +1,11 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:49:48.250Z",
+ "exportedAt": "2026-12-04T17:49:54.964Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
-  "homePersonId": "p_85c01fa8-b918-4da0-acd0-6d1dfce931f0",
+  "homePersonId": "p_fbf77904-3f8b-4090-99ed-cb77a558960e",
   "collapsed": [],
   "createdAt": "2026-12-04T17:47:07.435Z"
  },
@@ -41,33 +41,6 @@
    "rev": 2
   },
   {
-   "id": "p_85c01fa8-b918-4da0-acd0-6d1dfce931f0",
-   "firstName": "Lucía",
-   "lastName": "Fernández",
-   "lastName2": "Ruiz",
-   "nickname": "",
-   "gender": "F",
-   "birthYear": 1992,
-   "birthMonth": 7,
-   "birthDay": 1,
-   "birthPlace": "Madrid",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "Diseñadora",
-   "description": "Creadora de este árbol genealógico.",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
    "id": "p_106a9377-831c-48df-bc99-441739d04513",
    "firstName": "Clara",
    "lastName": "Méndez",
@@ -78,33 +51,6 @@
    "birthMonth": 9,
    "birthDay": 6,
    "birthPlace": "Oviedo",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "p_c37e5e68-b4c2-4e16-ac56-5f929849907a",
-   "firstName": "Mateo",
-   "lastName": "Fernández",
-   "lastName2": "Soto",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 2008,
-   "birthMonth": 2,
-   "birthDay": 19,
-   "birthPlace": "Madrid",
    "birthCountry": "España",
    "birthGeo": null,
    "deceased": false,
@@ -178,30 +124,6 @@
  ],
  "unions": [
   {
-   "id": "u_676bd35f-f58b-46ba-bf70-48dd05d014af",
-   "partners": [
-    "p_fbf77904-3f8b-4090-99ed-cb77a558960e"
-   ],
-   "status": "divorced",
-   "startYear": 1986,
-   "endYear": 1999,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:48:48.713Z",
-   "rev": 2
-  },
-  {
-   "id": "u_74d80759-c61c-4d5d-9223-3e8736e0e837",
-   "partners": [
-    "p_fbf77904-3f8b-4090-99ed-cb77a558960e"
-   ],
-   "status": "partner",
-   "startYear": 2005,
-   "endYear": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:48:43.663Z",
-   "rev": 2
-  },
-  {
    "id": "u_a88dd99d-f2b5-4131-8d07-df882aa1e6e7",
    "partners": [
     "p_106a9377-831c-48df-bc99-441739d04513"
@@ -215,24 +137,6 @@
   }
  ],
  "links": [
-  {
-   "id": "l_ea0532fc-39f2-4f1c-b457-ea131fd5ba0d",
-   "unionId": "u_676bd35f-f58b-46ba-bf70-48dd05d014af",
-   "childId": "p_85c01fa8-b918-4da0-acd0-6d1dfce931f0",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "l_fd605f1f-9c3c-43e4-8c52-56218d6c4582",
-   "unionId": "u_74d80759-c61c-4d5d-9223-3e8736e0e837",
-   "childId": "p_c37e5e68-b4c2-4e16-ac56-5f929849907a",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
   {
    "id": "l_346c2a28-a4bf-46e5-a0ae-4cfa74911eda",
    "unionId": "u_a88dd99d-f2b5-4131-8d07-df882aa1e6e7",
