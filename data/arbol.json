@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:09:58.088Z",
+ "exportedAt": "2026-12-04T18:11:52.376Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -129,6 +129,33 @@
    "createdAt": "2026-12-04T18:07:50.230Z",
    "updatedAt": "2026-12-04T18:08:07.478Z",
    "rev": 2
+  },
+  {
+   "id": "p_f34263ac-ce3d-416e-9c8d-ce5b77872e4e",
+   "firstName": "FABIO RAUL",
+   "lastName": "CASTRO",
+   "lastName2": "CASTRO",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1930,
+   "birthMonth": 5,
+   "birthDay": 10,
+   "birthPlace": "",
+   "birthCountry": "Colombia",
+   "birthGeo": null,
+   "deceased": true,
+   "deathYear": 2013,
+   "deathMonth": 11,
+   "deathDay": 10,
+   "deathPlace": "Bogotá",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:11:49.874Z",
+   "updatedAt": "2026-12-04T18:11:49.874Z",
+   "rev": 1
   }
  ],
  "unions": [
@@ -157,6 +184,19 @@
    "createdAt": "2026-12-04T18:07:50.230Z",
    "updatedAt": "2026-12-04T18:09:55.586Z",
    "rev": 2
+  },
+  {
+   "id": "u_76f5f79e-784c-40e5-b167-d5bd50771d9b",
+   "partners": [
+    "p_bd7fc71c-9658-4cc2-84c5-0df40fcf1b9f",
+    "p_f34263ac-ce3d-416e-9c8d-ce5b77872e4e"
+   ],
+   "status": "widowed",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-04T18:11:49.874Z",
+   "updatedAt": "2026-12-04T18:11:49.874Z",
+   "rev": 1
   }
  ],
  "links": [
