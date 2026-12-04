@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:27:51.631Z",
+ "exportedAt": "2026-12-04T18:30:23.778Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -357,7 +357,16 @@
    "livePlace": "",
    "liveCountry": "",
    "liveGeo": null,
-   "books": [],
+   "books": [
+    {
+     "id": "b_c3a69b13-8ee9-4ccb-8ac7-9eb9cb50316b",
+     "title": "JOSE ABAD - LIBREPENSADOR",
+     "year": 2024,
+     "description": "Este libro es un homenaje a la vida de José Abad, un acto de\nprofunda admiración, amor y respeto. Es un testimonio de sus\nvaliosos principios, por la huella que dejó en la humanidad\ncomo pedagogo y estudioso consagrado. A través de su inteli-\ngencia, intelectualidad y enseñanzas, demostró que el amor y\nel conocimiento son una fuerza transformadora.",
+     "fileId": "bk_bce28788-4275-4e57-acfb-990dcf8d1603",
+     "url": null
+    }
+   ],
    "deceased": true,
    "deathYear": 2025,
    "deathMonth": 10,
@@ -369,8 +378,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:26:12.412Z",
-   "updatedAt": "2026-12-04T18:26:12.412Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:30:21.278Z",
+   "rev": 2
   },
   {
    "id": "p_aa1bd41c-104a-4fb4-b0fd-06e2188af50c",
