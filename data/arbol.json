@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:48:30.190Z",
+ "exportedAt": "2026-12-04T17:48:33.799Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -95,33 +95,6 @@
    "rev": 3
   },
   {
-   "id": "p_97e591b8-9104-4d14-bac3-f5003e243b4d",
-   "firstName": "José",
-   "lastName": "Fernández",
-   "lastName2": "García",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 1928,
-   "birthMonth": 9,
-   "birthDay": 12,
-   "birthPlace": "Toledo",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 2010,
-   "deathMonth": 7,
-   "deathDay": 3,
-   "deathPlace": "",
-   "occupation": "Ferroviario",
-   "description": "Trabajó 40 años en RENFE. Gran contador de historias.",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
    "id": "p_fac47d0f-d99a-4b0b-be4e-d02bf74bfbfa",
    "firstName": "Mercedes",
    "lastName": "Navarro",
@@ -195,33 +168,6 @@
    "deathPlace": "",
    "occupation": "",
    "description": "La abuela de la familia. Enviudó joven y volvió a casarse.",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
-   "id": "p_8014dc72-8770-41e1-a563-6ad2b0cbcd3a",
-   "firstName": "Ricardo",
-   "lastName": "Molina",
-   "lastName2": "Sanz",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 1934,
-   "birthMonth": 12,
-   "birthDay": 13,
-   "birthPlace": "Málaga",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 2012,
-   "deathMonth": 4,
-   "deathDay": 8,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
    "photoId": null,
    "archived": false,
    "pos": null,
@@ -923,29 +869,16 @@
    "rev": 1
   },
   {
-   "id": "u_98af3839-177e-40b7-b643-c1f8554d7cf5",
-   "partners": [
-    "p_bc44d73e-4a77-4cbd-a6ac-cb7560905679"
-   ],
-   "status": "married",
-   "startYear": 1925,
-   "endYear": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:48:12.948Z",
-   "rev": 2
-  },
-  {
    "id": "u_5b1dddeb-2e0e-4419-8cf5-a9c925cfd200",
    "partners": [
-    "p_97e591b8-9104-4d14-bac3-f5003e243b4d",
     "p_fac47d0f-d99a-4b0b-be4e-d02bf74bfbfa"
    ],
    "status": "married",
    "startYear": 1956,
    "endYear": null,
    "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T17:48:30.345Z",
+   "rev": 2
   },
   {
    "id": "u_e00f3537-427a-41b8-bfa5-fef2bd6b1cc2",
@@ -963,15 +896,14 @@
   {
    "id": "u_2acb8d95-71ea-4e8c-be9f-d9e2ef8976bb",
    "partners": [
-    "p_f25e08eb-a922-4c76-b23b-f215c287b91f",
-    "p_8014dc72-8770-41e1-a563-6ad2b0cbcd3a"
+    "p_f25e08eb-a922-4c76-b23b-f215c287b91f"
    ],
    "status": "married",
    "startYear": 1978,
    "endYear": null,
    "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T17:48:33.195Z",
+   "rev": 2
   },
   {
    "id": "u_5e398ac2-6d00-4b67-a467-ee7949386d42",
@@ -1090,15 +1022,6 @@
   }
  ],
  "links": [
-  {
-   "id": "l_459e5e58-da9d-431e-bc09-29022563b330",
-   "unionId": "u_98af3839-177e-40b7-b643-c1f8554d7cf5",
-   "childId": "p_97e591b8-9104-4d14-bac3-f5003e243b4d",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
   {
    "id": "l_8f38bd3d-c3ac-4f3c-bd3d-6ef8f55838be",
    "unionId": "u_5b1dddeb-2e0e-4419-8cf5-a9c925cfd200",
