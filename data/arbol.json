@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:33:10.400Z",
+ "exportedAt": "2026-12-04T18:33:47.091Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -78,7 +78,16 @@
    "livePlace": "",
    "liveCountry": "",
    "liveGeo": null,
-   "books": [],
+   "books": [
+    {
+     "id": "b_020622ea-f15f-4d7a-b0e2-aadaaa3769a0",
+     "title": "LIBARDO GIRALDO",
+     "year": 2020,
+     "description": "",
+     "fileId": null,
+     "url": "https://itga.com.co/complementos/document/LIBARDO%20GIRALDO.pdf#toolbar=0"
+    }
+   ],
    "deceased": true,
    "deathYear": 2023,
    "deathMonth": 10,
@@ -90,8 +99,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T17:53:27.251Z",
-   "updatedAt": "2026-12-04T17:54:12.907Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:33:44.590Z",
+   "rev": 3
   },
   {
    "id": "p_bd7fc71c-9658-4cc2-84c5-0df40fcf1b9f",
