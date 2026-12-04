@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:34:00.432Z",
+ "exportedAt": "2026-12-04T18:34:19.732Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -375,7 +375,16 @@
    "livePlace": "",
    "liveCountry": "",
    "liveGeo": null,
-   "books": [],
+   "books": [
+    {
+     "id": "b_bb0eac58-191c-46b1-9719-d163a7a2cdc6",
+     "title": "JOSE ABADA - LIBREPENSADOR",
+     "year": 2024,
+     "description": "",
+     "fileId": null,
+     "url": "https://itga.com.co/complementos/document/JOSE%20ABAD.pdf#toolbar=0"
+    }
+   ],
    "deceased": true,
    "deathYear": 2025,
    "deathMonth": 10,
@@ -387,8 +396,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:26:12.412Z",
-   "updatedAt": "2026-12-04T18:33:57.927Z",
-   "rev": 3
+   "updatedAt": "2026-12-04T18:34:17.231Z",
+   "rev": 4
   },
   {
    "id": "p_aa1bd41c-104a-4fb4-b0fd-06e2188af50c",
