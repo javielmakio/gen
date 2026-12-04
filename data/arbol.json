@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:18:46.415Z",
+ "exportedAt": "2026-12-04T18:19:18.799Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -101,7 +101,7 @@
     "lng": -75.04174,
     "q": "florencia, caldas, colombia"
    },
-   "livePlace": "MESITAS DEL COLEGIO CUNDINAMARCA",
+   "livePlace": "EL COLEGIO, CUNDINAMARCA",
    "liveCountry": "Colombia",
    "liveGeo": null,
    "books": [],
@@ -116,8 +116,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:02:04.869Z",
-   "updatedAt": "2026-12-04T18:18:40.568Z",
-   "rev": 3
+   "updatedAt": "2026-12-04T18:19:16.297Z",
+   "rev": 4
   },
   {
    "id": "p_d6315747-fbd0-4b9f-a021-260515aa3d0a",
