@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:48:15.818Z",
+ "exportedAt": "2026-12-04T17:48:19.788Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -93,60 +93,6 @@
    "createdAt": "2026-12-04T17:47:07.433Z",
    "updatedAt": "2026-12-04T17:47:30.878Z",
    "rev": 3
-  },
-  {
-   "id": "p_2d901d0a-d5c7-42be-90f0-f8f5c5154cc5",
-   "firstName": "Josefa",
-   "lastName": "Fernández",
-   "lastName2": "López",
-   "nickname": "Pepa",
-   "gender": "F",
-   "birthYear": 1898,
-   "birthMonth": 7,
-   "birthDay": 4,
-   "birthPlace": "Toledo",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 1980,
-   "deathMonth": 7,
-   "deathDay": 28,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "Emigró a Buenos Aires en 1925.",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
-   "id": "p_edf2f110-4395-45fa-abdf-537b3b2d009d",
-   "firstName": "Amparo",
-   "lastName": "Díaz",
-   "lastName2": "Ferrer",
-   "nickname": "",
-   "gender": "F",
-   "birthYear": 1902,
-   "birthMonth": 2,
-   "birthDay": 15,
-   "birthPlace": "Valencia",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 1988,
-   "deathMonth": 8,
-   "deathDay": 22,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
   },
   {
    "id": "p_2618255d-c93b-4ea8-a1a2-ded0758e58ed",
@@ -1045,16 +991,6 @@
  ],
  "unions": [
   {
-   "id": "u_33fcf7bf-b220-4d77-b691-de87eea14f20",
-   "partners": [],
-   "status": "married",
-   "startYear": 1890,
-   "endYear": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:48:07.343Z",
-   "rev": 3
-  },
-  {
    "id": "u_d445d553-494a-4e3f-af58-8df8a52034e7",
    "partners": [
     "p_bdce1388-0361-40d6-93b2-78cbe97a28b7",
@@ -1077,18 +1013,6 @@
    "endYear": null,
    "createdAt": "2026-12-04T17:47:07.433Z",
    "updatedAt": "2026-12-04T17:48:12.948Z",
-   "rev": 2
-  },
-  {
-   "id": "u_1bc96f82-314a-4d4b-9b9c-d587fada7738",
-   "partners": [
-    "p_edf2f110-4395-45fa-abdf-537b3b2d009d"
-   ],
-   "status": "married",
-   "startYear": 1928,
-   "endYear": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:54.724Z",
    "rev": 2
   },
   {
@@ -1273,24 +1197,6 @@
  ],
  "links": [
   {
-   "id": "l_3b82d486-c7e7-429c-bf1b-3ff235c7a4a7",
-   "unionId": "u_33fcf7bf-b220-4d77-b691-de87eea14f20",
-   "childId": "p_bc44d73e-4a77-4cbd-a6ac-cb7560905679",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
-   "id": "l_1e5f7eb1-481b-419d-a054-b64ee94bc568",
-   "unionId": "u_33fcf7bf-b220-4d77-b691-de87eea14f20",
-   "childId": "p_2d901d0a-d5c7-42be-90f0-f8f5c5154cc5",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
    "id": "l_459e5e58-da9d-431e-bc09-29022563b330",
    "unionId": "u_98af3839-177e-40b7-b643-c1f8554d7cf5",
    "childId": "p_97e591b8-9104-4d14-bac3-f5003e243b4d",
@@ -1303,15 +1209,6 @@
    "id": "l_6e63b4e2-dff5-4dab-a561-d463d803710b",
    "unionId": "u_98af3839-177e-40b7-b643-c1f8554d7cf5",
    "childId": "p_d6bf512f-fdb3-45ca-b19d-5b79dd335235",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "l_128e8fd6-259f-4099-a240-e48c2c14df72",
-   "unionId": "u_1bc96f82-314a-4d4b-9b9c-d587fada7738",
-   "childId": "p_fac47d0f-d99a-4b0b-be4e-d02bf74bfbfa",
    "kind": "biological",
    "createdAt": "2026-12-04T17:47:07.434Z",
    "updatedAt": "2026-12-04T17:47:07.434Z",
