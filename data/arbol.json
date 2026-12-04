@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:47:33.382Z",
+ "exportedAt": "2026-12-04T17:47:57.225Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -246,33 +246,6 @@
    "deathYear": 1975,
    "deathMonth": 2,
    "deathDay": 19,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
-   "id": "p_58d0592f-b3b8-48c0-b8db-659ad1c31690",
-   "firstName": "Luis",
-   "lastName": "Navarro",
-   "lastName2": "",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 1898,
-   "birthMonth": 4,
-   "birthDay": 2,
-   "birthPlace": "Zaragoza",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 1970,
-   "deathMonth": 4,
-   "deathDay": 9,
    "deathPlace": "",
    "occupation": "",
    "description": "",
@@ -1288,15 +1261,14 @@
   {
    "id": "u_1bc96f82-314a-4d4b-9b9c-d587fada7738",
    "partners": [
-    "p_58d0592f-b3b8-48c0-b8db-659ad1c31690",
     "p_edf2f110-4395-45fa-abdf-537b3b2d009d"
    ],
    "status": "married",
    "startYear": 1928,
    "endYear": null,
    "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T17:47:54.724Z",
+   "rev": 2
   },
   {
    "id": "u_f667d5b8-c662-4f7d-bd7f-31f0435c16ce",
@@ -1493,15 +1465,6 @@
    "id": "l_1e5f7eb1-481b-419d-a054-b64ee94bc568",
    "unionId": "u_33fcf7bf-b220-4d77-b691-de87eea14f20",
    "childId": "p_2d901d0a-d5c7-42be-90f0-f8f5c5154cc5",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
-   "id": "l_8d12cc6a-a427-49a7-845f-22694c34afcd",
-   "unionId": "u_d445d553-494a-4e3f-af58-8df8a52034e7",
-   "childId": "p_58d0592f-b3b8-48c0-b8db-659ad1c31690",
    "kind": "biological",
    "createdAt": "2026-12-04T17:47:07.433Z",
    "updatedAt": "2026-12-04T17:47:07.433Z",
