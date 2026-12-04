@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:41:56.504Z",
+ "exportedAt": "2026-12-04T18:42:51.871Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -584,6 +584,37 @@
    "createdAt": "2026-12-04T18:41:54.003Z",
    "updatedAt": "2026-12-04T18:41:54.003Z",
    "rev": 1
+  },
+  {
+   "id": "p_1d2ce0cd-8e77-4ada-93e5-d395111fbe1a",
+   "firstName": "JONATHAN",
+   "lastName": "CARDONA",
+   "lastName2": "CUBILLOS",
+   "nickname": "CARS",
+   "gender": "M",
+   "birthYear": 2009,
+   "birthMonth": 6,
+   "birthDay": 23,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": null,
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": null,
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:42:49.369Z",
+   "updatedAt": "2026-12-04T18:42:49.369Z",
+   "rev": 1
   }
  ],
  "unions": [
@@ -750,6 +781,15 @@
    "kind": "biological",
    "createdAt": "2026-12-04T18:40:54.001Z",
    "updatedAt": "2026-12-04T18:40:54.001Z",
+   "rev": 1
+  },
+  {
+   "id": "l_c3e2201b-9548-43e3-a6f2-b16fbc0ee691",
+   "unionId": "u_a4b44c00-3042-4e4c-b9d7-e867ad8bcdd0",
+   "childId": "p_1d2ce0cd-8e77-4ada-93e5-d395111fbe1a",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:42:49.370Z",
+   "updatedAt": "2026-12-04T18:42:49.370Z",
    "rev": 1
   }
  ]
