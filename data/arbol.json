@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:49:38.720Z",
+ "exportedAt": "2026-12-04T17:49:44.946Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -39,33 +39,6 @@
    "createdAt": "2026-12-04T17:47:07.434Z",
    "updatedAt": "2026-12-04T17:47:25.238Z",
    "rev": 2
-  },
-  {
-   "id": "p_1a50b22f-59bf-49e8-adec-507b12c206e4",
-   "firstName": "Jorge",
-   "lastName": "Fernández",
-   "lastName2": "Navarro",
-   "nickname": "Coque",
-   "gender": "M",
-   "birthYear": 1965,
-   "birthMonth": 11,
-   "birthDay": 20,
-   "birthPlace": "Madrid",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "Músico",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
   },
   {
    "id": "p_8af94ce0-5462-4b59-95ce-f66a7e466579",
@@ -255,46 +228,9 @@
    "createdAt": "2026-12-04T17:47:07.434Z",
    "updatedAt": "2026-12-04T17:47:07.434Z",
    "rev": 1
-  },
-  {
-   "id": "p_fa606b00-8c4f-414d-89de-99f5d88ef364",
-   "firstName": "Valeria",
-   "lastName": "Gómez",
-   "lastName2": "Fernández",
-   "nickname": "",
-   "gender": "F",
-   "birthYear": 2022,
-   "birthMonth": 1,
-   "birthDay": 25,
-   "birthPlace": "Madrid",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
   }
  ],
  "unions": [
-  {
-   "id": "u_5b1dddeb-2e0e-4419-8cf5-a9c925cfd200",
-   "partners": [],
-   "status": "married",
-   "startYear": 1956,
-   "endYear": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:48:41.196Z",
-   "rev": 3
-  },
   {
    "id": "u_676bd35f-f58b-46ba-bf70-48dd05d014af",
    "partners": [
@@ -348,24 +284,6 @@
  ],
  "links": [
   {
-   "id": "l_8f38bd3d-c3ac-4f3c-bd3d-6ef8f55838be",
-   "unionId": "u_5b1dddeb-2e0e-4419-8cf5-a9c925cfd200",
-   "childId": "p_fbf77904-3f8b-4090-99ed-cb77a558960e",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "l_acaeba45-daa3-40e0-bffb-6e54aea4c7c7",
-   "unionId": "u_5b1dddeb-2e0e-4419-8cf5-a9c925cfd200",
-   "childId": "p_1a50b22f-59bf-49e8-adec-507b12c206e4",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
    "id": "l_0e01a8d6-cf63-4e75-a6cc-7d907a5713f0",
    "unionId": "u_676bd35f-f58b-46ba-bf70-48dd05d014af",
    "childId": "p_8af94ce0-5462-4b59-95ce-f66a7e466579",
@@ -405,15 +323,6 @@
    "id": "l_73f2c7f9-f0ba-4046-879f-9825a2dd0dd2",
    "unionId": "u_a88dd99d-f2b5-4131-8d07-df882aa1e6e7",
    "childId": "p_258c77e8-deb2-46e4-a6a2-5853563fc067",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.435Z",
-   "updatedAt": "2026-12-04T17:47:07.435Z",
-   "rev": 1
-  },
-  {
-   "id": "l_a3a31c87-cc41-402c-b2b2-ec98e45b4d56",
-   "unionId": "u_ef18e1f5-f9ca-4d0e-b54f-a29db6b44fd5",
-   "childId": "p_fa606b00-8c4f-414d-89de-99f5d88ef364",
    "kind": "biological",
    "createdAt": "2026-12-04T17:47:07.435Z",
    "updatedAt": "2026-12-04T17:47:07.435Z",
