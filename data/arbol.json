@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:02:07.371Z",
+ "exportedAt": "2026-12-04T18:07:52.733Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -98,6 +98,33 @@
    "createdAt": "2026-12-04T18:02:04.869Z",
    "updatedAt": "2026-12-04T18:02:04.869Z",
    "rev": 1
+  },
+  {
+   "id": "p_d6315747-fbd0-4b9f-a021-260515aa3d0a",
+   "firstName": "JOSE IGNACIO",
+   "lastName": "CARDONA",
+   "lastName2": "AGUIRRE",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1944,
+   "birthMonth": 2,
+   "birthDay": 19,
+   "birthPlace": "",
+   "birthCountry": "Colombia",
+   "birthGeo": null,
+   "deceased": true,
+   "deathYear": 2006,
+   "deathMonth": 12,
+   "deathDay": 19,
+   "deathPlace": "Bogotá",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:07:50.230Z",
+   "updatedAt": "2026-12-04T18:07:50.230Z",
+   "rev": 1
   }
  ],
  "unions": [
@@ -112,6 +139,19 @@
    "endYear": null,
    "createdAt": "2026-12-04T17:53:27.251Z",
    "updatedAt": "2026-12-04T17:53:27.251Z",
+   "rev": 1
+  },
+  {
+   "id": "u_d35c56df-ccb9-40da-adee-81e36ab692b6",
+   "partners": [
+    "p_bd7fc71c-9658-4cc2-84c5-0df40fcf1b9f",
+    "p_d6315747-fbd0-4b9f-a021-260515aa3d0a"
+   ],
+   "status": "married",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-04T18:07:50.230Z",
+   "updatedAt": "2026-12-04T18:07:50.230Z",
    "rev": 1
   }
  ],
