@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:47:29.853Z",
+ "exportedAt": "2026-12-04T17:47:33.382Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -195,12 +195,12 @@
    "photoId": null,
    "archived": false,
    "pos": {
-    "x": 1429,
-    "y": 475
+    "x": 1480,
+    "y": 400
    },
    "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:27.353Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T17:47:30.878Z",
+   "rev": 3
   },
   {
    "id": "p_2d901d0a-d5c7-42be-90f0-f8f5c5154cc5",
