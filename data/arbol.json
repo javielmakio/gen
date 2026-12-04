@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:48:38.026Z",
+ "exportedAt": "2026-12-04T17:48:41.015Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -114,33 +114,6 @@
    "deathPlace": "",
    "occupation": "",
    "description": "Costurera. Bordó el ajuar de toda la familia.",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
-   "id": "p_6c56c3c8-cdfa-4f0f-a55b-97f60b058275",
-   "firstName": "Pedro",
-   "lastName": "Ruiz",
-   "lastName2": "Torres",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 1929,
-   "birthMonth": 5,
-   "birthDay": 16,
-   "birthPlace": "Sevilla",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 1975,
-   "deathMonth": 2,
-   "deathDay": 9,
-   "deathPlace": "",
-   "occupation": "Pescador",
-   "description": "",
    "photoId": null,
    "archived": false,
    "pos": null,
@@ -855,15 +828,13 @@
   },
   {
    "id": "u_e00f3537-427a-41b8-bfa5-fef2bd6b1cc2",
-   "partners": [
-    "p_6c56c3c8-cdfa-4f0f-a55b-97f60b058275"
-   ],
+   "partners": [],
    "status": "widowed",
    "startYear": 1958,
    "endYear": 1975,
    "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:48:35.524Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T17:48:38.407Z",
+   "rev": 3
   },
   {
    "id": "u_5e398ac2-6d00-4b67-a467-ee7949386d42",
