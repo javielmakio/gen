@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:43:45.759Z",
+ "exportedAt": "2026-12-04T17:44:01.026Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -1172,33 +1172,6 @@
    "rev": 1
   },
   {
-   "id": "p_8f2655bd-2e02-4bdd-89e5-d3768a6dd7db",
-   "firstName": "Bruno",
-   "lastName": "Fernández",
-   "lastName2": "Méndez",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 2021,
-   "birthMonth": 10,
-   "birthDay": 12,
-   "birthPlace": "Madrid",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:43:44.134Z",
-   "updatedAt": "2026-12-04T17:43:44.134Z",
-   "rev": 1
-  },
-  {
    "id": "p_21a97941-af2b-451b-843a-71c5ee9db0e6",
    "firstName": "Valeria",
    "lastName": "Gómez",
@@ -1694,15 +1667,6 @@
    "id": "l_d4684d63-78a0-4173-b595-8b33bab90f5c",
    "unionId": "u_0eda84cc-fdf8-4275-b3d3-c592f1f4ea6c",
    "childId": "p_0940f3ac-cfd4-4ba6-8248-decf807da9bf",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:43:44.134Z",
-   "updatedAt": "2026-12-04T17:43:44.134Z",
-   "rev": 1
-  },
-  {
-   "id": "l_32100bc9-d62b-469a-b1c4-867182147814",
-   "unionId": "u_0eda84cc-fdf8-4275-b3d3-c592f1f4ea6c",
-   "childId": "p_8f2655bd-2e02-4bdd-89e5-d3768a6dd7db",
    "kind": "biological",
    "createdAt": "2026-12-04T17:43:44.134Z",
    "updatedAt": "2026-12-04T17:43:44.134Z",
