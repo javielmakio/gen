@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:48:26.952Z",
+ "exportedAt": "2026-12-04T17:48:30.190Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -114,33 +114,6 @@
    "deathPlace": "",
    "occupation": "Ferroviario",
    "description": "Trabajó 40 años en RENFE. Gran contador de historias.",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
-   "id": "p_d6bf512f-fdb3-45ca-b19d-5b79dd335235",
-   "firstName": "Isabel",
-   "lastName": "Fernández",
-   "lastName2": "García",
-   "nickname": "",
-   "gender": "F",
-   "birthYear": 1931,
-   "birthMonth": 12,
-   "birthDay": 5,
-   "birthPlace": "Toledo",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 2015,
-   "deathMonth": 5,
-   "deathDay": 7,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
    "photoId": null,
    "archived": false,
    "pos": null,
@@ -975,18 +948,6 @@
    "rev": 1
   },
   {
-   "id": "u_34dc93ac-e56b-4343-a68e-43d64e227fcf",
-   "partners": [
-    "p_d6bf512f-fdb3-45ca-b19d-5b79dd335235"
-   ],
-   "status": "married",
-   "startYear": 1955,
-   "endYear": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:48:25.521Z",
-   "rev": 2
-  },
-  {
    "id": "u_e00f3537-427a-41b8-bfa5-fef2bd6b1cc2",
    "partners": [
     "p_6c56c3c8-cdfa-4f0f-a55b-97f60b058275",
@@ -1136,24 +1097,6 @@
    "kind": "biological",
    "createdAt": "2026-12-04T17:47:07.433Z",
    "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
-  {
-   "id": "l_6e63b4e2-dff5-4dab-a561-d463d803710b",
-   "unionId": "u_98af3839-177e-40b7-b643-c1f8554d7cf5",
-   "childId": "p_d6bf512f-fdb3-45ca-b19d-5b79dd335235",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "l_79fa160e-350d-4a64-9846-a322a51e3e43",
-   "unionId": "u_34dc93ac-e56b-4343-a68e-43d64e227fcf",
-   "childId": "p_83f24fa9-6f9c-48b1-b2e3-ec32284e1af6",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
    "rev": 1
   },
   {
