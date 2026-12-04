@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:37:45.706Z",
+ "exportedAt": "2026-12-04T18:39:35.128Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -491,6 +491,37 @@
    "createdAt": "2026-12-04T18:37:43.205Z",
    "updatedAt": "2026-12-04T18:37:43.205Z",
    "rev": 1
+  },
+  {
+   "id": "p_753e6dd6-4098-45a2-bfd3-e772dd812edc",
+   "firstName": "JAQUELINE",
+   "lastName": "PIQUETERO",
+   "lastName2": "GIRALDO",
+   "nickname": "",
+   "gender": "F",
+   "birthYear": null,
+   "birthMonth": null,
+   "birthDay": null,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": null,
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": null,
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:39:32.626Z",
+   "updatedAt": "2026-12-04T18:39:32.626Z",
+   "rev": 1
   }
  ],
  "unions": [
@@ -557,6 +588,19 @@
    "endYear": null,
    "createdAt": "2026-12-04T18:27:49.130Z",
    "updatedAt": "2026-12-04T18:27:49.130Z",
+   "rev": 1
+  },
+  {
+   "id": "u_60987233-0a34-4acb-8447-06a340f481a7",
+   "partners": [
+    "p_aa7319b3-45e9-4bbe-8d9e-e511afcbfa73",
+    "p_753e6dd6-4098-45a2-bfd3-e772dd812edc"
+   ],
+   "status": "separated",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-04T18:39:32.626Z",
+   "updatedAt": "2026-12-04T18:39:32.626Z",
    "rev": 1
   }
  ],
