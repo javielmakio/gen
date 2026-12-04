@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:49:22.966Z",
+ "exportedAt": "2026-12-04T17:49:28.463Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -10,33 +10,6 @@
   "createdAt": "2026-12-04T17:47:07.435Z"
  },
  "persons": [
-  {
-   "id": "p_bdce1388-0361-40d6-93b2-78cbe97a28b7",
-   "firstName": "Ramón",
-   "lastName": "Navarro",
-   "lastName2": "Soler",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 1860,
-   "birthMonth": 1,
-   "birthDay": 8,
-   "birthPlace": "Zaragoza",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 1925,
-   "deathMonth": 6,
-   "deathDay": 28,
-   "deathPlace": "",
-   "occupation": "Herrero",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.433Z",
-   "updatedAt": "2026-12-04T17:47:07.433Z",
-   "rev": 1
-  },
   {
    "id": "p_bc44d73e-4a77-4cbd-a6ac-cb7560905679",
    "firstName": "Manuel",
@@ -341,33 +314,6 @@
    "rev": 1
   },
   {
-   "id": "p_e7f60398-f4c2-408d-b3e8-56221c4b780e",
-   "firstName": "Leo",
-   "lastName": "Molina",
-   "lastName2": "Prats",
-   "nickname": "",
-   "gender": "M",
-   "birthYear": 2012,
-   "birthMonth": 8,
-   "birthDay": 18,
-   "birthPlace": "Barcelona",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
    "id": "p_e637de91-454c-48a3-a64f-f6ab90e4fc07",
    "firstName": "Martina",
    "lastName": "Fernández",
@@ -587,15 +533,6 @@
    "unionId": "u_4eaf6bbe-0047-4bf1-9fb0-275c986cdf4c",
    "childId": "p_b62c3296-4756-4fd4-a9af-1d5bbaabc36d",
    "kind": "adopted",
-   "createdAt": "2026-12-04T17:47:07.434Z",
-   "updatedAt": "2026-12-04T17:47:07.434Z",
-   "rev": 1
-  },
-  {
-   "id": "l_f737ddca-6186-4e5a-95e4-2807b475fd0c",
-   "unionId": "u_c2b8c432-8392-4853-8a79-bfed825a1bc7",
-   "childId": "p_e7f60398-f4c2-408d-b3e8-56221c4b780e",
-   "kind": "biological",
    "createdAt": "2026-12-04T17:47:07.434Z",
    "updatedAt": "2026-12-04T17:47:07.434Z",
    "rev": 1
