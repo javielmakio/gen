@@ -26,6 +26,7 @@ import { searchPersons } from '../utils/search.js';
 import { emptyTagSelection, tagSelectionSize, matchesTags, buildTagIndex } from '../core/tags.js';
 import { toggleFilterPanel, closeFilterPanel, renderTagBar } from './filters.js';
 import { MapView } from './mapView.js';
+import { BRAND } from '../config.js';
 
 const PREFS_KEY = 'raices.prefs';
 /** localStorage puede no existir o lanzar (iframes aislados, modo privado). */
@@ -136,7 +137,7 @@ export class App {
       if (data.meta) {
         this.meta.name = data.meta.name;
         if (this.dom?.name) this.dom.name.value = data.meta.name;
-        document.title = `${this.meta.name} · Raíces`;
+        document.title = `${this.meta.name} · Árbol genealógico`;
         if (!this._localHome) this.meta.homePersonId = data.meta.homePersonId;
       }
       const wasEmpty = this.store.graph.persons.length === 0;
@@ -152,7 +153,7 @@ export class App {
     if (!data.meta && this.shared) {
       // Árbol compartido aún sin crear: se empieza vacío.
       const now = new Date().toISOString();
-      data.meta = { id: treeId, name: 'Nuestra familia', homePersonId: null, createdAt: now, updatedAt: now };
+      data.meta = { id: treeId, name: BRAND.name, homePersonId: null, createdAt: now, updatedAt: now };
       if (this.canEdit) await this.adapter.saveTree(data.meta);
     }
     if (!data.meta) {
@@ -295,7 +296,7 @@ export class App {
     const ws = el(html`<div class="workspace">
       <header class="topbar">
         <div class="tb-left">
-          ${this.shared ? html`<span class="brand-btn">${icon('tree', 22)}</span>` : html`<button type="button" class="brand-btn" data-act="home-screen" title="Volver al inicio">${icon('tree', 22)}</button>`}
+          ${this.shared ? html`<span class="brand-btn"><img class="brand-logo" src="${BRAND.logo}" alt="" width="32" height="32"></span>` : html`<button type="button" class="brand-btn" data-act="home-screen" title="Volver al inicio"><img class="brand-logo" src="${BRAND.logo}" alt="" width="32" height="32"></button>`}
           <div class="tree-title">
             <input class="tree-name" value="${this.meta.name}" aria-label="Nombre del árbol" spellcheck="false" ${this.canEdit ? '' : raw('readonly')}>
             <span class="save-state" data-state="saved"></span>
@@ -343,6 +344,7 @@ export class App {
         </div>
         <button type="button" class="overview-btn" data-act="overview" hidden>${icon('fit', 15)} Volver a la vista general</button>
         <div class="empty-state" hidden></div>
+        <div class="credit">Hecho por <b>${BRAND.author}</b></div>
       </div>
     </div>`);
     this.root.replaceChildren(ws);
@@ -364,7 +366,7 @@ export class App {
       filterBtn: $('.filter-btn', ws),
     };
     this.mode = 'tree';
-    document.title = `${this.meta.name} · Raíces`;
+    document.title = `${this.meta.name} · Árbol genealógico`;
     this._setSaveState('saved');
     if (this.prefs.railHidden || window.innerWidth < 900) ws.classList.add('rail-hidden');
 
@@ -436,7 +438,7 @@ export class App {
     const empty = this.store.graph.persons.length === 0;
     this.dom.empty.hidden = !empty;
     if (empty && !this.canEdit) {
-      this.dom.empty.innerHTML = String(html`<div class="empty-card">${icon('tree', 34)}<h3>Árbol en construcción</h3><p class="muted">Todavía no hay familiares publicados. ¡Vuelve pronto!</p></div>`);
+      this.dom.empty.innerHTML = String(html`<div class="empty-card"><img src="${BRAND.logo}" alt="" width="56" height="56" class="empty-logo"><h3>${this.meta.name || BRAND.name}</h3><p class="muted"><b>Árbol en construcción.</b></p><p class="muted">Todavía no hay familiares publicados. ¡Vuelve pronto!</p></div>`);
     } else if (empty) {
       this.dom.empty.innerHTML = String(html`<div class="empty-card">${icon('tree', 34)}<h3>Tu árbol está vacío</h3><p class="muted">Agrega a la primera persona para empezar a construir la familia.</p><button type="button" class="btn btn-primary" data-act="add">${icon('plus', 16)} Agregar la primera persona</button>
         ${this.shared ? html`<div class="empty-alt"><button type="button" class="btn btn-ghost btn-sm" data-act="load-demo">${icon('wand', 15)} Cargar ejemplo</button><button type="button" class="btn btn-ghost btn-sm" data-act="import">${icon('upload', 15)} Importar copia (JSON)</button></div>` : ''}</div>`);
@@ -632,7 +634,7 @@ export class App {
     const n = name.trim() || this.meta.name;
     this.meta.name = n;
     this.dom.name.value = n;
-    document.title = `${n} · Raíces`;
+    document.title = `${n} · Árbol genealógico`;
     this._persistMeta();
   }
 
@@ -975,7 +977,8 @@ export class App {
         <div><kbd>+</kbd><kbd>−</kbd> Zoom</div><div><kbd>0</kbd> Ver todo</div>
         <div><kbd>Ctrl</kbd>+<kbd>Z</kbd> Deshacer</div><div><kbd>Mayús</kbd>+arrastrar: mover con descendientes</div>
       </div>
-      <p class="muted small">Rueda del ratón o pellizco: zoom · Arrastrar el fondo: desplazarse · Arrastrar una tarjeta: reubicarla.</p>`,
+      <p class="muted small">Rueda del ratón o pellizco: zoom · Arrastrar el fondo: desplazarse · Arrastrar una tarjeta: reubicarla.</p>
+      <p class="legend-credit"><img src="${BRAND.logo}" alt="" width="22" height="22"> ${BRAND.name} · Hecho por <b>${BRAND.author}</b></p>`,
     });
   }
 

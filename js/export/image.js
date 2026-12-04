@@ -45,7 +45,7 @@ export async function exportPDF(opts, { page = 'A3' } = {}) {
   const jpeg = new Uint8Array(await jpegBlob.arrayBuffer());
   const pdf = buildPdf(jpeg, canvas.width, canvas.height, {
     title: opts.title || 'Árbol genealógico',
-    subtitle: `${opts.layout.nodes.size} integrantes · Generado el ${new Date().toLocaleDateString('es')}`,
+    subtitle: `${opts.layout.nodes.size} integrantes · Generado el ${new Date().toLocaleDateString('es')} · Hecho por Javier Velasquez`,
     page,
   });
   return new Blob([pdf], { type: 'application/pdf' });

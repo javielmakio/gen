@@ -17,6 +17,7 @@
  */
 import { serializeTree, parseBackup } from './backup.js';
 import { blobToDataURL } from '../utils/image.js';
+import { BRAND } from '../config.js';
 
 const API = 'https://api.github.com';
 const KINDS = ['persons', 'unions', 'links'];
@@ -267,7 +268,7 @@ export class GitHubAdapter {
 
   _snapshotJSON() {
     const state = { persons: this.maps.persons, unions: this.maps.unions, links: this.maps.links };
-    const meta = this.meta || { id: this.treeId, name: 'Nuestra familia', homePersonId: null };
+    const meta = this.meta || { id: this.treeId, name: BRAND.name, homePersonId: null };
     return JSON.stringify(serializeTree({ meta, state }), null, 1) + '\n';
   }
 

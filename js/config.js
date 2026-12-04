@@ -9,6 +9,13 @@
  * el repositorio (y entre con su token de GitHub) puede guardar cambios:
  * lo impone GitHub, no esta página.
  */
+/** Identidad del árbol publicado. */
+export const BRAND = {
+  name: 'FAMILIA GIRALDO PEREZ',
+  author: 'Javier Velasquez',
+  logo: 'assets/logo.svg',
+};
+
 export const GITHUB = {
   // Se deducen de la dirección <usuario>.github.io/<repositorio>/ cuando es posible.
   owner: 'javielmakio',
