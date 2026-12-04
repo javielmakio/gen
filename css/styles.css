@@ -543,3 +543,10 @@ span.brand-btn:hover { background: none; }
   #print-root h1 { font-size: 16pt; margin: 0 0 6mm; font-family: var(--font); }
   #print-root img { width: 100%; height: auto; max-height: 175mm; object-fit: contain; }
 }
+
+/* Acceso del editor (GitHub Pages) */
+.login-form { display: flex; flex-direction: column; gap: 12px; }
+.login-form p { margin: 0; }
+.login-help { font-size: 13px; color: var(--text-2); }
+.login-help summary { cursor: pointer; color: var(--accent); }
+.login-help ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; }

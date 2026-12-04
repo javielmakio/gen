@@ -17,7 +17,26 @@ Los módulos ES necesitan un servidor: abrir `index.html` con doble clic (`file:
 
 Atajo: `http://localhost:8080/?demo` crea directamente el árbol de demostración.
 
-## Modo publicado (vitrina)
+## Página pública en GitHub Pages
+
+Dirección: **https://javielmakio.github.io/gen/**
+
+**Activarla (una sola vez):**
+
+1. En GitHub, abre el repositorio y entra en **Settings → Pages**.
+2. En **Source** elige **Deploy from a branch**.
+3. Selecciona la rama `claude/brave-johnson-ch0ck8` y la carpeta `/ (root)`, y guarda.
+
+**Cómo funciona:**
+
+- Cualquiera que abra la dirección ve el árbol en **solo lectura**. No necesita cuenta.
+- El árbol vive en el repositorio: `data/arbol.json` y `data/fotos/<id>.jpg`.
+- **Editor:** pulsa el candado 🔒 y pega un *fine-grained token* de GitHub. El token debe tener acceso solo a este repositorio y el permiso **Contents: Read and write**.
+- GitHub verifica el token. Sin permiso de escritura en el repositorio no se puede guardar nada.
+- Cada tanda de cambios se guarda como **un commit**. La página publicada se actualiza en aproximadamente 1 minuto.
+- La configuración (repositorio y rama) está en `js/config.js`.
+
+## Modo publicado en claude.ai (vitrina)
 
 Publicada como artefacto de claude.ai, la app usa un único árbol compartido
 en la nube (`js/storage/claudeDb.js`):

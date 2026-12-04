@@ -1,18 +1,26 @@
 /**
  * main.js — Punto de entrada. Elige el adaptador de almacenamiento y arranca la app.
  *
- * Dos modos:
+ * Tres modos:
  *  · Local (abriendo la carpeta con un servidor): cada navegador guarda sus
  *    propios árboles en IndexedDB.
  *  · Publicado (artefacto de claude.ai, existe `window.claude.use`): un único
  *    árbol compartido en la nube. Solo la persona dueña del artefacto puede
  *    editar (lo verifica el servidor); el resto lo ve en modo solo lectura y
  *    recibe los cambios en vivo.
+ *  · GitHub Pages (<usuario>.github.io/<repo>/): página pública. Todos ven el
+ *    árbol (data/arbol.json); solo quien entra con un token de GitHub con
+ *    permiso de escritura en el repositorio puede editar (cada guardado es un
+ *    commit). Ver js/storage/github.js y js/config.js.
  */
 import { App } from './ui/app.js';
 import { IndexedDBAdapter } from './storage/indexeddb.js';
 import { MemoryAdapter } from './storage/adapter.js';
 import { ClaudeDbAdapter } from './storage/claudeDb.js';
+import { GitHubAdapter } from './storage/github.js';
+import { isGitHubPages, githubRepo } from './config.js';
+import { openLoginDialog, getSavedToken, clearToken } from './ui/login.js';
+import { toast } from './ui/components.js';
 import { downloadBlob, html } from './utils/dom.js';
 
 const root = document.getElementById('app');
@@ -57,6 +65,46 @@ async function startShared() {
   return app;
 }
 
+async function startGitHub() {
+  const cfg = githubRepo();
+  let token = getSavedToken();
+  let login = '';
+  if (token) {
+    try {
+      login = await GitHubAdapter.verifyToken(cfg, token);
+    } catch (err) {
+      console.warn(err);
+      if (err.status === 401 || err.status === 403 || err.status === 404) clearToken();
+      token = null;
+      toast(`No se pudo entrar como editor: ${err.message}`, { type: 'error', duration: 7000 });
+    }
+  }
+  const adapter = new GitHubAdapter(cfg, token);
+  adapter.savedLabel = 'Guardado en GitHub';
+  const app = new App(root, adapter, {
+    shared: true,
+    canEdit: !!token,
+    canPrint: true,
+    editorName: login,
+    onLogin: () => openLoginDialog(cfg, () => location.reload()),
+    onLogout: async () => {
+      try {
+        await adapter.flushNow();
+      } catch { /* se informa en la barra */ }
+      clearToken();
+      location.reload();
+    },
+  });
+  try {
+    await app.start();
+    if (token) toast(`Modo editor: ${login}. Los cambios se publican en GitHub (tardan ~1 minuto en verse en la página).`, { type: 'success', duration: 6000 });
+  } catch (err) {
+    console.error(err);
+    gate('No se pudo cargar el árbol', err.message);
+  }
+  return app;
+}
+
 /** Dentro de un iframe, el puente de claude.ai puede tardar un instante en aparecer. */
 async function hasClaudeBridge() {
   const ok = () => typeof window.claude?.use === 'function';
@@ -68,6 +116,8 @@ async function hasClaudeBridge() {
 let app;
 if (await hasClaudeBridge()) {
   app = await startShared();
+} else if (isGitHubPages()) {
+  app = await startGitHub();
 } else {
   app = new App(root, await pickLocalAdapter());
   app.start();

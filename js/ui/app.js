@@ -50,6 +50,18 @@ export class App {
     this.shared = !!opts.shared;
     this.canEdit = opts.canEdit ?? true;
     this.saveFile = opts.saveFile || downloadBlob;
+    this.canPrint = opts.canPrint ?? !this.shared; // el marco de claude.ai no permite imprimir
+    this.onLogin = opts.onLogin || null; // muestra "Entrar como editor" a quien solo ve
+    this.onLogout = opts.onLogout || null; // muestra "Salir del modo editor"
+    this.editorName = opts.editorName || '';
+    this._saveSeq = 0;
+    window.addEventListener('beforeunload', (e) => {
+      if (this.adapter.hasPending) {
+        this.adapter.flushNow?.();
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
     this.store = null;
     this.meta = null;
     this.layout = null;
@@ -211,15 +223,18 @@ export class App {
   _onStoreChange({ diff, label }) {
     if (diff) {
       const treeId = this.meta.id;
+      const seq = ++this._saveSeq;
       this._setSaveState('saving');
-      this.saving = this.saving
-        .then(() => this.adapter.applyChanges(treeId, diff))
-        .then(() => this._setSaveState('saved'))
+      // Adaptadores "batched" (GitHub) agrupan los cambios ellos mismos.
+      this.saving = this.adapter.batched ? this.adapter.applyChanges(treeId, diff) : this.saving.then(() => this.adapter.applyChanges(treeId, diff));
+      this.saving
+        .then(() => seq === this._saveSeq && this._setSaveState('saved'))
         .catch((err) => {
           console.error(err);
           this._setSaveState('error');
-          toast('Error al guardar en el navegador: ' + err.message, { type: 'error', duration: 8000 });
+          toast('Error al guardar: ' + err.message, { type: 'error', duration: 8000 });
         });
+      if (this.adapter.batched) this.saving = this.saving.catch(() => {});
     }
     // La persona principal debe existir y estar visible.
     if (!this.store.graph.has(this.meta.homePersonId)) this.meta.homePersonId = this.store.graph.persons[0]?.id || null;
@@ -248,7 +263,7 @@ export class App {
       elx.textContent = 'Solo lectura';
       return;
     }
-    elx.textContent = s === 'saving' ? 'Guardando…' : s === 'error' ? 'Error al guardar' : this.shared ? 'Guardado en la nube' : this.adapter.persistent ? 'Guardado' : 'Sin guardar (modo privado)';
+    elx.textContent = s === 'saving' ? 'Guardando…' : s === 'error' ? 'Error al guardar' : this.shared ? this.adapter.savedLabel || 'Guardado en la nube' : this.adapter.persistent ? 'Guardado' : 'Sin guardar (modo privado)';
   }
 
   /** Guarda una foto (reducida) y devuelve su id. */
@@ -295,7 +310,7 @@ export class App {
           </div>` : ''}
           <button type="button" class="btn btn-ghost btn-sm hide-sm" data-act="export">${icon('download', 16)}<span>Exportar</span></button>
           <button type="button" class="icon-btn" data-act="more" title="Más opciones">${icon('more')}</button>
-          ${this.canEdit ? html`<button type="button" class="btn btn-primary" data-act="add">${icon('plus', 17)}<span class="hide-xs">Agregar familiar</span></button>` : html`<span class="ro-badge" title="Puedes explorar el árbol, pero no modificarlo">${icon('eye', 15)}<span class="hide-xs">Solo lectura</span></span>`}
+          ${this.canEdit ? html`<button type="button" class="btn btn-primary" data-act="add">${icon('plus', 17)}<span class="hide-xs">Agregar familiar</span></button>` : html`<span class="ro-badge" title="Puedes explorar el árbol, pero no modificarlo">${icon('eye', 15)}<span class="hide-xs">Solo lectura</span></span>${this.onLogin ? html`<button type="button" class="icon-btn" data-act="login" title="Entrar como editor">${icon('lock', 17)}</button>` : ''}`}
         </div>
       </header>
       <div class="main">
@@ -401,7 +416,7 @@ export class App {
     const empty = this.store.graph.persons.length === 0;
     this.dom.empty.hidden = !empty;
     if (empty && !this.canEdit) {
-      this.dom.empty.innerHTML = String(html`<div class="empty-card">${icon('tree', 34)}<h3>Árbol en construcción</h3><p class="muted">Todavía no hay familiares publicados. Vuelve pronto: los cambios aparecerán aquí automáticamente.</p></div>`);
+      this.dom.empty.innerHTML = String(html`<div class="empty-card">${icon('tree', 34)}<h3>Árbol en construcción</h3><p class="muted">Todavía no hay familiares publicados. ¡Vuelve pronto!</p></div>`);
     } else if (empty) {
       this.dom.empty.innerHTML = String(html`<div class="empty-card">${icon('tree', 34)}<h3>Tu árbol está vacío</h3><p class="muted">Agrega a la primera persona para empezar a construir la familia.</p><button type="button" class="btn btn-primary" data-act="add">${icon('plus', 16)} Agregar la primera persona</button>
         ${this.shared ? html`<div class="empty-alt"><button type="button" class="btn btn-ghost btn-sm" data-act="load-demo">${icon('wand', 15)} Cargar ejemplo</button><button type="button" class="btn btn-ghost btn-sm" data-act="import">${icon('upload', 15)} Importar copia (JSON)</button></div>` : ''}</div>`);
@@ -741,6 +756,8 @@ export class App {
         return this._updateOverviewBtn();
       case 'home-screen':
         return this.shared ? null : this.showWelcome();
+      case 'login':
+        return this.onLogin?.();
       case 'load-demo':
         return this.createDemo();
       case 'import':
@@ -766,7 +783,7 @@ export class App {
       { label: 'Imagen PNG', icon: 'image', onClick: () => this.exportAs('png') },
       { label: 'Documento PDF', icon: 'file', onClick: () => this.exportAs('pdf') },
       { label: 'Imagen vectorial SVG', icon: 'image', onClick: () => this.exportAs('svg') },
-      ...(this.shared ? [] : [{ label: 'Imprimir', icon: 'printer', onClick: () => this.exportAs('print') }]),
+      ...(!this.canPrint ? [] : [{ label: 'Imprimir', icon: 'printer', onClick: () => this.exportAs('print') }]),
       ...(this.canEdit
         ? ['sep', { header: 'Datos' },
           { label: 'Copia de seguridad completa (JSON + fotos)', icon: 'fileJson', onClick: () => this.exportBackup(true) },
@@ -791,6 +808,8 @@ export class App {
       { label: this.prefs.clickOpens ? '✓ Clic abre la ficha' : 'Clic abre la ficha', icon: 'settings', onClick: () => { this.prefs.clickOpens = !this.prefs.clickOpens; this._savePrefs(); toast(this.prefs.clickOpens ? 'Un clic abrirá la ficha completa.' : 'Un clic solo selecciona; doble clic abre la ficha.'); } },
       { label: 'Leyenda y atajos', icon: 'info', onClick: () => this._showLegend() },
       ...(this.shared ? [] : ['sep', { label: 'Volver al inicio', icon: 'home', onClick: () => this.showWelcome() }]),
+      ...(this.onLogin && !ed ? ['sep', { label: 'Entrar como editor', icon: 'lock', onClick: () => this.onLogin() }] : []),
+      ...(this.onLogout && ed ? ['sep', { header: this.editorName ? `Editor: ${this.editorName}` : 'Modo editor' }, { label: 'Salir del modo editor', icon: 'logout', onClick: () => this.onLogout() }] : []),
     ]);
   }
 
