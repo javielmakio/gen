@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:08:09.980Z",
+ "exportedAt": "2026-12-04T18:46:09.677Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -27,6 +27,23 @@
     "lng": -75.04174,
     "q": "florencia, caldas, colombia"
    },
+   "livePlace": "FLORENCIA, CALDAS",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 5.52465,
+    "lng": -75.04174,
+    "q": "florencia, caldas, colombia"
+   },
+   "books": [
+    {
+     "id": "b_d644288d-2562-4bd2-9ed6-e27d3335ca75",
+     "title": "MARIA PEREZ - AMOR LUCHA Y PERSEVERANCIA",
+     "year": 2022,
+     "description": "",
+     "fileId": null,
+     "url": "https://itga.com.co/complementos/document/MARIA%20PEREZ.pdf#toolbar=0"
+    }
+   ],
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -38,8 +55,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T17:52:09.385Z",
-   "updatedAt": "2026-12-04T17:54:12.907Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:33:07.899Z",
+   "rev": 5
   },
   {
    "id": "p_08af0d50-bddc-49b9-8fac-210323f87cb2",
@@ -58,6 +75,19 @@
     "lng": -75.04174,
     "q": "florencia, caldas, colombia"
    },
+   "livePlace": "",
+   "liveCountry": "",
+   "liveGeo": null,
+   "books": [
+    {
+     "id": "b_020622ea-f15f-4d7a-b0e2-aadaaa3769a0",
+     "title": "LIBARDO GIRALDO",
+     "year": 2020,
+     "description": "",
+     "fileId": null,
+     "url": "https://itga.com.co/complementos/document/LIBARDO%20GIRALDO.pdf#toolbar=0"
+    }
+   ],
    "deceased": true,
    "deathYear": 2023,
    "deathMonth": 10,
@@ -69,8 +99,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T17:53:27.251Z",
-   "updatedAt": "2026-12-04T17:54:12.907Z",
-   "rev": 2
+   "updatedAt": "2026-12-04T18:33:44.590Z",
+   "rev": 3
   },
   {
    "id": "p_bd7fc71c-9658-4cc2-84c5-0df40fcf1b9f",
@@ -84,7 +114,19 @@
    "birthDay": 27,
    "birthPlace": "FLORENCIA, CALDAS",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 5.52465,
+    "lng": -75.04174,
+    "q": "florencia, caldas, colombia"
+   },
+   "livePlace": "EL COLEGIO, CUNDINAMARCA",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.58026,
+    "lng": -74.44237,
+    "q": "el colegio, cundinamarca, colombia"
+   },
+   "books": [],
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -96,8 +138,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:02:04.869Z",
-   "updatedAt": "2026-12-04T18:02:04.869Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:19:21.270Z",
+   "rev": 5
   },
   {
    "id": "p_d6315747-fbd0-4b9f-a021-260515aa3d0a",
@@ -116,6 +158,10 @@
     "lng": -72.90881,
     "q": "colombia"
    },
+   "livePlace": "",
+   "liveCountry": "",
+   "liveGeo": null,
+   "books": [],
    "deceased": true,
    "deathYear": 2006,
    "deathMonth": 12,
@@ -129,6 +175,592 @@
    "createdAt": "2026-12-04T18:07:50.230Z",
    "updatedAt": "2026-12-04T18:08:07.478Z",
    "rev": 2
+  },
+  {
+   "id": "p_f34263ac-ce3d-416e-9c8d-ce5b77872e4e",
+   "firstName": "FABIO RAUL",
+   "lastName": "CASTRO",
+   "lastName2": "CASTRO",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1930,
+   "birthMonth": 5,
+   "birthDay": 10,
+   "birthPlace": "",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.09992,
+    "lng": -72.90881,
+    "q": "colombia"
+   },
+   "livePlace": "",
+   "liveCountry": "",
+   "liveGeo": null,
+   "books": [],
+   "deceased": true,
+   "deathYear": 2013,
+   "deathMonth": 11,
+   "deathDay": 10,
+   "deathPlace": "Bogotá",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:11:49.874Z",
+   "updatedAt": "2026-12-04T18:18:40.568Z",
+   "rev": 2
+  },
+  {
+   "id": "p_a22adca6-513f-4f07-9fa3-ce3808369dcb",
+   "firstName": "SOCRATES",
+   "lastName": "CARDONA",
+   "lastName2": "GIRALDO",
+   "nickname": "Socra",
+   "gender": "M",
+   "birthYear": 1974,
+   "birthMonth": 3,
+   "birthDay": 15,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "Bogotá",
+   "liveCountry": "",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá"
+   },
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:15:52.531Z",
+   "updatedAt": "2026-12-04T18:21:15.688Z",
+   "rev": 4
+  },
+  {
+   "id": "p_d661b5ef-0067-47b5-94bb-79dd6df990e0",
+   "firstName": "SANDRA BIBIANA",
+   "lastName": "DIAZ",
+   "lastName2": "FORERO",
+   "nickname": "",
+   "gender": "F",
+   "birthYear": 1976,
+   "birthMonth": 9,
+   "birthDay": 14,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:17:48.000Z",
+   "updatedAt": "2026-12-04T18:18:43.086Z",
+   "rev": 3
+  },
+  {
+   "id": "p_81decf51-7a54-4cf5-b7f7-4dd4a0b31038",
+   "firstName": "BIBIANA ANDREA",
+   "lastName": "CARDONA",
+   "lastName2": "DIAZ",
+   "nickname": "",
+   "gender": "F",
+   "birthYear": 1998,
+   "birthMonth": 3,
+   "birthDay": 29,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "BOGOTÁ, D.C.",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, d.c., colombia"
+   },
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:21:03.705Z",
+   "updatedAt": "2026-12-04T18:21:15.688Z",
+   "rev": 3
+  },
+  {
+   "id": "p_b84a2b40-f113-4c76-81f4-269f688cde0e",
+   "firstName": "JESUS SANTIAGO",
+   "lastName": "CARDONA",
+   "lastName2": "DIAZ",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 2005,
+   "birthMonth": 6,
+   "birthDay": 9,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:23:17.465Z",
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
+  },
+  {
+   "id": "p_92cb751e-7cdb-4226-b71c-8bbb2ead8396",
+   "firstName": "JOSE ABAD",
+   "lastName": "GIRALDO",
+   "lastName2": "PEREZ",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1955,
+   "birthMonth": 10,
+   "birthDay": 31,
+   "birthPlace": "FLORENCIA, CALDAS",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 5.52465,
+    "lng": -75.04174,
+    "q": "florencia, caldas, colombia"
+   },
+   "livePlace": "",
+   "liveCountry": "",
+   "liveGeo": null,
+   "books": [
+    {
+     "id": "b_bb0eac58-191c-46b1-9719-d163a7a2cdc6",
+     "title": "JOSE ABADA - LIBREPENSADOR",
+     "year": 2024,
+     "description": "",
+     "fileId": null,
+     "url": "https://itga.com.co/complementos/document/JOSE%20ABAD.pdf#toolbar=0"
+    }
+   ],
+   "deceased": true,
+   "deathYear": 2025,
+   "deathMonth": 10,
+   "deathDay": 18,
+   "deathPlace": "Bogotá",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:26:12.412Z",
+   "updatedAt": "2026-12-04T18:46:03.169Z",
+   "rev": 5
+  },
+  {
+   "id": "p_aa1bd41c-104a-4fb4-b0fd-06e2188af50c",
+   "firstName": "MIRIAM HELENA",
+   "lastName": "CORREDOR",
+   "lastName2": "",
+   "nickname": "",
+   "gender": "F",
+   "birthYear": 1960,
+   "birthMonth": 6,
+   "birthDay": 27,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:27:49.130Z",
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
+  },
+  {
+   "id": "p_7664fca2-c564-4634-95ad-dc75646db0dd",
+   "firstName": "DAVID NICOLAS",
+   "lastName": "GIRALDO",
+   "lastName2": "CORREDOR",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1990,
+   "birthMonth": 4,
+   "birthDay": 11,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:35:07.306Z",
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 4
+  },
+  {
+   "id": "p_aa7319b3-45e9-4bbe-8d9e-e511afcbfa73",
+   "firstName": "WEIRMAR",
+   "lastName": "CARDONA",
+   "lastName2": "GIRALDO",
+   "nickname": "TOTO",
+   "gender": "M",
+   "birthYear": 1975,
+   "birthMonth": 3,
+   "birthDay": 8,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:37:43.205Z",
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
+  },
+  {
+   "id": "p_753e6dd6-4098-45a2-bfd3-e772dd812edc",
+   "firstName": "JAQUELINE",
+   "lastName": "PIQUETERO",
+   "lastName2": "GIRALDO",
+   "nickname": "",
+   "gender": "F",
+   "birthYear": 1989,
+   "birthMonth": 3,
+   "birthDay": 6,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:39:32.626Z",
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 4
+  },
+  {
+   "id": "p_859d8397-12d4-4fc8-bc94-abdb963ae6a0",
+   "firstName": "DEIMAR STEVEN",
+   "lastName": "CARDONA",
+   "lastName2": "PIQUETERO",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1975,
+   "birthMonth": 3,
+   "birthDay": 8,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:40:54.001Z",
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
+  },
+  {
+   "id": "p_39abaf3a-1f33-4804-8499-912c940c27be",
+   "firstName": "DESISY KATHERINE",
+   "lastName": "CUBILLOS",
+   "lastName2": "",
+   "nickname": "",
+   "gender": "F",
+   "birthYear": 1989,
+   "birthMonth": 3,
+   "birthDay": 6,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:41:54.003Z",
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
+  },
+  {
+   "id": "p_1d2ce0cd-8e77-4ada-93e5-d395111fbe1a",
+   "firstName": "JONATHAN",
+   "lastName": "CARDONA",
+   "lastName2": "CUBILLOS",
+   "nickname": "CARS",
+   "gender": "M",
+   "birthYear": 2009,
+   "birthMonth": 6,
+   "birthDay": 23,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:42:49.369Z",
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
+  },
+  {
+   "id": "p_abc135eb-3ee4-4946-bac1-e421115f8fe9",
+   "firstName": "JUAN DIEGO",
+   "lastName": "CARDONA",
+   "lastName2": "CUBILLOS",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 2021,
+   "birthMonth": 4,
+   "birthDay": 23,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:43:41.284Z",
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 3
+  },
+  {
+   "id": "p_578eb80b-4ec7-4ff3-9800-670c93500ddb",
+   "firstName": "GISLENY",
+   "lastName": "CARDONA",
+   "lastName2": "GIRALDO",
+   "nickname": "FLACA",
+   "gender": "F",
+   "birthYear": 1977,
+   "birthMonth": 4,
+   "birthDay": 15,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "MEDELLIN",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 6.26973,
+    "lng": -75.60256,
+    "q": "medellin, colombia"
+   },
+   "books": [],
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-04T18:44:34.600Z",
+   "updatedAt": "2026-12-04T18:46:06.455Z",
+   "rev": 4
   }
  ],
  "unions": [
@@ -151,11 +783,76 @@
     "p_bd7fc71c-9658-4cc2-84c5-0df40fcf1b9f",
     "p_d6315747-fbd0-4b9f-a021-260515aa3d0a"
    ],
-   "status": "married",
+   "status": "separated",
    "startYear": null,
    "endYear": null,
    "createdAt": "2026-12-04T18:07:50.230Z",
-   "updatedAt": "2026-12-04T18:07:50.230Z",
+   "updatedAt": "2026-12-04T18:09:55.586Z",
+   "rev": 2
+  },
+  {
+   "id": "u_76f5f79e-784c-40e5-b167-d5bd50771d9b",
+   "partners": [
+    "p_bd7fc71c-9658-4cc2-84c5-0df40fcf1b9f",
+    "p_f34263ac-ce3d-416e-9c8d-ce5b77872e4e"
+   ],
+   "status": "widowed",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-04T18:11:49.874Z",
+   "updatedAt": "2026-12-04T18:11:49.874Z",
+   "rev": 1
+  },
+  {
+   "id": "u_28c9bc3d-84f4-4060-af1c-5e7386e0fc7b",
+   "partners": [
+    "p_a22adca6-513f-4f07-9fa3-ce3808369dcb",
+    "p_d661b5ef-0067-47b5-94bb-79dd6df990e0"
+   ],
+   "status": "married",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-04T18:17:48.000Z",
+   "updatedAt": "2026-12-04T18:17:48.000Z",
+   "rev": 1
+  },
+  {
+   "id": "u_330f70bd-5bf7-4353-80ad-0ed11d4c8166",
+   "partners": [
+    "p_92cb751e-7cdb-4226-b71c-8bbb2ead8396",
+    "p_aa1bd41c-104a-4fb4-b0fd-06e2188af50c"
+   ],
+   "status": "married",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-04T18:27:49.130Z",
+   "updatedAt": "2026-12-04T18:27:49.130Z",
+   "rev": 1
+  },
+  {
+   "id": "u_60987233-0a34-4acb-8447-06a340f481a7",
+   "partners": [
+    "p_aa7319b3-45e9-4bbe-8d9e-e511afcbfa73",
+    "p_753e6dd6-4098-45a2-bfd3-e772dd812edc"
+   ],
+   "status": "separated",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-04T18:39:32.626Z",
+   "updatedAt": "2026-12-04T18:39:32.626Z",
+   "rev": 1
+  },
+  {
+   "id": "u_a4b44c00-3042-4e4c-b9d7-e867ad8bcdd0",
+   "partners": [
+    "p_aa7319b3-45e9-4bbe-8d9e-e511afcbfa73",
+    "p_39abaf3a-1f33-4804-8499-912c940c27be"
+   ],
+   "status": "partner",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-04T18:41:54.003Z",
+   "updatedAt": "2026-12-04T18:41:54.003Z",
    "rev": 1
   }
  ],
@@ -167,6 +864,96 @@
    "kind": "biological",
    "createdAt": "2026-12-04T18:02:04.870Z",
    "updatedAt": "2026-12-04T18:02:04.870Z",
+   "rev": 1
+  },
+  {
+   "id": "l_d95ed7e6-83fe-4bd4-bac4-f0ea67725708",
+   "unionId": "u_d35c56df-ccb9-40da-adee-81e36ab692b6",
+   "childId": "p_a22adca6-513f-4f07-9fa3-ce3808369dcb",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:15:52.531Z",
+   "updatedAt": "2026-12-04T18:15:52.531Z",
+   "rev": 1
+  },
+  {
+   "id": "l_80500fbc-8b1f-45d6-b57b-dd08edc93c64",
+   "unionId": "u_28c9bc3d-84f4-4060-af1c-5e7386e0fc7b",
+   "childId": "p_81decf51-7a54-4cf5-b7f7-4dd4a0b31038",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:21:03.705Z",
+   "updatedAt": "2026-12-04T18:21:03.705Z",
+   "rev": 1
+  },
+  {
+   "id": "l_72f2eb84-ada7-412b-a372-1ce591d82de3",
+   "unionId": "u_28c9bc3d-84f4-4060-af1c-5e7386e0fc7b",
+   "childId": "p_b84a2b40-f113-4c76-81f4-269f688cde0e",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:23:17.465Z",
+   "updatedAt": "2026-12-04T18:23:17.465Z",
+   "rev": 1
+  },
+  {
+   "id": "l_8ae5b040-fdf5-428f-a3b0-86acd568e71e",
+   "unionId": "u_7fd2455d-7e0c-4823-b1c1-193f1a8bd19a",
+   "childId": "p_92cb751e-7cdb-4226-b71c-8bbb2ead8396",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:26:12.412Z",
+   "updatedAt": "2026-12-04T18:26:12.412Z",
+   "rev": 1
+  },
+  {
+   "id": "l_caf66b1f-760e-4107-8c32-aeb6d2fca023",
+   "unionId": "u_330f70bd-5bf7-4353-80ad-0ed11d4c8166",
+   "childId": "p_7664fca2-c564-4634-95ad-dc75646db0dd",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:35:07.307Z",
+   "updatedAt": "2026-12-04T18:35:07.307Z",
+   "rev": 1
+  },
+  {
+   "id": "l_fc305649-241a-4597-929d-dcd642870d80",
+   "unionId": "u_d35c56df-ccb9-40da-adee-81e36ab692b6",
+   "childId": "p_aa7319b3-45e9-4bbe-8d9e-e511afcbfa73",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:37:43.205Z",
+   "updatedAt": "2026-12-04T18:37:43.205Z",
+   "rev": 1
+  },
+  {
+   "id": "l_c872229d-a311-47f7-a9b4-9914a0ec2d0e",
+   "unionId": "u_60987233-0a34-4acb-8447-06a340f481a7",
+   "childId": "p_859d8397-12d4-4fc8-bc94-abdb963ae6a0",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:40:54.001Z",
+   "updatedAt": "2026-12-04T18:40:54.001Z",
+   "rev": 1
+  },
+  {
+   "id": "l_c3e2201b-9548-43e3-a6f2-b16fbc0ee691",
+   "unionId": "u_a4b44c00-3042-4e4c-b9d7-e867ad8bcdd0",
+   "childId": "p_1d2ce0cd-8e77-4ada-93e5-d395111fbe1a",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:42:49.370Z",
+   "updatedAt": "2026-12-04T18:42:49.370Z",
+   "rev": 1
+  },
+  {
+   "id": "l_04d62200-3de9-4fc1-b49c-ed1e2f980b9e",
+   "unionId": "u_a4b44c00-3042-4e4c-b9d7-e867ad8bcdd0",
+   "childId": "p_abc135eb-3ee4-4946-bac1-e421115f8fe9",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:43:41.284Z",
+   "updatedAt": "2026-12-04T18:43:41.284Z",
+   "rev": 1
+  },
+  {
+   "id": "l_35f34b19-659f-4b9b-a111-3021a2b5767d",
+   "unionId": "u_d35c56df-ccb9-40da-adee-81e36ab692b6",
+   "childId": "p_578eb80b-4ec7-4ff3-9800-670c93500ddb",
+   "kind": "biological",
+   "createdAt": "2026-12-04T18:44:34.600Z",
+   "updatedAt": "2026-12-04T18:44:34.600Z",
    "rev": 1
   }
  ]
