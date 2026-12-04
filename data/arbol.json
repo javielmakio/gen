@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:07:52.733Z",
+ "exportedAt": "2026-12-04T18:08:09.980Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -111,7 +111,11 @@
    "birthDay": 19,
    "birthPlace": "",
    "birthCountry": "Colombia",
-   "birthGeo": null,
+   "birthGeo": {
+    "lat": 4.09992,
+    "lng": -72.90881,
+    "q": "colombia"
+   },
    "deceased": true,
    "deathYear": 2006,
    "deathMonth": 12,
@@ -123,8 +127,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:07:50.230Z",
-   "updatedAt": "2026-12-04T18:07:50.230Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T18:08:07.478Z",
+   "rev": 2
   }
  ],
  "unions": [
