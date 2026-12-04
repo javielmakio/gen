@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T17:44:04.678Z",
+ "exportedAt": "2026-12-04T17:44:08.563Z",
  "tree": {
   "id": "main",
   "name": "Familia Fernández Ruiz (demostración)",
@@ -35,33 +35,6 @@
    "pos": null,
    "createdAt": "2026-12-04T17:43:44.133Z",
    "updatedAt": "2026-12-04T17:43:44.133Z",
-   "rev": 1
-  },
-  {
-   "id": "p_7b7b0329-e9aa-488e-82d0-736c0bdfd895",
-   "firstName": "Carmen",
-   "lastName": "López",
-   "lastName2": "Vidal",
-   "nickname": "",
-   "gender": "F",
-   "birthYear": 1866,
-   "birthMonth": 6,
-   "birthDay": 22,
-   "birthPlace": "Toledo",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": true,
-   "deathYear": 1940,
-   "deathMonth": 7,
-   "deathDay": 17,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "Conocida por sus recetas de mazapán.",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:43:44.134Z",
-   "updatedAt": "2026-12-04T17:43:44.134Z",
    "rev": 1
   },
   {
@@ -1143,48 +1116,20 @@
    "createdAt": "2026-12-04T17:43:44.134Z",
    "updatedAt": "2026-12-04T17:43:44.134Z",
    "rev": 1
-  },
-  {
-   "id": "p_21a97941-af2b-451b-843a-71c5ee9db0e6",
-   "firstName": "Valeria",
-   "lastName": "Gómez",
-   "lastName2": "Fernández",
-   "nickname": "",
-   "gender": "F",
-   "birthYear": 2022,
-   "birthMonth": 1,
-   "birthDay": 25,
-   "birthPlace": "Madrid",
-   "birthCountry": "España",
-   "birthGeo": null,
-   "deceased": false,
-   "deathYear": null,
-   "deathMonth": null,
-   "deathDay": null,
-   "deathPlace": "",
-   "occupation": "",
-   "description": "",
-   "photoId": null,
-   "archived": false,
-   "pos": null,
-   "createdAt": "2026-12-04T17:43:44.134Z",
-   "updatedAt": "2026-12-04T17:43:44.134Z",
-   "rev": 1
   }
  ],
  "unions": [
   {
    "id": "u_95acda36-421d-4207-a485-6210fcdf0517",
    "partners": [
-    "p_764640e2-5df9-4de9-baf2-e7a311989678",
-    "p_7b7b0329-e9aa-488e-82d0-736c0bdfd895"
+    "p_764640e2-5df9-4de9-baf2-e7a311989678"
    ],
    "status": "married",
    "startYear": 1890,
    "endYear": null,
    "createdAt": "2026-12-04T17:43:44.134Z",
-   "updatedAt": "2026-12-04T17:43:44.134Z",
-   "rev": 1
+   "updatedAt": "2026-12-04T17:44:08.104Z",
+   "rev": 2
   },
   {
    "id": "u_bd28be29-dd38-4bad-8150-af7fcf3d63c0",
@@ -1631,15 +1576,6 @@
    "id": "l_1799548b-360a-4602-80c1-4c9a7a30e3db",
    "unionId": "u_745b822e-0c61-461c-ba7e-fe3164de7889",
    "childId": "p_15c29206-1876-4d9d-ba9d-bf2c8f7c3b19",
-   "kind": "biological",
-   "createdAt": "2026-12-04T17:43:44.134Z",
-   "updatedAt": "2026-12-04T17:43:44.134Z",
-   "rev": 1
-  },
-  {
-   "id": "l_9e0c15dd-bfdc-4d10-903a-3ad0277d66a8",
-   "unionId": "u_80832cb0-26f9-4424-b6d8-e544e8387cb9",
-   "childId": "p_21a97941-af2b-451b-843a-71c5ee9db0e6",
    "kind": "biological",
    "createdAt": "2026-12-04T17:43:44.134Z",
    "updatedAt": "2026-12-04T17:43:44.134Z",
