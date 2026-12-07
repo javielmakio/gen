@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-07T02:43:09.504Z",
+ "exportedAt": "2026-12-07T02:43:22.399Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -868,7 +868,7 @@
   },
   {
    "id": "p_188f460d-2567-4644-a75d-78b746903fa6",
-   "firstName": "LUISA FELIPE",
+   "firstName": "LUIS FELIPE",
    "lastName": "AVENDAÑO",
    "lastName2": "CARDONA",
    "nickname": "",
@@ -896,8 +896,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-07T02:43:06.999Z",
-   "updatedAt": "2026-12-07T02:43:06.999Z",
-   "rev": 1
+   "updatedAt": "2026-12-07T02:43:19.892Z",
+   "rev": 2
   }
  ],
  "unions": [
