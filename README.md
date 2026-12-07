@@ -56,7 +56,8 @@ en la nube (`js/storage/claudeDb.js`):
   - El árbol atenúa a quien no cumple el filtro, y el mapa solo muestra a quien lo cumple.
 - **Dónde vive:** la ficha de cada persona viva tiene "Vive en" (pueblo o ciudad, y país). La casilla se oculta si la persona falleció.
 - **Recortar la foto** (`js/ui/cropper.js`): al subir una foto se abre un recorte cuadrado con un círculo guía. Se arrastra para mover, se acerca con la barra, la rueda o pellizcando, y se puede girar 90°.
-- **Fotos grandes:** 72 px en las tarjetas y 120 px en la ficha y el panel lateral. Al tocarlas se ven en grande. Se guardan a 800 px para que se vean nítidas.
+- **Tarjetas verticales:** foto arriba (84 px) sobre una banda con el color de la generación, y los datos debajo, centrados. Paleta viva y contrastada por generación, también en el fondo de cada fila.
+- **Fotos grandes:** en las tarjetas y 120 px en la ficha y el panel lateral. Al tocarlas se ven en grande. Se guardan a 800 px para que se vean nítidas.
 - **Equipo de fútbol:** se escribe o se elige de una lista (equipos colombianos, españoles y otros, más los ya usados en el árbol). Aparece con ⚽ en la ficha y como etiqueta en **Filtrar**.
 - **Número de contacto** (solo personas vivas): en la ficha se puede pulsar para llamar, o usar el botón **WhatsApp** (necesita el indicativo del país, p. ej. +57). Es visible para cualquiera que abra la página.
 - **Mapa** (`js/ui/mapView.js`): con Leaflet y OpenStreetMap. Tiene dos mapas que se cambian con un selector arriba:

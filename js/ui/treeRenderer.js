@@ -10,9 +10,13 @@ import { generationLabel } from '../core/kinship.js';
 import { escapeHtml as esc } from '../utils/dom.js';
 
 const { CARD_W: W, CARD_H: H, ROW_GAP, ROW_H } = LAYOUT;
+const BAND = 46; // alto de la banda de color de la generación en la tarjeta
 
-/** Paleta sobria para distinguir generaciones. */
-export const GEN_COLORS = ['#a0715a', '#b8913f', '#6f9a5d', '#4f8aa3', '#6d6ab0', '#a3608a', '#5f8f8a', '#9a7b4f'];
+/**
+ * Paleta viva y contrastada para distinguir generaciones (sin morado, que
+ * se reserva para la cruz de los fallecidos). Colores vecinos muy distintos.
+ */
+export const GEN_COLORS = ['#e53935', '#1e88e5', '#43a047', '#fb8c00', '#d81b60', '#00acc1', '#fdd835', '#6d4c41'];
 export const genColor = (gen) => GEN_COLORS[(((gen - 1) % GEN_COLORS.length) + GEN_COLORS.length) % GEN_COLORS.length];
 
 /** Número de generación: Gen 1 = la generación más antigua registrada. */
@@ -22,10 +26,10 @@ export function genNumber(layout, level) {
 
 export const TREE_CSS = `
 .ft{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-.ft .band{fill:#000;opacity:0}
-.ft .band.alt{opacity:.022}
-.ft .band-label{font-size:12px;font-weight:600;letter-spacing:.08em;fill:#9b9a97;text-transform:uppercase}
-.ft .band-sub{font-size:11px;fill:#b4b3b0}
+.ft .band{opacity:.07}
+.ft .band.alt{opacity:.11}
+.ft .band-label{font-size:22px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.ft .band-sub{font-size:12px;fill:#6f6e69;font-weight:500}
 .ft .edge{fill:none;stroke:#b9b7b0;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 .ft .edge.partner{stroke:#a8a59c;stroke-width:1.6}
 .ft .edge.ended{stroke-dasharray:5 4}
@@ -37,25 +41,26 @@ export const TREE_CSS = `
 .ft .card{fill:#fff;stroke:#e3e2de;stroke-width:1}
 .ft .node.deceased .card{fill:#f8f8f6}
 .ft .node.unknown .card{stroke-dasharray:4 3;stroke:#cfcdc6}
-.ft .gen-strip{opacity:.9}
+.ft .gen-edge{fill:none;stroke-width:1.5;stroke-opacity:.55}
+.ft .avatar-ring{fill:#fff}
 .ft .avatar-bg{fill:#f1f0ec}
 .ft .node.deceased .avatar-img{filter:grayscale(1)}
 .ft .dec-ring{fill:none;stroke:#7c3aed;stroke-width:3}
 .ft .dec-badge circle{fill:#7c3aed;stroke:#fff;stroke-width:2.5}
 .ft .dec-badge rect{fill:#fff}
-.ft .avatar-txt{font-size:20px;font-weight:600;fill:#8a8780;text-anchor:middle;dominant-baseline:central}
-.ft .name{font-size:13.5px;font-weight:600;fill:#2f2e2b}
-.ft .line2{font-size:12px;fill:#6f6e69}
-.ft .line3{font-size:11.5px;fill:#8f8d87}
-.ft .line4{font-size:11px;fill:#a3a19b;font-style:italic}
+.ft .avatar-txt{font-size:24px;font-weight:600;fill:#8a8780;text-anchor:middle;dominant-baseline:central}
+.ft .name{font-size:13.5px;font-weight:700;fill:#22211f;text-anchor:middle}
+.ft .line2{font-size:12px;fill:#55534e;text-anchor:middle}
+.ft .line3{font-size:11.5px;fill:#7a7872;text-anchor:middle}
+.ft .line4{font-size:11px;fill:#a3a19b;font-style:italic;text-anchor:middle}
 .ft .node.unknown .name{fill:#8f8d87;font-style:italic}
-.ft .badge-dot{fill:#e0a33a}
-.ft .home-badge{fill:#2f6feb}
-.ft .home-star{fill:#fff;font-size:10px;text-anchor:middle;dominant-baseline:central}
+.ft .badge-dot{fill:#fff;stroke:#e0a33a;stroke-width:3}
+.ft .home-badge{fill:#fff;stroke:#2f6feb;stroke-width:2}
+.ft .home-star{fill:#2f6feb;font-size:13px;text-anchor:middle;dominant-baseline:central}
 .ft .toggle rect{fill:#fff;stroke:#d6d4ce}
 .ft .toggle text{font-size:10.5px;font-weight:600;fill:#6f6e69;text-anchor:middle;dominant-baseline:central}
-.ft .node.selected .card{stroke:#2f6feb;stroke-width:2}
-.ft .node.match .card{stroke:#e0a33a;stroke-width:2}
+.ft .node.selected .gen-edge{stroke:#2f6feb;stroke-width:4;stroke-opacity:1}
+.ft .node.match .gen-edge{stroke:#e0a33a;stroke-width:4;stroke-opacity:1}
 .ft.has-hl .node:not(.hl){opacity:.22}
 .ft.has-hl .edge:not(.hl),.ft.has-hl .anchor:not(.hl),.ft.has-hl .unknown-parents:not(.hl){opacity:.18}
 .ft.has-hl .edge.hl{stroke:#2f6feb;stroke-width:2}
@@ -65,7 +70,7 @@ export const TREE_CSS = `
 .ft .book-badge text{font-size:14px;font-weight:600;dominant-baseline:middle;text-anchor:middle;fill:#8a5208}
 .ft.has-tag .node:not(.tag){opacity:.16}
 .ft.has-tag .edge,.ft.has-tag .anchor,.ft.has-tag .unknown-parents{opacity:.35}
-.ft.has-tag .node.tag .card{stroke:#2f6feb;stroke-width:2}
+.ft.has-tag .node.tag .gen-edge{stroke:#2f6feb;stroke-width:4;stroke-opacity:1}
 `;
 
 /* ───────────────────── Medición y recorte de texto ───────────────────── */
@@ -79,6 +84,17 @@ function measure(text, font) {
 }
 const FONT = 'Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
 const cache = new Map();
+/** Parte un texto en dos líneas que quepan en `max` (la segunda se recorta con "…"). */
+export function wrap2(text, max, font) {
+  if (!text) return ['', ''];
+  if (measure(text, font) <= max) return [text, ''];
+  const words = text.split(/\s+/);
+  let first = words[0];
+  let i = 1;
+  while (i < words.length && measure(`${first} ${words[i]}`, font) <= max) first += ` ${words[i++]}`;
+  if (measure(first, font) > max) return [fit(text, max, font), ''];
+  return [first, fit(words.slice(i).join(' '), max, font)];
+}
 /** Recorta con "…" para que quepa en `max` píxeles. */
 export function fit(text, max, font) {
   if (!text) return '';
@@ -250,21 +266,24 @@ export function renderCard(p, n, opts) {
   if (opts.match) cls.push('match');
   if (opts.filtered) cls.push('filtered');
   const color = genColor(opts.gen);
-  const name = fit(fullName(p), W - 122, `600 13.5px ${FONT}`);
+  const TW = W - 20; // ancho útil del texto
+  const [name1, name2] = wrap2(fullName(p), TW, `700 13.5px ${FONT}`);
   const years = lifespan(p);
   const nick = p.nickname ? `“${p.nickname}”` : '';
-  const line2 = fit([nick, years].filter(Boolean).join(' · ') || (unknown ? 'Datos por completar' : 'Año desconocido'), W - 122, `12px ${FONT}`);
-  const line3 = fit(birthPlaceLabel(p) || p.occupation || '', W - 122, `11.5px ${FONT}`);
-  const line4 = fit(p.description || '', W - 122, `italic 11px ${FONT}`);
+  const line2 = fit([nick, years].filter(Boolean).join(' · ') || (unknown ? 'Datos por completar' : 'Año desconocido'), TW, `12px ${FONT}`);
+  const line3 = fit(birthPlaceLabel(p) || p.occupation || '', TW, `11.5px ${FONT}`);
+  const line4 = fit(p.description || '', TW, `italic 11px ${FONT}`);
   const url = p.photoId && opts.photoUrl ? opts.photoUrl(p.photoId) : null;
 
-  let s = `<g class="${cls.join(' ')}" data-id="${p.id}" transform="translate(${n.x},${n.y})">`;
-  s += `<rect class="card" width="${W}" height="${H}" rx="10"/>`;
-  s += `<rect class="gen-strip" x="10" y="0" width="${W - 20}" height="3" rx="1.5" fill="${color}"/>`;
-  // Foto grande: círculo de 72 px a la izquierda.
-  const R = 36;
-  const cx = 14 + R;
-  const cy = H / 2 + 1;
+  // Tarjeta vertical: banda de color de la generación arriba, foto encima de la banda y datos debajo.
+  let s = `<g class="${cls.join(' ')}" data-id="${p.id}" transform="translate(${n.x},${n.y})" style="--gen:${color}">`;
+  s += `<rect class="card" width="${W}" height="${H}" rx="14"/>`;
+  s += `<path class="gen-band" d="M0,14 a14,14 0 0 1 14,-14 h${W - 28} a14,14 0 0 1 14,14 v${BAND - 14} h-${W} z" fill="${color}"/>`;
+  s += `<rect class="gen-edge" x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="13.5" stroke="${color}"/>`;
+  const R = 42;
+  const cx = W / 2;
+  const cy = BAND + 8;
+  s += `<circle class="avatar-ring" cx="${cx}" cy="${cy}" r="${R + 4}"/>`;
   s += `<circle class="avatar-bg" cx="${cx}" cy="${cy}" r="${R}"/>`;
   if (url) {
     s += `<image class="avatar-img" href="${esc(url)}" x="${cx - R}" y="${cy - R}" width="${R * 2}" height="${R * 2}" clip-path="url(#ft-avatar-clip)" preserveAspectRatio="xMidYMid slice"/>`;
@@ -279,15 +298,16 @@ export function renderCard(p, n, opts) {
     s += `<g class="dec-badge"><title>Fallecido/a</title><circle cx="${bx}" cy="${by}" r="12"/>`
       + `<rect x="${bx - 1.9}" y="${by - 8}" width="3.8" height="16" rx="1"/><rect x="${bx - 6}" y="${by - 4.4}" width="12" height="3.8" rx="1"/></g>`;
   }
-  const tx = cx + R + 12;
-  s += `<text class="name" x="${tx}" y="35">${esc(name)}</text>`;
-  s += `<text class="line2" x="${tx}" y="54">${esc(line2)}${p.deceased && !years.includes('†') ? ' †' : ''}</text>`;
-  if (line3) s += `<text class="line3" x="${tx}" y="72">${esc(line3)}</text>`;
-  if (line4) s += `<text class="line4" x="${tx}" y="89">${esc(line4)}</text>`;
+  let y = cy + R + 22;
+  s += `<text class="name" x="${cx}" y="${y}">${esc(name1)}</text>`;
+  if (name2) s += `<text class="name" x="${cx}" y="${(y += 17)}">${esc(name2)}</text>`;
+  s += `<text class="line2" x="${cx}" y="${(y += 19)}">${esc(line2)}${p.deceased && !years.includes('†') ? ' †' : ''}</text>`;
+  if (line3) s += `<text class="line3" x="${cx}" y="${(y += 17)}">${esc(line3)}</text>`;
+  if (line4 && y < H - 30) s += `<text class="line4" x="${cx}" y="${(y += 16)}">${esc(line4)}</text>`;
   if (opts.homeId === p.id) {
-    s += `<circle class="home-badge" cx="${W - 14}" cy="16" r="8"><title>Persona principal</title></circle><text class="home-star" x="${W - 14}" y="16.5">★</text>`;
+    s += `<circle class="home-badge" cx="${W - 18}" cy="18" r="11"><title>Persona principal</title></circle><text class="home-star" x="${W - 18}" y="18.5">★</text>`;
   } else if (!unknown && isIncomplete(p)) {
-    s += `<circle class="badge-dot" cx="${W - 14}" cy="16" r="3.5"><title>Datos incompletos</title></circle>`;
+    s += `<circle class="badge-dot" cx="${W - 16}" cy="16" r="5"><title>Datos incompletos</title></circle>`;
   }
   if (p.books?.length) {
     const n = p.books.length;
@@ -311,9 +331,10 @@ export function renderBands(layout, bounds, { homeName = '', counts = new Map(),
     const y = levelY(layout, L) - ROW_GAP / 2;
     const gen = genNumber(layout, L);
     const offset = L;
-    s += `<rect class="band${(L - layout.minLevel) % 2 ? ' alt' : ''}" x="${x0}" y="${y}" width="${width}" height="${ROW_H}"/>`;
-    s += `<rect x="${x0 + 24}" y="${y + ROW_GAP / 2 + 10}" width="4" height="${H - 20}" rx="2" fill="${genColor(gen)}"/>`;
-    s += `<text class="band-label" x="${x0 + 40}" y="${y + ROW_GAP / 2 + 34}">Gen ${gen}</text>`;
+    const col = genColor(gen);
+    s += `<rect class="band${(L - layout.minLevel) % 2 ? ' alt' : ''}" x="${x0}" y="${y}" width="${width}" height="${ROW_H}" fill="${col}"/>`;
+    s += `<rect x="${x0 + 22}" y="${y + ROW_GAP / 2 + 6}" width="8" height="${H - 12}" rx="4" fill="${col}"/>`;
+    s += `<text class="band-label" x="${x0 + 42}" y="${y + ROW_GAP / 2 + 34}" fill="${col}">Gen ${gen}</text>`;
     s += `<text class="band-sub" x="${x0 + 40}" y="${y + ROW_GAP / 2 + 52}">${esc(generationLabel(offset))}</text>`;
     const c = counts.get(L);
     if (c) s += `<text class="band-sub" x="${x0 + 40}" y="${y + ROW_GAP / 2 + 68}">${c} ${c === 1 ? 'persona' : 'personas'}</text>`;
