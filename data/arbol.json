@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-07T02:31:43.728Z",
+ "exportedAt": "2026-12-07T02:40:28.543Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -799,6 +799,39 @@
    "createdAt": "2026-12-04T18:44:34.600Z",
    "updatedAt": "2026-12-04T18:46:06.455Z",
    "rev": 4
+  },
+  {
+   "id": "p_c95f1993-1d7b-42c1-b812-c57fcfe4fec4",
+   "firstName": "VICTOR JULIO",
+   "lastName": "AVENDAÑO",
+   "lastName2": "PEREZ",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1969,
+   "birthMonth": 3,
+   "birthDay": 11,
+   "birthPlace": "",
+   "birthCountry": "Colombia",
+   "birthGeo": null,
+   "livePlace": "MEDELLÍN",
+   "liveCountry": "Colombia",
+   "liveGeo": null,
+   "books": [],
+   "team": "Atlético Nacional",
+   "phone": "",
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-07T02:40:26.030Z",
+   "updatedAt": "2026-12-07T02:40:26.030Z",
+   "rev": 1
   }
  ],
  "unions": [
@@ -891,6 +924,19 @@
    "endYear": null,
    "createdAt": "2026-12-04T18:41:54.003Z",
    "updatedAt": "2026-12-04T18:41:54.003Z",
+   "rev": 1
+  },
+  {
+   "id": "u_7dd44a47-086b-4a5f-af5e-ed7bf48ba3ee",
+   "partners": [
+    "p_578eb80b-4ec7-4ff3-9800-670c93500ddb",
+    "p_c95f1993-1d7b-42c1-b812-c57fcfe4fec4"
+   ],
+   "status": "married",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-07T02:40:26.032Z",
+   "updatedAt": "2026-12-07T02:40:26.032Z",
    "rev": 1
   }
  ],
