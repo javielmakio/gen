@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-07T02:47:25.085Z",
+ "exportedAt": "2026-12-07T02:47:37.875Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -822,7 +822,11 @@
    },
    "livePlace": "MEDELLÍN",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 6.26973,
+    "lng": -75.60256,
+    "q": "medellín, colombia"
+   },
    "books": [],
    "team": "Atlético Nacional",
    "phone": "",
@@ -837,8 +841,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-07T02:40:26.030Z",
-   "updatedAt": "2026-12-07T02:47:22.573Z",
-   "rev": 2
+   "updatedAt": "2026-12-07T02:47:35.374Z",
+   "rev": 3
   },
   {
    "id": "p_e3c78225-ac13-44e6-8982-1a97593f044c",
@@ -859,7 +863,11 @@
    },
    "livePlace": "Bogotá",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
    "books": [],
    "team": "Atlético Nacional",
    "phone": "+573125145151",
@@ -874,8 +882,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-07T02:42:03.622Z",
-   "updatedAt": "2026-12-07T02:47:22.574Z",
-   "rev": 2
+   "updatedAt": "2026-12-07T02:47:35.374Z",
+   "rev": 3
   },
   {
    "id": "p_188f460d-2567-4644-a75d-78b746903fa6",
@@ -896,7 +904,11 @@
    },
    "livePlace": "BOGOTÁ, D.C.",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, d.c., colombia"
+   },
    "books": [],
    "team": "Atlético Nacional",
    "phone": "",
@@ -911,8 +923,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-07T02:43:06.999Z",
-   "updatedAt": "2026-12-07T02:47:22.574Z",
-   "rev": 3
+   "updatedAt": "2026-12-07T02:47:35.374Z",
+   "rev": 4
   },
   {
    "id": "p_044a56b9-cc47-4077-b639-eee6f8854f1d",
@@ -933,7 +945,11 @@
    },
    "livePlace": "MEDELLÍN",
    "liveCountry": "Colombia",
-   "liveGeo": null,
+   "liveGeo": {
+    "lat": 6.26973,
+    "lng": -75.60256,
+    "q": "medellín, colombia"
+   },
    "books": [],
    "team": "",
    "phone": "",
@@ -948,8 +964,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-07T02:44:44.586Z",
-   "updatedAt": "2026-12-07T02:47:22.574Z",
-   "rev": 2
+   "updatedAt": "2026-12-07T02:47:35.374Z",
+   "rev": 3
   }
  ],
  "unions": [
