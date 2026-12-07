@@ -762,3 +762,9 @@ button.sp-avatar:hover .avatar, .pm-avatar:hover .avatar { box-shadow: 0 0 0 3px
 .photo-view .modal-body { padding: 0 20px 20px; }
 .pv { margin: 0; display: grid; place-items: center; cursor: zoom-out; }
 .pv img { max-width: 100%; max-height: calc(100vh - 160px); border-radius: 12px; object-fit: contain; box-shadow: var(--shadow); }
+
+/* ── Fallecidos: cruz morada ── */
+.avatar.deceased { box-shadow: 0 0 0 2px #7c3aed; }
+.badge-dec { background: #f1eafe; color: #6d28d9; font-weight: 600; }
+.lg-dec { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #7c3aed; color: #fff; font-size: 14px; font-weight: 700; border: 2px solid #fff; box-shadow: 0 0 0 1px #e4dcf7; }
+.lg-book { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background: #fdf0de; border: 1px solid #f0d3a6; color: #8a5208; font-size: 12.5px; font-weight: 600; white-space: nowrap; }

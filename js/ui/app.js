@@ -1048,7 +1048,8 @@ export class App {
         <div><span class="lg-card dashed"></span><span>Persona sin nombre conocido</span></div>
         <div><span class="lg-dot"></span><span>Datos incompletos</span></div>
         <div><span class="lg-star">★</span><span>Persona principal (referencia de parentescos)</span></div>
-        <div><span class="lg-card gray">†</span><span>Persona fallecida</span></div>
+        <div><span class="lg-dec">✝</span><span>Persona fallecida (cruz morada en la foto)</span></div>
+        <div><span class="lg-book">📖 1</span><span>Tiene libros (ver en su ficha)</span></div>
       </div>
       <h4 class="form-section">Atajos</h4>
       <div class="shortcuts">

@@ -40,6 +40,9 @@ export const TREE_CSS = `
 .ft .gen-strip{opacity:.9}
 .ft .avatar-bg{fill:#f1f0ec}
 .ft .node.deceased .avatar-img{filter:grayscale(1)}
+.ft .dec-ring{fill:none;stroke:#7c3aed;stroke-width:3}
+.ft .dec-badge circle{fill:#7c3aed;stroke:#fff;stroke-width:2.5}
+.ft .dec-badge rect{fill:#fff}
 .ft .avatar-txt{font-size:20px;font-weight:600;fill:#8a8780;text-anchor:middle;dominant-baseline:central}
 .ft .name{font-size:13.5px;font-weight:600;fill:#2f2e2b}
 .ft .line2{font-size:12px;fill:#6f6e69}
@@ -59,7 +62,7 @@ export const TREE_CSS = `
 .ft.has-hl .anchor.hl{fill:#2f6feb}
 .ft .node.filtered,.ft .edge.filtered,.ft .anchor.filtered{display:none}
 .ft .book-badge rect{fill:#fdf0de;stroke:#f0d3a6}
-.ft .book-badge text{font-size:9.5px;font-weight:600;dominant-baseline:middle;text-anchor:middle;fill:#8a5208}
+.ft .book-badge text{font-size:14px;font-weight:600;dominant-baseline:middle;text-anchor:middle;fill:#8a5208}
 .ft.has-tag .node:not(.tag){opacity:.16}
 .ft.has-tag .edge,.ft.has-tag .anchor,.ft.has-tag .unknown-parents{opacity:.35}
 .ft.has-tag .node.tag .card{stroke:#2f6feb;stroke-width:2}
@@ -268,6 +271,14 @@ export function renderCard(p, n, opts) {
   } else {
     s += `<text class="avatar-txt" x="${cx}" y="${cy}">${unknown ? '?' : esc(initials(p))}</text>`;
   }
+  if (p.deceased) {
+    // Fallecido/a: anillo y cruz morada (color del luto) sobre la foto.
+    s += `<circle class="dec-ring" cx="${cx}" cy="${cy}" r="${R + 1}"/>`;
+    const bx = cx + R * 0.72;
+    const by = cy + R * 0.72;
+    s += `<g class="dec-badge"><title>Fallecido/a</title><circle cx="${bx}" cy="${by}" r="12"/>`
+      + `<rect x="${bx - 1.9}" y="${by - 8}" width="3.8" height="16" rx="1"/><rect x="${bx - 6}" y="${by - 4.4}" width="12" height="3.8" rx="1"/></g>`;
+  }
   const tx = cx + R + 12;
   s += `<text class="name" x="${tx}" y="35">${esc(name)}</text>`;
   s += `<text class="line2" x="${tx}" y="54">${esc(line2)}${p.deceased && !years.includes('†') ? ' †' : ''}</text>`;
@@ -280,7 +291,7 @@ export function renderCard(p, n, opts) {
   }
   if (p.books?.length) {
     const n = p.books.length;
-    s += `<g class="book-badge" transform="translate(${W - 46},${H - 8})"><title>${n} ${n === 1 ? 'libro' : 'libros'}</title><rect width="34" height="16" rx="8"/><text x="17" y="8.5">📖 ${n}</text></g>`;
+    s += `<g class="book-badge" transform="translate(${W - 62},${H - 12})"><title>${n} ${n === 1 ? 'libro' : 'libros'}</title><rect width="50" height="24" rx="12"/><text x="25" y="12.5">📖 ${n}</text></g>`;
   }
   if (opts.toggle && opts.interactive) {
     const label = opts.toggle.collapsed ? `+${opts.toggle.count}` : '−';

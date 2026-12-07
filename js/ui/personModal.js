@@ -61,7 +61,7 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
           <div class="pm-badges">
             ${app.meta.homePersonId === p.id ? html`<span class="badge badge-blue">${icon('star', 12)} Persona principal</span>` : ''}
             ${rel && rel.type !== 'none' ? html`<span class="badge">${rel.label} de ${home?.firstName || 'la persona principal'}</span>` : ''}
-            ${p.deceased ? html`<span class="badge badge-gray">Fallecido/a</span>` : ''}
+            ${p.deceased ? html`<span class="badge badge-dec">✝ Fallecido/a</span>` : ''}
             ${isIncomplete(p) ? html`<span class="badge badge-amber">Datos incompletos</span>` : ''}
             ${p.archived ? html`<span class="badge badge-gray">${icon('archive', 12)} Archivado</span>` : ''}
           </div>
