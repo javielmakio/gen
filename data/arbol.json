@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-07T02:56:12.669Z",
+ "exportedAt": "2026-12-07T02:56:32.894Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -1058,15 +1058,15 @@
    "lastName": "ANDREY",
    "lastName2": "",
    "nickname": "",
-   "gender": "",
+   "gender": "M",
    "birthYear": 1973,
    "birthMonth": 3,
    "birthDay": 13,
    "birthPlace": "",
-   "birthCountry": "",
+   "birthCountry": "FRANCIA",
    "birthGeo": null,
    "livePlace": "",
-   "liveCountry": "",
+   "liveCountry": "FRANCIA",
    "liveGeo": null,
    "books": [],
    "team": "",
@@ -1082,8 +1082,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-07T02:54:56.009Z",
-   "updatedAt": "2026-12-07T02:54:56.009Z",
-   "rev": 1
+   "updatedAt": "2026-12-07T02:56:30.389Z",
+   "rev": 2
   },
   {
    "id": "p_d97bf969-c1ab-4f4b-b6a0-2ae38f2d7b0c",
