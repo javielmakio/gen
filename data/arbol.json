@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-07T02:51:38.688Z",
+ "exportedAt": "2026-12-07T02:54:58.526Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -1051,6 +1051,39 @@
    "createdAt": "2026-12-07T02:51:24.563Z",
    "updatedAt": "2026-12-07T02:51:36.177Z",
    "rev": 3
+  },
+  {
+   "id": "p_acbb8c7c-352a-42f9-956a-63e645a02b64",
+   "firstName": "OLIVIER",
+   "lastName": "ANDREY",
+   "lastName2": "",
+   "nickname": "",
+   "gender": "",
+   "birthYear": 1973,
+   "birthMonth": 3,
+   "birthDay": 13,
+   "birthPlace": "",
+   "birthCountry": "",
+   "birthGeo": null,
+   "livePlace": "",
+   "liveCountry": "",
+   "liveGeo": null,
+   "books": [],
+   "team": "",
+   "phone": "",
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-07T02:54:56.009Z",
+   "updatedAt": "2026-12-07T02:54:56.009Z",
+   "rev": 1
   }
  ],
  "unions": [
@@ -1180,6 +1213,19 @@
    "endYear": null,
    "createdAt": "2026-12-07T02:51:24.564Z",
    "updatedAt": "2026-12-07T02:51:24.564Z",
+   "rev": 1
+  },
+  {
+   "id": "u_7fa7074d-e2c6-4160-bfcc-14066cee824a",
+   "partners": [
+    "p_48543293-817c-48a0-bffc-7f4e2b49601a",
+    "p_acbb8c7c-352a-42f9-956a-63e645a02b64"
+   ],
+   "status": "separated",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-07T02:54:56.011Z",
+   "updatedAt": "2026-12-07T02:54:56.011Z",
    "rev": 1
   }
  ],
