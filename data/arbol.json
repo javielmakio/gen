@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-07T02:40:28.543Z",
+ "exportedAt": "2026-12-07T02:42:06.128Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -832,6 +832,39 @@
    "createdAt": "2026-12-07T02:40:26.030Z",
    "updatedAt": "2026-12-07T02:40:26.030Z",
    "rev": 1
+  },
+  {
+   "id": "p_e3c78225-ac13-44e6-8982-1a97593f044c",
+   "firstName": "JUAN SEBASTIAN",
+   "lastName": "AVENDAÑO",
+   "lastName2": "CARDONA",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1995,
+   "birthMonth": 4,
+   "birthDay": 15,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": null,
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": null,
+   "books": [],
+   "team": "Atlético Nacional",
+   "phone": "+573125145151",
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-07T02:42:03.622Z",
+   "updatedAt": "2026-12-07T02:42:03.622Z",
+   "rev": 1
   }
  ],
  "unions": [
@@ -1038,6 +1071,15 @@
    "kind": "biological",
    "createdAt": "2026-12-04T18:44:34.600Z",
    "updatedAt": "2026-12-04T18:44:34.600Z",
+   "rev": 1
+  },
+  {
+   "id": "l_11d842dc-57a8-456c-baf1-f57a90792e89",
+   "unionId": "u_7dd44a47-086b-4a5f-af5e-ed7bf48ba3ee",
+   "childId": "p_e3c78225-ac13-44e6-8982-1a97593f044c",
+   "kind": "biological",
+   "createdAt": "2026-12-07T02:42:03.624Z",
+   "updatedAt": "2026-12-07T02:42:03.624Z",
    "rev": 1
   }
  ]
