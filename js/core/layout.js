@@ -502,8 +502,9 @@ export function computeLayout(graph, { homeId = null, collapsed = new Set() } = 
   for (const n of nodes.values()) {
     const pos = graph.person(n.id).pos;
     if (pos) {
+      // La x se respeta; la y queda siempre en la fila de su generación, así
+      // las tarjetas arrastradas siguen alineadas aunque cambie su tamaño.
       n.x = pos.x;
-      n.y = pos.y;
       n.manual = true;
     }
   }

@@ -10,7 +10,7 @@
  * Eventos emitidos: 'select', 'open', 'toggle', 'move', 'background', 'viewchange'.
  */
 import { LAYOUT, levelY } from '../core/layout.js';
-import { computeEdges, renderEdges, renderCard, renderBands, svgDefs, genNumber, edgeHighlighted, boundsFromNodes } from './treeRenderer.js';
+import { computeEdges, renderEdges, renderCard, renderBands, svgDefs, genNumber, edgeHighlighted, boundsFromNodes, isInLaw } from './treeRenderer.js';
 
 const { CARD_W: W, CARD_H: H } = LAYOUT;
 const MIN_K = 0.12;
@@ -73,6 +73,7 @@ export class TreeView extends EventTarget {
         match: this.matches.has(n.id),
         filtered: this.hiddenSet?.has(n.id),
         toggle: hasKids ? { collapsed, count: layout.hiddenBy.get(n.id) || 0 } : null,
+        inLaw: isInLaw(graph, n.id),
         interactive: true,
       });
     }

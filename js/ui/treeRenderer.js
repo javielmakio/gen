@@ -19,6 +19,16 @@ const BAND = 46; // alto de la banda de color de la generación en la tarjeta
 export const GEN_COLORS = ['#e53935', '#1e88e5', '#43a047', '#fb8c00', '#d81b60', '#00acc1', '#fdd835', '#6d4c41'];
 export const genColor = (gen) => GEN_COLORS[(((gen - 1) % GEN_COLORS.length) + GEN_COLORS.length) % GEN_COLORS.length];
 
+/**
+ * ¿Llegó a la familia por pareja (no es del linaje directo)? Es así cuando
+ * no tiene padres en el árbol pero su pareja sí. La pareja fundadora (sin
+ * padres ninguno de los dos) se considera linaje directo.
+ */
+export function isInLaw(graph, id) {
+  if (graph.parents(id).length) return false;
+  return graph.partners(id).some((q) => graph.parents(q.id).length > 0);
+}
+
 /** Número de generación: Gen 1 = la generación más antigua registrada. */
 export function genNumber(layout, level) {
   return level - layout.minLevel + 1; // la fila más antigua del árbol es siempre la Gen 1
@@ -43,6 +53,10 @@ export const TREE_CSS = `
 .ft .node.unknown .card{stroke-dasharray:4 3;stroke:#cfcdc6}
 .ft .gen-edge{fill:none;stroke-width:1.5;stroke-opacity:.55}
 .ft .avatar-ring{fill:#fff}
+.ft .node.inlaw .gen-band{opacity:.32}
+.ft .node.inlaw .gen-edge{stroke-opacity:.25;stroke-dasharray:6 4}
+.ft .node.inlaw .card{fill:#fcfcfb}
+.ft .inlaw-tag{font-size:10px;font-weight:700;letter-spacing:.06em;text-anchor:start;dominant-baseline:central;fill:#5f5d58}
 .ft .avatar-bg{fill:#f1f0ec}
 .ft .node.deceased .avatar-img{filter:grayscale(1)}
 .ft .dec-ring{fill:none;stroke:#7c3aed;stroke-width:3}
@@ -265,6 +279,7 @@ export function renderCard(p, n, opts) {
   if (opts.hl) cls.push('hl');
   if (opts.match) cls.push('match');
   if (opts.filtered) cls.push('filtered');
+  if (opts.inLaw) cls.push('inlaw');
   const color = genColor(opts.gen);
   const TW = W - 20; // ancho útil del texto
   const [name1, name2] = wrap2(fullName(p), TW, `700 13.5px ${FONT}`);
@@ -280,6 +295,7 @@ export function renderCard(p, n, opts) {
   s += `<rect class="card" width="${W}" height="${H}" rx="14"/>`;
   s += `<path class="gen-band" d="M0,14 a14,14 0 0 1 14,-14 h${W - 28} a14,14 0 0 1 14,14 v${BAND - 14} h-${W} z" fill="${color}"/>`;
   s += `<rect class="gen-edge" x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="13.5" stroke="${color}"/>`;
+  if (opts.inLaw) s += `<text class="inlaw-tag" x="12" y="15">PAREJA</text>`;
   const R = 42;
   const cx = W / 2;
   const cy = BAND + 8;
@@ -375,7 +391,7 @@ export function renderStandaloneSVG({ graph, layout, photoUrl, homeId, title = '
   s += `<g>${renderEdges(edges, { hl })}</g><g>`;
   for (const n of nodes.values()) {
     const p = graph.person(n.id);
-    s += renderCard(p, n, { photoUrl, homeId, gen: genNumber(layout, n.level), hl: hl?.has(n.id), interactive: false });
+    s += renderCard(p, n, { photoUrl, homeId, gen: genNumber(layout, n.level), hl: hl?.has(n.id), inLaw: isInLaw(graph, n.id), interactive: false });
   }
   return { svg: s + '</g></svg>', width, height };
 }

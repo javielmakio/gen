@@ -1049,6 +1049,7 @@ export class App {
         <div><span class="lg-dot"></span><span>Datos incompletos</span></div>
         <div><span class="lg-star">★</span><span>Persona principal (referencia de parentescos)</span></div>
         <div><span class="lg-dec">✝</span><span>Persona fallecida (cruz morada en la foto)</span></div>
+        <div><span class="lg-inlaw">PAREJA</span><span>Llegó a la familia como pareja (no es del linaje directo): color más tenue</span></div>
         <div><span class="lg-book">📖 1</span><span>Tiene libros (ver en su ficha)</span></div>
       </div>
       <h4 class="form-section">Atajos</h4>

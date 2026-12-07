@@ -344,3 +344,17 @@ test('equipo de fútbol y teléfono: saneado, etiqueta y enlace de WhatsApp', ()
   assert.equal(idx.team.length, 1);
   assert.equal(idx.team[0].count, 2);
 });
+
+import { isInLaw } from '../../js/ui/treeRenderer.js';
+import { FamilyGraph } from '../../js/core/graph.js';
+
+test('parejas que llegaron a la familia (no linaje directo) se distinguen', () => {
+  const { state } = buildDemo();
+  const g = new FamilyGraph(state);
+  const id = (first, last) => g.persons.find((p) => p.firstName === first && p.lastName === last).id;
+  assert.equal(isInLaw(g, id('Clara', 'Méndez')), true); // esposa de Diego
+  assert.equal(isInLaw(g, id('Álvaro', 'Gómez')), true); // esposo de Lucía
+  assert.equal(isInLaw(g, id('Lucía', 'Fernández')), false);
+  assert.equal(isInLaw(g, id('Antonio', 'Fernández')), false); // pareja fundadora
+  assert.equal(isInLaw(g, id('Carmen', 'López')), false);
+});
