@@ -16,6 +16,7 @@ import * as R from '../core/relations.js';
 import { openAddRelative } from './addRelative.js';
 import { booksListHTML, handleBookClick } from './books.js';
 import { pickFile } from '../utils/dom.js';
+import { cropImage } from './cropper.js';
 
 const SIB_LABEL = (type, g) => {
   const o = (stem) => (g === 'M' ? `${stem}o` : g === 'F' ? `${stem}a` : `${stem}o/a`);
@@ -197,9 +198,11 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
     if (p.photoId) items.push({ label: 'Quitar fotografía', icon: 'trash', danger: true, onClick: () => app.store.transact('Quitar foto', (d) => R.updatePerson(d, p.id, { photoId: null })) });
     showMenu(anchor, items, { align: 'left' });
     async function upload() {
-      const file = await pickFile('image/*');
-      if (!file) return;
+      const picked = await pickFile('image/*');
+      if (!picked) return;
       try {
+        const file = await cropImage(picked);
+        if (!file) return;
         const photoId = await app.savePhoto(file);
         app.store.transact('Cambiar foto', (d) => R.updatePerson(d, p.id, { photoId }));
         toast('Fotografía actualizada', { type: 'success' });

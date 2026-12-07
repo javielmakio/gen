@@ -212,6 +212,8 @@ try {
     await app((id) => __app.view._emit('open', { id }), ana);
     await page.click('.person-modal [data-tab=edit]');
     await page.setInputFiles('.person-modal [name=photo]', file);
+    await page.click('.crop-modal [data-crop-ok]'); // recorte (sin cambios)
+    await page.waitForSelector('.crop-modal', { state: 'detached' });
     await page.click('.person-modal .edit-form [type=submit]');
     await page.waitForSelector('.person-modal .pm-avatar img');
     const photoId = await app((id) => __app.store.graph.person(id).photoId, ana);

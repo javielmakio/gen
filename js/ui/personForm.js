@@ -5,6 +5,8 @@
 import { html, raw, $ } from '../utils/dom.js';
 import { icon } from './icons.js';
 import { MONTHS } from '../core/model.js';
+import { cropImage } from './cropper.js';
+import { toast } from './components.js';
 
 /** Día + mes + año en una sola fila (día y mes opcionales). */
 function dateFieldHTML(prefix, label, p, cls = '') {
@@ -117,12 +119,21 @@ export function wirePersonFields(root, { photoUrl = null } = {}) {
     removeBtn.hidden = !url;
   };
   if (photoUrl) showPreview(photoUrl);
-  file.addEventListener('change', () => {
+  file.addEventListener('change', async () => {
     const f = file.files[0];
+    file.value = ''; // permite volver a elegir la misma imagen
     if (!f) return;
-    state.file = f;
+    let cropped;
+    try {
+      cropped = await cropImage(f);
+    } catch (err) {
+      toast(err.message, { type: 'error' });
+      return;
+    }
+    if (!cropped) return; // cancelado: se mantiene la foto anterior
+    state.file = cropped;
     state.removed = false;
-    showPreview(URL.createObjectURL(f));
+    showPreview(URL.createObjectURL(cropped));
   });
   removeBtn.addEventListener('click', () => {
     state.file = null;

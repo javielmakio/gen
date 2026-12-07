@@ -399,6 +399,57 @@ await step('equipo de fútbol (lista para elegir) y número de contacto con What
   await page.click('.filter-pop [data-done]');
 });
 
+await step('foto: recortar al subir (mover, acercar, cancelar)', async () => {
+  // Imagen apaisada 300×100: rojo | verde | azul.
+  const png = await page.evaluate(async () => {
+    const c = document.createElement('canvas');
+    c.width = 300; c.height = 100;
+    const x = c.getContext('2d');
+    ['#ff0000', '#00ff00', '#0000ff'].forEach((col, i) => { x.fillStyle = col; x.fillRect(i * 100, 0, 100, 100); });
+    return c.toDataURL('image/png').split(',')[1];
+  });
+  const file = { name: 'tres.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') };
+  const id = await page.evaluate(() => __app.store.graph.persons.find((x) => x.firstName === 'Mateo').id);
+  await page.evaluate((id) => __app.openPerson(id), id);
+  await page.click('.person-modal [data-tab=edit]');
+  // Cancelar no cambia nada.
+  await page.setInputFiles('.person-modal [name=photo]', file);
+  await page.waitForSelector('.crop-modal .crop-stage');
+  await page.click('.crop-modal [data-cancel]');
+  await page.waitForSelector('.crop-modal', { state: 'detached' });
+  assert.equal(await page.locator('.person-modal .photo-preview img').count(), 0);
+  // Arrastrar a la izquierda hasta el tope → queda la parte azul.
+  await page.setInputFiles('.person-modal [name=photo]', file);
+  await page.waitForSelector('.crop-modal .crop-stage');
+  const box = await page.locator('.crop-stage').boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x - 400, box.y + box.height / 2, { steps: 8 });
+  await page.mouse.up();
+  await page.locator('.crop-zoom').fill('2'); // acercar
+  await page.screenshot({ path: '/tmp/claude-0/s/849975352064/scratchpad/crop.png' });
+  await page.click('.crop-modal [data-crop-ok]');
+  await page.waitForSelector('.crop-modal', { state: 'detached' });
+  await page.waitForSelector('.person-modal .photo-preview img');
+  await page.click('.person-modal .edit-form [type=submit]');
+  await page.waitForSelector('.person-modal .pm-avatar img');
+  const px = await page.evaluate(async (id) => {
+    const p = __app.store.graph.person(id);
+    const blob = await __app.adapter.getPhoto(__app.meta.id, p.photoId);
+    const bmp = await createImageBitmap(blob);
+    const c = document.createElement('canvas');
+    c.width = bmp.width; c.height = bmp.height;
+    const x = c.getContext('2d');
+    x.drawImage(bmp, 0, 0);
+    const d = (u, v) => [...x.getImageData(Math.floor(bmp.width * u), Math.floor(bmp.height * v), 1, 1).data].slice(0, 3);
+    return { w: bmp.width, h: bmp.height, left: d(0.05, 0.5), right: d(0.95, 0.5) };
+  }, id);
+  assert.equal(px.w, px.h, 'foto cuadrada');
+  for (const c of [px.left, px.right]) assert.ok(c[2] > 200 && c[0] < 60 && c[1] < 60, `azul esperado: ${c}`);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('.modal-overlay:not(.closing)'));
+});
+
 await step('aviso de cumpleaños de hoy al abrir', async () => {
   await page.evaluate(() => sessionStorage.clear());
   await page.goto(`http://localhost:${PORT}/?continue`); // reabre el mismo árbol
