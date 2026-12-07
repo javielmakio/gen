@@ -37,6 +37,7 @@ trees.set(treeSha(t0), t0);
 let head = sha('c0');
 commits.set(head, { tree: treeSha(t0), parents: [], message: 'init' });
 let commitCount = 0;
+let blobsDenied = false; // simula un token fine-grained que no puede crear blobs
 
 async function handleApi(route) {
   const req = route.request();
@@ -53,17 +54,34 @@ async function handleApi(route) {
   if (p === base) return json(200, { permissions: { push: token === GOOD, pull: true } });
   const write = method !== 'GET';
   if (write && token !== GOOD) return json(403, { message: 'Resource not accessible by personal access token' });
+  if (p.startsWith(`${base}/contents/`) && method === 'PUT') {
+    const path = p.slice(`${base}/contents/`.length);
+    const body = req.postDataJSON();
+    if (files.has(path) && body.sha !== sha(files.get(path))) return json(409, { message: 'sha mismatch' });
+    const m = new Map(trees.get(commits.get(head).tree));
+    m.set(path, Buffer.from(body.content, 'base64'));
+    const t = treeSha(m);
+    trees.set(t, m);
+    const c = sha(path + Math.random());
+    commits.set(c, { tree: t, parents: [head], message: body.message });
+    head = c;
+    files.clear();
+    for (const [k, v] of m) files.set(k, v);
+    commitCount++;
+    return json(201, { content: { path }, commit: { sha: c } });
+  }
   if (p.startsWith(`${base}/contents/`)) {
     const path = p.slice(`${base}/contents/`.length);
     const ref = url.searchParams.get('ref');
     const tree = ref && commits.has(ref) ? trees.get(commits.get(ref).tree) : files;
     if (!tree.has(path)) return json(404, { message: 'Not Found' });
     if ((req.headers().accept || '').includes('raw')) return route.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, body: tree.get(path) });
-    return json(200, { path });
+    return json(200, { path, sha: sha(tree.get(path)) });
   }
   if (p === `${base}/git/ref/heads/claude/brave-johnson-ch0ck8`) return json(200, { object: { sha: head } });
   if (p.startsWith(`${base}/git/commits/`) && method === 'GET') return json(200, { tree: { sha: commits.get(p.split('/').pop()).tree } });
   const body = req.postDataJSON();
+  if (p === `${base}/git/blobs` && blobsDenied) return json(403, { message: 'Resource not accessible by personal access token' });
   if (p === `${base}/git/blobs`) {
     const buf = Buffer.from(body.content, 'base64');
     const s = sha(buf);
@@ -205,6 +223,26 @@ await step('editor: un libro en PDF se guarda en data/libros/', async () => {
   assert.equal(`data/libros/${book.fileId}.pdf`, pdf);
 });
 
+await step('editor: token sin permiso para blobs → la foto se sube igual (API de contenidos)', async () => {
+  blobsDenied = true;
+  const before = [...files.keys()].filter((k) => k.startsWith('data/fotos/')).length;
+  const id = await editor.evaluate(() => __app.store.graph.persons.find((p) => p.id !== __app.meta.homePersonId && !p.photoId).id);
+  await editor.evaluate(async (id) => {
+    const c = document.createElement('canvas');
+    c.width = c.height = 30;
+    c.getContext('2d').fillRect(0, 0, 30, 30);
+    const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+    const photoId = await __app.savePhoto(new File([blob], 'g.png', { type: 'image/png' }));
+    __app.store.transact('foto', (d) => d.put('persons', { ...d.get('persons', id), photoId }));
+  }, id);
+  await editor.waitForFunction(() => document.querySelector('.save-state').textContent === 'Guardado en GitHub', null, { timeout: 15000 });
+  assert.equal([...files.keys()].filter((k) => k.startsWith('data/fotos/')).length, before + 1);
+  const photoId = JSON.parse(files.get('data/arbol.json')).persons.find((x) => x.id === id).photoId;
+  assert.ok(files.has(`data/fotos/${photoId}.jpg`));
+  assert.equal(await editor.locator('.toast:has-text("Error al guardar")').count(), 0);
+  blobsDenied = false;
+});
+
 await step('editor: recargar mantiene la sesión y los datos', async () => {
   await editor.reload();
   await editor.waitForFunction(() => window.__app?.store?.graph.persons.length > 40);
@@ -215,7 +253,7 @@ await step('visitante: al recargar ve lo publicado (con foto), solo lectura', as
   await visitor.reload();
   await visitor.waitForFunction(() => window.__app?.store?.graph.persons.length > 40);
   assert.equal(await visitor.evaluate(() => __app.canEdit), false);
-  assert.equal(await visitor.evaluate(() => __app.photoUrls.size), 1);
+  assert.equal(await visitor.evaluate(() => __app.photoUrls.size), 2);
   const nick = await visitor.evaluate(() => __app.store.graph.person(__app.meta.homePersonId).nickname);
   assert.equal(nick, 'Luli');
   // El visitante abre el PDF publicado (data/libros/…), sin poder editar libros.

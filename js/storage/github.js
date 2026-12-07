@@ -296,13 +296,28 @@ export class GitHubAdapter {
     this._assertCanWrite();
     const json = this._snapshotJSON();
     const photos = new Map(this.photoQueue);
-    // Sube las fotos como blobs (una sola vez aunque haya reintentos).
+    // Sube las fotos y PDF como blobs (una sola vez aunque haya reintentos).
+    // Algunos tokens "fine-grained" no pueden crear blobs (GitHub responde
+    // 403 "Resource not accessible by personal access token") aunque sí
+    // pueden escribir contenido: entonces cada archivo se sube con la API de
+    // contenidos (un commit propio) y ya no hace falta incluirlo en el árbol.
     const blobShas = new Map();
+    const uploaded = new Set();
     for (const [id, blob] of photos) {
       if (!blob) continue;
       const b64 = (await blobToDataURL(blob)).split(',')[1];
-      const r = await this._api(this._repoPath('/git/blobs'), { method: 'POST', body: { content: b64, encoding: 'base64' } });
-      blobShas.set(id, r.sha);
+      if (!this._noBlobs) {
+        try {
+          const r = await this._api(this._repoPath('/git/blobs'), { method: 'POST', body: { content: b64, encoding: 'base64' } });
+          blobShas.set(id, r.sha);
+          continue;
+        } catch (err) {
+          if (err.status !== 403 && err.status !== 404) throw err;
+          this._noBlobs = true;
+        }
+      }
+      await this._putContent(this._pathFor(id), b64, id.startsWith('bk_') ? 'Agregar libro (PDF)' : 'Agregar fotografía');
+      uploaded.add(id);
     }
     const ref = `heads/${this._encPath(this.cfg.branch)}`;
     for (let attempt = 0; ; attempt++) {
@@ -312,7 +327,9 @@ export class GitHubAdapter {
       const entries = [{ path: this.cfg.dataPath, mode: '100644', type: 'blob', content: json }];
       for (const [id, blob] of photos) {
         const path = this._pathFor(id);
-        if (blob) entries.push({ path, mode: '100644', type: 'blob', sha: blobShas.get(id) });
+        if (blob) {
+          if (!uploaded.has(id)) entries.push({ path, mode: '100644', type: 'blob', sha: blobShas.get(id) });
+        }
         else if (await this._exists(path, parent)) entries.push({ path, mode: '100644', type: 'blob', sha: null });
       }
       const tree = await this._api(this._repoPath('/git/trees'), { method: 'POST', body: { base_tree: commit.tree.sha, tree: entries } });
@@ -327,6 +344,18 @@ export class GitHubAdapter {
       }
     }
     for (const [id, blob] of photos) if (this.photoQueue.get(id) === blob) this.photoQueue.delete(id);
+  }
+
+  /** Crea o reemplaza un archivo con la API de contenidos (hace su propio commit). */
+  async _putContent(path, b64, message) {
+    const url = `${this._repoPath('/contents/')}${this._encPath(path)}`;
+    let sha;
+    try {
+      sha = (await this._api(`${url}?ref=${encodeURIComponent(this.cfg.branch)}`)).sha;
+    } catch (err) {
+      if (err.status !== 404) throw err;
+    }
+    await this._api(url, { method: 'PUT', body: { message, content: b64, branch: this.cfg.branch, ...(sha ? { sha } : {}) } });
   }
 
   async _exists(path, ref) {
