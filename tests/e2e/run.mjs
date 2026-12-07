@@ -287,9 +287,9 @@ try {
     const id = await idOf('Clara Vega');
     await app(() => __app.view.fit(null, false));
     const box = await page.locator(`.tree-svg .node[data-id="${id}"] .card`).boundingBox();
-    await page.mouse.move(box.x + 40, box.y + 30);
+    await page.mouse.move(box.x + box.width * 0.7, box.y + box.height / 2);
     await page.mouse.down();
-    await page.mouse.move(box.x + 120, box.y + 90, { steps: 8 });
+    await page.mouse.move(box.x + box.width * 0.7 + 80, box.y + box.height / 2 + 60, { steps: 8 });
     await page.mouse.up();
     const pos = await app((pid) => __app.store.graph.person(pid).pos, id);
     assert.ok(pos && Number.isFinite(pos.x));

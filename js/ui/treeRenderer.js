@@ -40,7 +40,7 @@ export const TREE_CSS = `
 .ft .gen-strip{opacity:.9}
 .ft .avatar-bg{fill:#f1f0ec}
 .ft .node.deceased .avatar-img{filter:grayscale(1)}
-.ft .avatar-txt{font-size:15px;font-weight:600;fill:#8a8780;text-anchor:middle;dominant-baseline:central}
+.ft .avatar-txt{font-size:20px;font-weight:600;fill:#8a8780;text-anchor:middle;dominant-baseline:central}
 .ft .name{font-size:13.5px;font-weight:600;fill:#2f2e2b}
 .ft .line2{font-size:12px;fill:#6f6e69}
 .ft .line3{font-size:11.5px;fill:#8f8d87}
@@ -247,27 +247,32 @@ export function renderCard(p, n, opts) {
   if (opts.match) cls.push('match');
   if (opts.filtered) cls.push('filtered');
   const color = genColor(opts.gen);
-  const name = fit(fullName(p), W - 90, `600 13.5px ${FONT}`);
+  const name = fit(fullName(p), W - 122, `600 13.5px ${FONT}`);
   const years = lifespan(p);
   const nick = p.nickname ? `“${p.nickname}”` : '';
-  const line2 = fit([nick, years].filter(Boolean).join(' · ') || (unknown ? 'Datos por completar' : 'Año desconocido'), W - 90, `12px ${FONT}`);
-  const line3 = fit(birthPlaceLabel(p) || p.occupation || '', W - 90, `11.5px ${FONT}`);
-  const line4 = fit(p.description || '', W - 90, `italic 11px ${FONT}`);
+  const line2 = fit([nick, years].filter(Boolean).join(' · ') || (unknown ? 'Datos por completar' : 'Año desconocido'), W - 122, `12px ${FONT}`);
+  const line3 = fit(birthPlaceLabel(p) || p.occupation || '', W - 122, `11.5px ${FONT}`);
+  const line4 = fit(p.description || '', W - 122, `italic 11px ${FONT}`);
   const url = p.photoId && opts.photoUrl ? opts.photoUrl(p.photoId) : null;
 
   let s = `<g class="${cls.join(' ')}" data-id="${p.id}" transform="translate(${n.x},${n.y})">`;
   s += `<rect class="card" width="${W}" height="${H}" rx="10"/>`;
   s += `<rect class="gen-strip" x="10" y="0" width="${W - 20}" height="3" rx="1.5" fill="${color}"/>`;
-  s += `<circle class="avatar-bg" cx="40" cy="46" r="24"/>`;
+  // Foto grande: círculo de 72 px a la izquierda.
+  const R = 36;
+  const cx = 14 + R;
+  const cy = H / 2 + 1;
+  s += `<circle class="avatar-bg" cx="${cx}" cy="${cy}" r="${R}"/>`;
   if (url) {
-    s += `<image class="avatar-img" href="${esc(url)}" x="16" y="22" width="48" height="48" clip-path="url(#ft-avatar-clip)" preserveAspectRatio="xMidYMid slice"/>`;
+    s += `<image class="avatar-img" href="${esc(url)}" x="${cx - R}" y="${cy - R}" width="${R * 2}" height="${R * 2}" clip-path="url(#ft-avatar-clip)" preserveAspectRatio="xMidYMid slice"/>`;
   } else {
-    s += `<text class="avatar-txt" x="40" y="46">${unknown ? '?' : esc(initials(p))}</text>`;
+    s += `<text class="avatar-txt" x="${cx}" y="${cy}">${unknown ? '?' : esc(initials(p))}</text>`;
   }
-  s += `<text class="name" x="76" y="29">${esc(name)}</text>`;
-  s += `<text class="line2" x="76" y="47">${esc(line2)}${p.deceased && !years.includes('†') ? ' †' : ''}</text>`;
-  if (line3) s += `<text class="line3" x="76" y="64">${esc(line3)}</text>`;
-  if (line4) s += `<text class="line4" x="76" y="80">${esc(line4)}</text>`;
+  const tx = cx + R + 12;
+  s += `<text class="name" x="${tx}" y="35">${esc(name)}</text>`;
+  s += `<text class="line2" x="${tx}" y="54">${esc(line2)}${p.deceased && !years.includes('†') ? ' †' : ''}</text>`;
+  if (line3) s += `<text class="line3" x="${tx}" y="72">${esc(line3)}</text>`;
+  if (line4) s += `<text class="line4" x="${tx}" y="89">${esc(line4)}</text>`;
   if (opts.homeId === p.id) {
     s += `<circle class="home-badge" cx="${W - 14}" cy="16" r="8"><title>Persona principal</title></circle><text class="home-star" x="${W - 14}" y="16.5">★</text>`;
   } else if (!unknown && isIncomplete(p)) {

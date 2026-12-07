@@ -38,7 +38,9 @@ export function renderSidePanel(app) {
   panel.innerHTML = String(html`
     <div class="sp-head">
       <button type="button" class="icon-btn sp-close" data-act="close" aria-label="Cerrar panel">${icon('x', 18)}</button>
-      <div class="sp-avatar">${avatarHTML(p, app.photoUrl, 84)}</div>
+      ${p.photoId && app.photoUrl(p.photoId)
+        ? html`<button type="button" class="sp-avatar" data-act="view-photo" title="Ver foto en grande">${avatarHTML(p, app.photoUrl, 120)}</button>`
+        : html`<div class="sp-avatar">${avatarHTML(p, app.photoUrl, 120)}</div>`}
       <h3>${fullName(p)}</h3>
       ${p.nickname ? html`<div class="muted">“${p.nickname}”</div>` : ''}
       <div class="sp-meta">${[lifespan(p), birthPlaceLabel(p)].filter(Boolean).join(' · ')}</div>

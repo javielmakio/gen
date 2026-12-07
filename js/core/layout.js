@@ -21,8 +21,8 @@
  */
 
 export const LAYOUT = {
-  CARD_W: 224,
-  CARD_H: 92,
+  CARD_W: 240,
+  CARD_H: 108,
   PARTNER_GAP: 44,
   SIBLING_GAP: 26,
   GROUP_GAP: 70,

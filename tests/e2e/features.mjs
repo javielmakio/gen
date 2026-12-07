@@ -450,6 +450,22 @@ await step('foto: recortar al subir (mover, acercar, cancelar)', async () => {
   await page.waitForFunction(() => !document.querySelector('.modal-overlay:not(.closing)'));
 });
 
+await step('foto: se ve grande en la tarjeta y al tocarla se abre en grande', async () => {
+  const id = await page.evaluate(() => __app.store.graph.persons.find((x) => x.firstName === 'Mateo').id);
+  const w = await page.evaluate((id) => Number(document.querySelector(`.tree-svg .node[data-id="${id}"] image`).getAttribute('width')), id);
+  assert.ok(w >= 70, `foto de la tarjeta: ${w}px`);
+  await page.evaluate((id) => __app.openPerson(id), id);
+  assert.ok((await page.locator('.modal-overlay:not(.closing) .person-modal .pm-avatar .avatar').boundingBox()).width >= 110);
+  await page.click('.modal-overlay:not(.closing) .person-modal [data-act=photo]');
+  await page.click('.menu-item:has-text("Ver foto en grande")');
+  await page.waitForSelector('.photo-view .pv img');
+  assert.ok((await page.locator('.photo-view .pv img').boundingBox()).width > 300);
+  await page.click('.photo-view .pv img');
+  await page.waitForSelector('.photo-view', { state: 'detached' });
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('.modal-overlay:not(.closing)'));
+});
+
 await step('aviso de cumpleaños de hoy al abrir', async () => {
   await page.evaluate(() => sessionStorage.clear());
   await page.goto(`http://localhost:${PORT}/?continue`); // reabre el mismo árbol

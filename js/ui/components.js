@@ -181,6 +181,18 @@ export function avatarHTML(p, photoUrl, size = 32) {
   return html`<span class="avatar${p?.deceased ? ' deceased' : ''}" style="${style}">${unknown ? '?' : initials(p)}</span>`;
 }
 
+/** Muestra la fotografía en grande (toque o Escape para cerrar). */
+export function showPhoto(url, caption = '') {
+  const m = openModal({
+    title: caption || 'Fotografía',
+    size: 'lg',
+    className: 'photo-view',
+    content: html`<figure class="pv"><img src="${url}" alt="${caption}"></figure>`,
+  });
+  m.body.addEventListener('click', () => m.close());
+  return m;
+}
+
 /* ─────────────────────── Selector de personas ─────────────────────── */
 
 /**

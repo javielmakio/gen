@@ -8,7 +8,7 @@
  */
 import { html, raw, el, $ } from '../utils/dom.js';
 import { icon } from './icons.js';
-import { openModal, confirmDialog, toast, avatarHTML, showMenu } from './components.js';
+import { openModal, confirmDialog, toast, avatarHTML, showMenu, showPhoto } from './components.js';
 import { personFieldsHTML, wirePersonFields, readPersonFields } from './personForm.js';
 import { fullName, lifespan, age,  isIncomplete, birthPlaceLabel, livePlaceLabel, formatDate, telHref, whatsappHref, UNION_STATUS, CHILD_KINDS } from '../core/model.js';
 import { relationship } from '../core/kinship.js';
@@ -46,7 +46,11 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
     const home = g.person(app.meta.homePersonId);
     root.innerHTML = String(html`
       <header class="pm-header">
-        ${ro ? html`<div class="pm-avatar">${avatarHTML(p, app.photoUrl, 76)}</div>` : html`<button type="button" class="pm-avatar" data-act="photo" title="Cambiar fotografía">${avatarHTML(p, app.photoUrl, 76)}<span class="pm-avatar-edit">${icon('camera', 15)}</span></button>`}
+        ${ro
+          ? p.photoId
+            ? html`<button type="button" class="pm-avatar" data-act="view-photo" title="Ver foto en grande">${avatarHTML(p, app.photoUrl, 120)}</button>`
+            : html`<div class="pm-avatar">${avatarHTML(p, app.photoUrl, 120)}</div>`
+          : html`<button type="button" class="pm-avatar" data-act="photo" title="Fotografía">${avatarHTML(p, app.photoUrl, 120)}<span class="pm-avatar-edit">${icon('camera', 15)}</span></button>`}
         <div class="pm-title">
           <h2>${fullName(p)}</h2>
           <div class="pm-sub">
@@ -192,9 +196,17 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
     setTimeout(() => { if (!form.contains(document.activeElement)) form.querySelector('[name=firstName]')?.focus(); }, 30);
   }
 
+  function viewPhoto() {
+    const p = person();
+    const url = p?.photoId && app.photoUrl(p.photoId);
+    if (url) showPhoto(url, fullName(p));
+  }
+
   async function changePhoto(anchor) {
     const p = person();
-    const items = [{ label: p.photoId ? 'Cambiar fotografía' : 'Subir fotografía', icon: 'upload', onClick: () => upload() }];
+    const items = [];
+    if (p.photoId) items.push({ label: 'Ver foto en grande', icon: 'eye', onClick: () => viewPhoto() });
+    items.push({ label: p.photoId ? 'Cambiar fotografía' : 'Subir fotografía', icon: 'upload', onClick: () => upload() });
     if (p.photoId) items.push({ label: 'Quitar fotografía', icon: 'trash', danger: true, onClick: () => app.store.transact('Quitar foto', (d) => R.updatePerson(d, p.id, { photoId: null })) });
     showMenu(anchor, items, { align: 'left' });
     async function upload() {
@@ -262,6 +274,7 @@ export function openPersonModal(app, personId, { tab = 'info' } = {}) {
     const act = t.closest('[data-act]')?.dataset.act;
     if (ro && ['photo', 'archive', 'delete'].includes(act)) return;
     if (act === 'photo') changePhoto(t.closest('[data-act]'));
+    if (act === 'view-photo') viewPhoto();
     else if (act === 'home') app.setHome(p.id);
     else if (act === 'locate') {
       m.close();

@@ -9,7 +9,7 @@
  */
 import { html, raw, el, $, debounce, downloadBlob, pickFile, slugify } from '../utils/dom.js';
 import { icon } from './icons.js';
-import { toast, showMenu, confirmDialog, openModal, hasModal, avatarHTML } from './components.js';
+import { toast, showMenu, confirmDialog, openModal, hasModal, avatarHTML, showPhoto } from './components.js';
 import { FamilyStore, stateFromArrays } from '../core/store.js';
 import { computeLayout } from '../core/layout.js';
 import { fullName, lifespan, uid, SCHEMA_VERSION, TEAMS } from '../core/model.js';
@@ -294,7 +294,7 @@ export class App {
 
   /** Guarda una foto (reducida) y devuelve su id. */
   async savePhoto(file) {
-    const blob = await processImageFile(file);
+    const blob = await processImageFile(file, 800, 0.86); // nítida también al verla en grande
     const id = uid('ph_');
     await this.adapter.putPhoto(this.meta.id, id, blob);
     this.photoUrls.set(id, URL.createObjectURL(blob));
@@ -901,6 +901,11 @@ export class App {
         return sel && openPersonModal(this, sel);
       case 'close':
         return this.select(null);
+      case 'view-photo': {
+        const p = sel && this.store.graph.person(sel);
+        const url = p?.photoId && this.photoUrl(p.photoId);
+        return url && showPhoto(url, fullName(p));
+      }
       case 'center':
         return sel && this.view.centerOn(sel);
       case 'home':
