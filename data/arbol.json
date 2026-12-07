@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-07T02:57:43.312Z",
+ "exportedAt": "2026-12-07T03:01:53.158Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -1123,6 +1123,39 @@
    "createdAt": "2026-12-07T02:55:21.990Z",
    "updatedAt": "2026-12-07T02:56:38.781Z",
    "rev": 3
+  },
+  {
+   "id": "p_f811a618-d44c-44c4-a720-2509e5a3dbc0",
+   "firstName": "NEIL ROLANDO",
+   "lastName": "GIRALDO",
+   "lastName2": "CORREDOR",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1993,
+   "birthMonth": 9,
+   "birthDay": 27,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": null,
+   "livePlace": "",
+   "liveCountry": "ALEMANIA",
+   "liveGeo": null,
+   "books": [],
+   "team": "",
+   "phone": "",
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-07T03:01:50.652Z",
+   "updatedAt": "2026-12-07T03:01:50.652Z",
+   "rev": 1
   }
  ],
  "unions": [
@@ -1420,6 +1453,15 @@
    "kind": "biological",
    "createdAt": "2026-12-07T02:55:21.991Z",
    "updatedAt": "2026-12-07T02:55:21.991Z",
+   "rev": 1
+  },
+  {
+   "id": "l_50341a51-5229-4a9c-9873-c40a965b1ac8",
+   "unionId": "u_330f70bd-5bf7-4353-80ad-0ed11d4c8166",
+   "childId": "p_f811a618-d44c-44c4-a720-2509e5a3dbc0",
+   "kind": "biological",
+   "createdAt": "2026-12-07T03:01:50.653Z",
+   "updatedAt": "2026-12-07T03:01:50.653Z",
    "rev": 1
   }
  ]
