@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-07T02:31:43.728Z",
+ "exportedAt": "2026-12-07T03:02:06.553Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -55,10 +55,13 @@
    "description": "",
    "photoId": "ph_08e4faec-6048-4dcb-84ad-8a58116b218b",
    "archived": false,
-   "pos": null,
+   "pos": {
+    "x": 2386,
+    "y": 0
+   },
    "createdAt": "2026-12-04T17:52:09.385Z",
-   "updatedAt": "2026-12-07T02:17:49.577Z",
-   "rev": 6
+   "updatedAt": "2026-12-07T02:57:32.890Z",
+   "rev": 7
   },
   {
    "id": "p_08af0d50-bddc-49b9-8fac-210323f87cb2",
@@ -101,10 +104,13 @@
    "description": "",
    "photoId": "ph_26e6853f-61ef-4da6-8554-3f4691d3ebb0",
    "archived": false,
-   "pos": null,
+   "pos": {
+    "x": 2015,
+    "y": 0
+   },
    "createdAt": "2026-12-04T17:53:27.251Z",
-   "updatedAt": "2026-12-07T02:29:14.864Z",
-   "rev": 5
+   "updatedAt": "2026-12-07T02:57:40.804Z",
+   "rev": 6
   },
   {
    "id": "p_bd7fc71c-9658-4cc2-84c5-0df40fcf1b9f",
@@ -415,7 +421,7 @@
      "url": "https://itga.com.co/complementos/document/JOSE%20ABAD.pdf#toolbar=0"
     }
    ],
-   "team": "",
+   "team": "Independiente Santa Fe",
    "phone": "",
    "deceased": true,
    "deathYear": 2025,
@@ -426,10 +432,13 @@
    "description": "",
    "photoId": "ph_85ce5c7a-e563-470b-a755-1f1c41be215d",
    "archived": false,
-   "pos": null,
+   "pos": {
+    "x": 2533,
+    "y": 228
+   },
    "createdAt": "2026-12-04T18:26:12.412Z",
-   "updatedAt": "2026-12-07T02:22:02.348Z",
-   "rev": 6
+   "updatedAt": "2026-12-07T03:02:04.049Z",
+   "rev": 9
   },
   {
    "id": "p_aa1bd41c-104a-4fb4-b0fd-06e2188af50c",
@@ -467,10 +476,13 @@
    "description": "",
    "photoId": "ph_caa982d4-9ce0-4639-adf8-e6615fbad819",
    "archived": false,
-   "pos": null,
+   "pos": {
+    "x": 2825,
+    "y": 228
+   },
    "createdAt": "2026-12-04T18:27:49.130Z",
-   "updatedAt": "2026-12-07T02:31:41.217Z",
-   "rev": 4
+   "updatedAt": "2026-12-07T02:57:21.514Z",
+   "rev": 8
   },
   {
    "id": "p_7664fca2-c564-4634-95ad-dc75646db0dd",
@@ -799,6 +811,351 @@
    "createdAt": "2026-12-04T18:44:34.600Z",
    "updatedAt": "2026-12-04T18:46:06.455Z",
    "rev": 4
+  },
+  {
+   "id": "p_c95f1993-1d7b-42c1-b812-c57fcfe4fec4",
+   "firstName": "VICTOR JULIO",
+   "lastName": "AVENDAÑO",
+   "lastName2": "PEREZ",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1969,
+   "birthMonth": 3,
+   "birthDay": 11,
+   "birthPlace": "",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.09992,
+    "lng": -72.90881,
+    "q": "colombia"
+   },
+   "livePlace": "MEDELLÍN",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 6.26973,
+    "lng": -75.60256,
+    "q": "medellín, colombia"
+   },
+   "books": [],
+   "team": "Atlético Nacional",
+   "phone": "",
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-07T02:40:26.030Z",
+   "updatedAt": "2026-12-07T02:47:35.374Z",
+   "rev": 3
+  },
+  {
+   "id": "p_e3c78225-ac13-44e6-8982-1a97593f044c",
+   "firstName": "JUAN SEBASTIAN",
+   "lastName": "AVENDAÑO",
+   "lastName2": "CARDONA",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1995,
+   "birthMonth": 4,
+   "birthDay": 15,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "books": [],
+   "team": "Atlético Nacional",
+   "phone": "+573125145151",
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-07T02:42:03.622Z",
+   "updatedAt": "2026-12-07T02:47:35.374Z",
+   "rev": 3
+  },
+  {
+   "id": "p_188f460d-2567-4644-a75d-78b746903fa6",
+   "firstName": "LUIS FELIPE",
+   "lastName": "AVENDAÑO",
+   "lastName2": "CARDONA",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1996,
+   "birthMonth": 9,
+   "birthDay": 29,
+   "birthPlace": "MEDELLÍN",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 6.26973,
+    "lng": -75.60256,
+    "q": "medellín, colombia"
+   },
+   "livePlace": "BOGOTÁ, D.C.",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, d.c., colombia"
+   },
+   "books": [],
+   "team": "Atlético Nacional",
+   "phone": "",
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-07T02:43:06.999Z",
+   "updatedAt": "2026-12-07T02:47:35.374Z",
+   "rev": 4
+  },
+  {
+   "id": "p_044a56b9-cc47-4077-b639-eee6f8854f1d",
+   "firstName": "SALVADOR",
+   "lastName": "AVENDAÑO",
+   "lastName2": "VASQUEZ",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 2024,
+   "birthMonth": 9,
+   "birthDay": 5,
+   "birthPlace": "MEDELLÍN",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 6.26973,
+    "lng": -75.60256,
+    "q": "medellín, colombia"
+   },
+   "livePlace": "MEDELLÍN",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 6.26973,
+    "lng": -75.60256,
+    "q": "medellín, colombia"
+   },
+   "books": [],
+   "team": "",
+   "phone": "",
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-07T02:44:44.586Z",
+   "updatedAt": "2026-12-07T02:47:35.374Z",
+   "rev": 3
+  },
+  {
+   "id": "p_48543293-817c-48a0-bffc-7f4e2b49601a",
+   "firstName": "JARMAILE",
+   "lastName": "CARDONA",
+   "lastName2": "GIRALDO",
+   "nickname": "CACHA",
+   "gender": "F",
+   "birthYear": 1980,
+   "birthMonth": 7,
+   "birthDay": 11,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "Bogotá",
+   "liveCountry": "Colombia",
+   "liveGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "books": [],
+   "team": "",
+   "phone": "",
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-07T02:49:35.297Z",
+   "updatedAt": "2026-12-07T02:51:36.177Z",
+   "rev": 3
+  },
+  {
+   "id": "p_ff465152-aefd-48a0-8b27-9ef4bab3f05b",
+   "firstName": "DANIELA",
+   "lastName": "RONDON",
+   "lastName2": "CARDONA",
+   "nickname": "",
+   "gender": "F",
+   "birthYear": 1997,
+   "birthMonth": 10,
+   "birthDay": 6,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": {
+    "lat": 4.65338,
+    "lng": -74.08363,
+    "q": "bogotá, colombia"
+   },
+   "livePlace": "FRANCIA",
+   "liveCountry": "FRANCIA",
+   "liveGeo": {
+    "lat": 50.10246,
+    "lng": 2.72475,
+    "q": "francia, francia"
+   },
+   "books": [],
+   "team": "Atlético Nacional",
+   "phone": "",
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-07T02:51:24.563Z",
+   "updatedAt": "2026-12-07T02:51:36.177Z",
+   "rev": 3
+  },
+  {
+   "id": "p_acbb8c7c-352a-42f9-956a-63e645a02b64",
+   "firstName": "OLIVIER",
+   "lastName": "ANDREY",
+   "lastName2": "",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1973,
+   "birthMonth": 3,
+   "birthDay": 13,
+   "birthPlace": "",
+   "birthCountry": "FRANCIA",
+   "birthGeo": null,
+   "livePlace": "",
+   "liveCountry": "FRANCIA",
+   "liveGeo": null,
+   "books": [],
+   "team": "",
+   "phone": "",
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-07T02:54:56.009Z",
+   "updatedAt": "2026-12-07T02:56:30.389Z",
+   "rev": 2
+  },
+  {
+   "id": "p_d97bf969-c1ab-4f4b-b6a0-2ae38f2d7b0c",
+   "firstName": "AXEL",
+   "lastName": "ANDREY",
+   "lastName2": "CARDONA",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 2009,
+   "birthMonth": 7,
+   "birthDay": 23,
+   "birthPlace": "",
+   "birthCountry": "FRANCIA",
+   "birthGeo": null,
+   "livePlace": "",
+   "liveCountry": "FRANCIA",
+   "liveGeo": null,
+   "books": [],
+   "team": "",
+   "phone": "",
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-07T02:55:21.990Z",
+   "updatedAt": "2026-12-07T02:56:38.781Z",
+   "rev": 3
+  },
+  {
+   "id": "p_f811a618-d44c-44c4-a720-2509e5a3dbc0",
+   "firstName": "NEIL ROLANDO",
+   "lastName": "GIRALDO",
+   "lastName2": "CORREDOR",
+   "nickname": "",
+   "gender": "M",
+   "birthYear": 1993,
+   "birthMonth": 9,
+   "birthDay": 27,
+   "birthPlace": "Bogotá",
+   "birthCountry": "Colombia",
+   "birthGeo": null,
+   "livePlace": "",
+   "liveCountry": "ALEMANIA",
+   "liveGeo": null,
+   "books": [],
+   "team": "",
+   "phone": "",
+   "deceased": false,
+   "deathYear": null,
+   "deathMonth": null,
+   "deathDay": null,
+   "deathPlace": "",
+   "occupation": "",
+   "description": "",
+   "photoId": null,
+   "archived": false,
+   "pos": null,
+   "createdAt": "2026-12-07T03:01:50.652Z",
+   "updatedAt": "2026-12-07T03:01:50.652Z",
+   "rev": 1
   }
  ],
  "unions": [
@@ -891,6 +1248,56 @@
    "endYear": null,
    "createdAt": "2026-12-04T18:41:54.003Z",
    "updatedAt": "2026-12-04T18:41:54.003Z",
+   "rev": 1
+  },
+  {
+   "id": "u_7dd44a47-086b-4a5f-af5e-ed7bf48ba3ee",
+   "partners": [
+    "p_578eb80b-4ec7-4ff3-9800-670c93500ddb",
+    "p_c95f1993-1d7b-42c1-b812-c57fcfe4fec4"
+   ],
+   "status": "married",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-07T02:40:26.032Z",
+   "updatedAt": "2026-12-07T02:40:26.032Z",
+   "rev": 1
+  },
+  {
+   "id": "u_beeac671-eecc-4871-b5f8-e9d1373d9155",
+   "partners": [
+    "p_188f460d-2567-4644-a75d-78b746903fa6"
+   ],
+   "status": "unknown",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-07T02:44:44.587Z",
+   "updatedAt": "2026-12-07T02:44:44.587Z",
+   "rev": 1
+  },
+  {
+   "id": "u_bca09d53-0822-4861-a81d-e4c4b8fa5a9f",
+   "partners": [
+    "p_48543293-817c-48a0-bffc-7f4e2b49601a"
+   ],
+   "status": "unknown",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-07T02:51:24.564Z",
+   "updatedAt": "2026-12-07T02:51:24.564Z",
+   "rev": 1
+  },
+  {
+   "id": "u_7fa7074d-e2c6-4160-bfcc-14066cee824a",
+   "partners": [
+    "p_48543293-817c-48a0-bffc-7f4e2b49601a",
+    "p_acbb8c7c-352a-42f9-956a-63e645a02b64"
+   ],
+   "status": "separated",
+   "startYear": null,
+   "endYear": null,
+   "createdAt": "2026-12-07T02:54:56.011Z",
+   "updatedAt": "2026-12-07T02:54:56.011Z",
    "rev": 1
   }
  ],
@@ -992,6 +1399,69 @@
    "kind": "biological",
    "createdAt": "2026-12-04T18:44:34.600Z",
    "updatedAt": "2026-12-04T18:44:34.600Z",
+   "rev": 1
+  },
+  {
+   "id": "l_11d842dc-57a8-456c-baf1-f57a90792e89",
+   "unionId": "u_7dd44a47-086b-4a5f-af5e-ed7bf48ba3ee",
+   "childId": "p_e3c78225-ac13-44e6-8982-1a97593f044c",
+   "kind": "biological",
+   "createdAt": "2026-12-07T02:42:03.624Z",
+   "updatedAt": "2026-12-07T02:42:03.624Z",
+   "rev": 1
+  },
+  {
+   "id": "l_576416db-604f-4edf-9551-2b2797388dc3",
+   "unionId": "u_7dd44a47-086b-4a5f-af5e-ed7bf48ba3ee",
+   "childId": "p_188f460d-2567-4644-a75d-78b746903fa6",
+   "kind": "biological",
+   "createdAt": "2026-12-07T02:43:06.999Z",
+   "updatedAt": "2026-12-07T02:43:06.999Z",
+   "rev": 1
+  },
+  {
+   "id": "l_112196c9-d5e6-4878-9a6c-7b7a7b3b54a1",
+   "unionId": "u_beeac671-eecc-4871-b5f8-e9d1373d9155",
+   "childId": "p_044a56b9-cc47-4077-b639-eee6f8854f1d",
+   "kind": "biological",
+   "createdAt": "2026-12-07T02:44:44.588Z",
+   "updatedAt": "2026-12-07T02:44:44.588Z",
+   "rev": 1
+  },
+  {
+   "id": "l_8f94f78d-ce81-4801-8ca5-e99297736e9e",
+   "unionId": "u_d35c56df-ccb9-40da-adee-81e36ab692b6",
+   "childId": "p_48543293-817c-48a0-bffc-7f4e2b49601a",
+   "kind": "biological",
+   "createdAt": "2026-12-07T02:49:35.298Z",
+   "updatedAt": "2026-12-07T02:49:35.298Z",
+   "rev": 1
+  },
+  {
+   "id": "l_a11241e6-e892-4f6a-b49b-3837d1d5005f",
+   "unionId": "u_bca09d53-0822-4861-a81d-e4c4b8fa5a9f",
+   "childId": "p_ff465152-aefd-48a0-8b27-9ef4bab3f05b",
+   "kind": "biological",
+   "createdAt": "2026-12-07T02:51:24.564Z",
+   "updatedAt": "2026-12-07T02:51:24.564Z",
+   "rev": 1
+  },
+  {
+   "id": "l_a8d7d44a-2cef-45c5-8d49-517e4a232b99",
+   "unionId": "u_7fa7074d-e2c6-4160-bfcc-14066cee824a",
+   "childId": "p_d97bf969-c1ab-4f4b-b6a0-2ae38f2d7b0c",
+   "kind": "biological",
+   "createdAt": "2026-12-07T02:55:21.991Z",
+   "updatedAt": "2026-12-07T02:55:21.991Z",
+   "rev": 1
+  },
+  {
+   "id": "l_50341a51-5229-4a9c-9873-c40a965b1ac8",
+   "unionId": "u_330f70bd-5bf7-4353-80ad-0ed11d4c8166",
+   "childId": "p_f811a618-d44c-44c4-a720-2509e5a3dbc0",
+   "kind": "biological",
+   "createdAt": "2026-12-07T03:01:50.653Z",
+   "updatedAt": "2026-12-07T03:01:50.653Z",
    "rev": 1
   }
  ]
