@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-07T02:24:02.725Z",
+ "exportedAt": "2026-12-07T02:28:55.895Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -99,12 +99,12 @@
    "deathPlace": "Bogotá",
    "occupation": "",
    "description": "",
-   "photoId": null,
+   "photoId": "ph_cd672a94-e0c8-4620-997a-2142c976cd61",
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T17:53:27.251Z",
-   "updatedAt": "2026-12-04T18:33:44.590Z",
-   "rev": 3
+   "updatedAt": "2026-12-07T02:28:53.385Z",
+   "rev": 4
   },
   {
    "id": "p_bd7fc71c-9658-4cc2-84c5-0df40fcf1b9f",
