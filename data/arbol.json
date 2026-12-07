@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:46:09.677Z",
+ "exportedAt": "2026-12-07T02:31:43.728Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -44,6 +44,8 @@
      "url": "https://itga.com.co/complementos/document/MARIA%20PEREZ.pdf#toolbar=0"
     }
    ],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -51,12 +53,12 @@
    "deathPlace": "",
    "occupation": "",
    "description": "",
-   "photoId": null,
+   "photoId": "ph_08e4faec-6048-4dcb-84ad-8a58116b218b",
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T17:52:09.385Z",
-   "updatedAt": "2026-12-04T18:33:07.899Z",
-   "rev": 5
+   "updatedAt": "2026-12-07T02:17:49.577Z",
+   "rev": 6
   },
   {
    "id": "p_08af0d50-bddc-49b9-8fac-210323f87cb2",
@@ -88,6 +90,8 @@
      "url": "https://itga.com.co/complementos/document/LIBARDO%20GIRALDO.pdf#toolbar=0"
     }
    ],
+   "team": "",
+   "phone": "",
    "deceased": true,
    "deathYear": 2023,
    "deathMonth": 10,
@@ -95,12 +99,12 @@
    "deathPlace": "Bogotá",
    "occupation": "",
    "description": "",
-   "photoId": null,
+   "photoId": "ph_26e6853f-61ef-4da6-8554-3f4691d3ebb0",
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T17:53:27.251Z",
-   "updatedAt": "2026-12-04T18:33:44.590Z",
-   "rev": 3
+   "updatedAt": "2026-12-07T02:29:14.864Z",
+   "rev": 5
   },
   {
    "id": "p_bd7fc71c-9658-4cc2-84c5-0df40fcf1b9f",
@@ -127,6 +131,8 @@
     "q": "el colegio, cundinamarca, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -134,12 +140,12 @@
    "deathPlace": "",
    "occupation": "",
    "description": "",
-   "photoId": null,
+   "photoId": "ph_0ec010b7-741e-4360-826c-3abe058b6742",
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:02:04.869Z",
-   "updatedAt": "2026-12-04T18:19:21.270Z",
-   "rev": 5
+   "updatedAt": "2026-12-07T02:24:00.216Z",
+   "rev": 6
   },
   {
    "id": "p_d6315747-fbd0-4b9f-a021-260515aa3d0a",
@@ -162,6 +168,8 @@
    "liveCountry": "",
    "liveGeo": null,
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": true,
    "deathYear": 2006,
    "deathMonth": 12,
@@ -197,6 +205,8 @@
    "liveCountry": "",
    "liveGeo": null,
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": true,
    "deathYear": 2013,
    "deathMonth": 11,
@@ -236,6 +246,8 @@
     "q": "bogotá"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -275,6 +287,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -314,6 +328,8 @@
     "q": "bogotá, d.c., colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -353,6 +369,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -397,6 +415,8 @@
      "url": "https://itga.com.co/complementos/document/JOSE%20ABAD.pdf#toolbar=0"
     }
    ],
+   "team": "",
+   "phone": "",
    "deceased": true,
    "deathYear": 2025,
    "deathMonth": 10,
@@ -404,12 +424,12 @@
    "deathPlace": "Bogotá",
    "occupation": "",
    "description": "",
-   "photoId": null,
+   "photoId": "ph_85ce5c7a-e563-470b-a755-1f1c41be215d",
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:26:12.412Z",
-   "updatedAt": "2026-12-04T18:46:03.169Z",
-   "rev": 5
+   "updatedAt": "2026-12-07T02:22:02.348Z",
+   "rev": 6
   },
   {
    "id": "p_aa1bd41c-104a-4fb4-b0fd-06e2188af50c",
@@ -436,6 +456,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -443,12 +465,12 @@
    "deathPlace": "",
    "occupation": "",
    "description": "",
-   "photoId": null,
+   "photoId": "ph_caa982d4-9ce0-4639-adf8-e6615fbad819",
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T18:27:49.130Z",
-   "updatedAt": "2026-12-04T18:46:06.455Z",
-   "rev": 3
+   "updatedAt": "2026-12-07T02:31:41.217Z",
+   "rev": 4
   },
   {
    "id": "p_7664fca2-c564-4634-95ad-dc75646db0dd",
@@ -475,6 +497,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -514,6 +538,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -553,6 +579,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -592,6 +620,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -631,6 +661,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -670,6 +702,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -709,6 +743,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -748,6 +784,8 @@
     "q": "medellin, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
