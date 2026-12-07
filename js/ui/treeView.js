@@ -179,6 +179,40 @@ export class TreeView extends EventTarget {
     this.setView({ k: kk, x: ins.left + aw / 2 - ((b.minX + b.maxX) / 2) * kk, y: h / 2 - ((b.minY + b.maxY) / 2) * kk }, animate);
   }
 
+  /**
+   * Vista inicial: todo el árbol, pero sin alejarse por debajo de `minK`.
+   * Si hay que acercar, se centra en `focusId` (o en el centro del árbol).
+   */
+  fitAtLeast(minK, focusId = null) {
+    this.fit(null, false);
+    if (this.view.k >= minK) return;
+    const { w, h } = this.size;
+    const ins = this.getInsets ? this.getInsets() : { left: 0, right: 0 };
+    if (focusId && this.nodes.has(focusId) && !this.hiddenSet?.has(focusId)) this.centerOn(focusId, false, minK);
+    else {
+      const cx = ins.left + (w - ins.left - ins.right) / 2;
+      const cy = h / 2;
+      const f = minK / this.view.k;
+      this.setView({ k: minK, x: cx - (cx - this.view.x) * f, y: cy - (cy - this.view.y) * f });
+    }
+    // Sin dejar huecos vacíos: el árbol pega arriba/abajo y a los lados si sobra espacio.
+    const list = [...this.nodes.values()].filter((n) => !this.hiddenSet?.has(n.id));
+    const b = boundsFromNodes(new Map(list.map((n) => [n.id, n])));
+    const { k } = this.view;
+    let { x, y } = this.view;
+    const clamp = (pos, min, max, lo, hi) => {
+      const a = min * k + pos;
+      const z = max * k + pos;
+      if (z - a <= hi - lo) return (lo + hi) / 2 - ((min + max) / 2) * k; // cabe entero: centrado
+      if (a > lo) return pos - (a - lo);
+      if (z < hi) return pos + (hi - z);
+      return pos;
+    };
+    y = clamp(y, b.minY, b.maxY, 70, h - 90);
+    x = clamp(x, b.minX, b.maxX, ins.left + 16, w - ins.right - 16);
+    this.setView({ k, x, y });
+  }
+
   centerOn(id, animate = true, k = null) {
     const n = this.nodes.get(id);
     if (!n) return;

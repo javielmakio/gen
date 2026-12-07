@@ -480,7 +480,13 @@ export class App {
     this._updateUndoButtons();
     this._updateEmptyState();
     this._updateOverviewBtn();
-    if (fit) requestAnimationFrame(() => this.view.fit(null, false));
+    if (fit) requestAnimationFrame(() => this._startView());
+  }
+
+  /** Vista al abrir: en el teléfono, como mínimo al 50 % (centrada en la persona principal); en pantallas grandes, todo el árbol. */
+  _startView() {
+    if (window.matchMedia('(max-width: 720px)').matches) this.view.fitAtLeast(0.5, this.ui.selected || this.meta.homePersonId);
+    else this.view.fit(null, false);
   }
 
   _updateCounter() {
@@ -641,7 +647,7 @@ export class App {
       this.calView ||= new CalendarView(this.dom.calWrap, this);
       this.calView.show();
     } else {
-      requestAnimationFrame(() => this.view.fit(null, false));
+      requestAnimationFrame(() => this._startView());
     }
   }
 
