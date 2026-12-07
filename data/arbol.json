@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-07T02:49:37.803Z",
+ "exportedAt": "2026-12-07T02:49:46.428Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -468,12 +468,12 @@
    "photoId": "ph_caa982d4-9ce0-4639-adf8-e6615fbad819",
    "archived": false,
    "pos": {
-    "x": 1568,
+    "x": 2258,
     "y": 228
    },
    "createdAt": "2026-12-04T18:27:49.130Z",
-   "updatedAt": "2026-12-07T02:46:28.887Z",
-   "rev": 5
+   "updatedAt": "2026-12-07T02:49:43.916Z",
+   "rev": 6
   },
   {
    "id": "p_7664fca2-c564-4634-95ad-dc75646db0dd",
