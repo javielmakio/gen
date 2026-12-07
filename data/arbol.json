@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-07T02:55:24.492Z",
+ "exportedAt": "2026-12-07T02:56:12.669Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -1092,14 +1092,14 @@
    "lastName2": "CARDONA",
    "nickname": "",
    "gender": "",
-   "birthYear": null,
-   "birthMonth": null,
-   "birthDay": null,
+   "birthYear": 2009,
+   "birthMonth": 7,
+   "birthDay": 23,
    "birthPlace": "",
-   "birthCountry": "",
+   "birthCountry": "FRANCIA",
    "birthGeo": null,
    "livePlace": "",
-   "liveCountry": "",
+   "liveCountry": "FRANCIA",
    "liveGeo": null,
    "books": [],
    "team": "",
@@ -1115,8 +1115,8 @@
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-07T02:55:21.990Z",
-   "updatedAt": "2026-12-07T02:55:21.990Z",
-   "rev": 1
+   "updatedAt": "2026-12-07T02:56:10.167Z",
+   "rev": 2
   }
  ],
  "unions": [
