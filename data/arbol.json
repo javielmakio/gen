@@ -1,7 +1,7 @@
 {
  "format": "arbol-genealogico",
  "version": 1,
- "exportedAt": "2026-12-04T18:46:09.677Z",
+ "exportedAt": "2026-12-07T02:17:52.089Z",
  "tree": {
   "id": "main",
   "name": "FAMILIA GIRALDO PEREZ",
@@ -44,6 +44,8 @@
      "url": "https://itga.com.co/complementos/document/MARIA%20PEREZ.pdf#toolbar=0"
     }
    ],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -51,12 +53,12 @@
    "deathPlace": "",
    "occupation": "",
    "description": "",
-   "photoId": null,
+   "photoId": "ph_08e4faec-6048-4dcb-84ad-8a58116b218b",
    "archived": false,
    "pos": null,
    "createdAt": "2026-12-04T17:52:09.385Z",
-   "updatedAt": "2026-12-04T18:33:07.899Z",
-   "rev": 5
+   "updatedAt": "2026-12-07T02:17:49.577Z",
+   "rev": 6
   },
   {
    "id": "p_08af0d50-bddc-49b9-8fac-210323f87cb2",
@@ -88,6 +90,8 @@
      "url": "https://itga.com.co/complementos/document/LIBARDO%20GIRALDO.pdf#toolbar=0"
     }
    ],
+   "team": "",
+   "phone": "",
    "deceased": true,
    "deathYear": 2023,
    "deathMonth": 10,
@@ -127,6 +131,8 @@
     "q": "el colegio, cundinamarca, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -162,6 +168,8 @@
    "liveCountry": "",
    "liveGeo": null,
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": true,
    "deathYear": 2006,
    "deathMonth": 12,
@@ -197,6 +205,8 @@
    "liveCountry": "",
    "liveGeo": null,
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": true,
    "deathYear": 2013,
    "deathMonth": 11,
@@ -236,6 +246,8 @@
     "q": "bogotá"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -275,6 +287,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -314,6 +328,8 @@
     "q": "bogotá, d.c., colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -353,6 +369,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -397,6 +415,8 @@
      "url": "https://itga.com.co/complementos/document/JOSE%20ABAD.pdf#toolbar=0"
     }
    ],
+   "team": "",
+   "phone": "",
    "deceased": true,
    "deathYear": 2025,
    "deathMonth": 10,
@@ -436,6 +456,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -475,6 +497,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -514,6 +538,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -553,6 +579,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -592,6 +620,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -631,6 +661,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -670,6 +702,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -709,6 +743,8 @@
     "q": "bogotá, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
@@ -748,6 +784,8 @@
     "q": "medellin, colombia"
    },
    "books": [],
+   "team": "",
+   "phone": "",
    "deceased": false,
    "deathYear": null,
    "deathMonth": null,
